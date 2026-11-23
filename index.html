@@ -27,7 +27,7 @@
 /* Which build this is. Shown faintly in the corner of the menu, so anybody can
    tell at a glance whether a phone has picked up the latest. Goes up by one
    every release, together with CACHE in sw.js. */
-const APP_VERSION = 84;
+const APP_VERSION = 91;
 
 /* ══════════════════════════════════════════════════════════════
    EDIT THIS BLOCK, THEN YOU'RE DONE.
@@ -51,8 +51,9 @@ const CONFIG = {
   // 6. The trucks a man can be on. Two people who pick the same one on the same
   //    day are that day's crew for it — no pairing to do by hand.
   TRUCKS: [
-    { name: "2007 Isuzu NPR-HD", tag: "Truck 1" },
-    { name: "2020 Hino 195",     tag: "Truck 2" }
+    // color: the picture on the button (purple or white), so nobody taps the wrong one
+    { name: "2007 Isuzu NPR-HD", tag: "Truck 1", color: "purple" },
+    { name: "2020 Hino 195",     tag: "Truck 2", color: "white" }
   ],
 
   /* 6b. Not everybody rides. Anybody not named here is asked which truck, as
@@ -775,7 +776,7 @@ button.jb-row:active{transform:scale(.985);background:var(--tint)}
 #enrol .inner,#truckSheet .inner,#crews .inner,#myjobs .inner,#schedule .inner,#lockScreen.hasback .lock,#setup.hasback .inner{padding-top:calc(env(safe-area-inset-top) + 88px)}
 #myjobs .inner,#trackSheet .inner,#reviewSheet .inner,#work .inner,#owner .inner,
 #join .inner,#waitList .inner,#recent .inner,#dayWeek .inner,#payHist .inner,
-#jobAct .inner,#brkAdd .inner,#brkCheck .inner,#crewChk .inner,#commCalc .inner,#quotes .inner,#reviews .inner,#qSheet .inner,#copyBrk .inner{
+#jobAct .inner,#brkAdd .inner,#brkCheck .inner,#crewChk .inner,#commCalc .inner,#quotes .inner,#reviews .inner,#qSheet .inner,#copyBrk .inner,#mapPick .inner,#quoPick .inner,#truckPage .inner,#crewDay .inner,#truckFix .inner{
   padding-top:calc(env(safe-area-inset-top) + 88px)}
 h2{font-size:25px;font-weight:680;letter-spacing:.005em;margin:0 0 6px}
 .sub{color:var(--haze);margin:0 0 24px;font-size:16px;line-height:1.5}
@@ -922,6 +923,14 @@ h2{font-size:25px;font-weight:680;letter-spacing:.005em;margin:0 0 6px}
 .pair .pick{margin-bottom:11px}
 .pick.with-star{display:flex;align-items:center;gap:8px}
 .pick.with-icon{display:flex;align-items:center;gap:11px}
+/* v86: the two maps apps, as links so the phone hands them straight to the app */
+a.pick{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a.pick.safe{color:var(--on-lilac)}
+#mpWhere{font-size:18px;color:var(--ink);font-weight:600}
+/* v87: call or text the customer through Quo */
+#qpWho{margin-bottom:4px}
+#qpNum{font-size:22px;color:var(--ink);font-weight:700;letter-spacing:.02em}
+.next-call svg{stroke-width:1.8}
 .pico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
 .star{width:15px;height:15px;fill:var(--lilac);stroke:none;flex:none}
@@ -1435,11 +1444,180 @@ html.light{--brk:#A3410F}
   font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--haze)}
 .qs-log .pending em{color:var(--brk)}
 
+/* ── the trucks, drawn (v85) ── */
+.pick.truck-pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 14px 16px;text-align:center}
+.truck-pick .truck-art{width:168px;max-width:70%;height:auto;margin-bottom:6px}
+.truck-pick .truck-nick{font-family:var(--font-display);font-size:21px;letter-spacing:.02em}
+.truck-pick span{font-size:15px;font-weight:600}
+.truck-pick small{display:block}
+.truck-chip .chip-art{display:inline-flex}
+.truck-chip .chip-art[hidden]{display:none}
+.truck-chip svg.truck-art{width:46px;height:auto;fill:initial;stroke:none}
+
+/* ── hours by day (v85) ── */
+.da-open{display:block;width:100%;margin:12px 0 4px}
+.da-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px}
+.da-nav .dw-total b{font-size:20px}
+.da-pick{display:block;margin:4px auto 14px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--edge);
+  background:var(--sunk);color:var(--ink);font:inherit;font-size:15px}
+.da-all{margin:4px 0 16px}
+.da-row{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:13px 14px;border-radius:12px;
+  text-align:left;background:var(--sunk);color:var(--ink);border:2px solid var(--line-2, var(--edge));font:inherit}
+.da-row i{flex:none;width:24px;height:24px;border-radius:7px;border:2.5px solid var(--lilac);display:grid;place-items:center;
+  font-style:normal;font-weight:800;font-size:15px;line-height:1}
+.da-row.on i{background:var(--lilac);color:var(--void)}
+.da-row.on i::after{content:'✓'}
+.da-row b{display:block;font-size:16px}
+.da-row em{display:block;margin-top:2px;font-style:normal;font-size:13px;color:var(--haze)}
+.da-row:disabled{opacity:.55}
+.dw-day .dw-who{font-size:17px}
+.dw-punch .mark.auto{background:transparent;border:1.5px solid var(--brk);color:var(--brk)}
+.row .row-auto{color:var(--brk)}
+
 @media (max-height:720px){
   .punch{font-size:27px}
   .minor{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ═══ the bottom bar (v88) ═══
+   Motion: the lilac blob travels on an ease-in-out ramp (quick off the mark,
+   soft landing) and stretches while it moves; the icon it lands on pops on a
+   spring; a pressed tab dips. Pages slide in from the side their tab sits on. */
+:root{ --ramp:cubic-bezier(.65,0,.2,1); --spring:cubic-bezier(.34,1.56,.64,1); --glide:cubic-bezier(.22,1,.36,1);
+       --bounce:cubic-bezier(.55,0,.25,1.35); }   /* v90: the ramp, landing a touch past and settling back */
+/* v88b: a floating capsule, not a strip — rounded all round, off the edges */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:23;pointer-events:none;
+  padding:0 12px calc(env(safe-area-inset-bottom) + 10px);
+  transform:translate3d(0,0,0);transition:transform .24s var(--glide);will-change:transform}
+.tabbar.away{transform:translate3d(0,calc(100% + 24px),0);transition-duration:.16s;transition-timing-function:cubic-bezier(.4,0,.9,.4)}
+.tb-row{pointer-events:auto;position:relative;display:flex;max-width:500px;margin:0 auto;padding:6px;
+  background:var(--sunk);border:2.5px solid var(--line-2);border-radius:28px;
+  box-shadow:3px 4px 0 var(--pop),0 16px 32px -14px var(--pop)}
+.tabbar.away .tb-row{pointer-events:none}
+.tb{flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 2px 6px;background:none;border:0;border-radius:12px;color:var(--haze);
+  font-family:var(--font-text);font-size:11.5px;font-weight:700;letter-spacing:.015em;line-height:1.15;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .18s var(--glide)}
+.tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+  transform:translate3d(0,0,0) scale(1);transition:transform .26s var(--spring)}
+.tb svg .f{fill:currentColor;stroke:none}
+.tb.on{color:var(--on-lilac)}
+.tb.on svg{transform:translate3d(0,-1px,0) scale(1.13);animation:tbPop .3s var(--spring)}
+@keyframes tbPop{0%{transform:translate3d(0,0,0) scale(.8)}55%{transform:translate3d(0,-2px,0) scale(1.24)}100%{transform:translate3d(0,-1px,0) scale(1.13)}}
+.tb:active svg{transform:scale(.84);transition:transform .1s ease-out}
+.tb-pill{position:absolute;top:6px;bottom:6px;left:0;width:0;pointer-events:none;
+  transition:transform .2s var(--bounce),width .2s var(--bounce);will-change:transform}
+.tb-pill.still{transition:none}
+.tb-pill i{position:absolute;inset:0 2px;border-radius:21px;background:var(--lilac);
+  border:2px solid var(--line);box-shadow:2px 3px 0 var(--pop);transform-origin:50% 50%}
+.tb-pill i.go{animation:tbBounce .3s ease-out}
+@keyframes tbBounce{0%{transform:scale(1,1)}24%{transform:scale(.7,.78)}56%{transform:scale(1.16,.9)}76%{transform:scale(.94,1.06)}90%{transform:scale(1.02,.98)}100%{transform:scale(1,1)}}
+.tb-dot{position:absolute;top:5px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;
+  background:var(--danger);box-shadow:0 0 0 2px var(--sunk);transform:scale(0);transition:transform .4s var(--spring)}
+.tb-dot.on{transform:scale(1)}
+
+/* room for the bar under the clock and under every page it leads to */
+body.tabs-on .screen{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+body.tabs-on .overlay.tabroot > .back{display:none}
+body.tabs-on .overlay.tabroot > .inner{padding-top:calc(env(safe-area-inset-top) + 22px) !important;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 108px) !important}
+body.tabs-on #mSync{display:none}
+.tab-seg{margin:0 0 20px}
+
+/* pages changing places */
+@keyframes tabInR{from{opacity:0;transform:translate3d(22px,0,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes tabInL{from{opacity:0;transform:translate3d(-22px,0,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes tabOutR{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(22px,0,0) scale(.985)}}
+@keyframes tabOutL{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(-22px,0,0) scale(.985)}}
+.overlay.open.tab-in-r{animation:tabInR .17s var(--glide) both}
+.overlay.open.tab-in-l{animation:tabInL .17s var(--glide) both}
+.overlay.open.tab-hold{animation:none}
+.overlay.open.tab-out-r{animation:tabOutR .14s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
+.overlay.open.tab-out-l{animation:tabOutL .14s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
+body:not(.locked) .screen.tab-in-r{animation:tabInR .17s var(--glide) both}
+body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
+
+/* ═══ the calendar (v88) ═══ */
+.cal-views{margin:0 0 18px}
+.cal-label{text-align:center}
+#calRange .dw-total b{font-size:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 20px}
+.cal-wd{text-align:center;font-size:12px;font-weight:700;color:var(--haze);padding:0 0 3px}
+.cal-cell{aspect-ratio:1/1.08;min-width:0;border-radius:9px;border:2px solid var(--edge);background:var(--sunk);
+  color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;
+  padding:6px 0 0;font-size:14px;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s var(--spring),background-color .25s var(--glide),border-color .25s var(--glide)}
+.cal-cell b{font-weight:700;line-height:1}
+.cal-cell.out{opacity:.4}
+.cal-cell.today{border-color:var(--lilac)}
+.cal-cell.cal-on{background:var(--lilac);color:var(--on-lilac);border-color:var(--line);box-shadow:2px 2px 0 var(--pop)}
+.cal-cell:active{transform:scale(.9)}
+.cal-dots{display:flex;align-items:center;gap:3px;height:7px}
+.cal-dots i{width:6px;height:6px;border-radius:50%;background:var(--lilac)}
+.cal-cell.cal-on .cal-dots i{background:var(--on-lilac)}
+.cal-dots em{font-style:normal;font-size:11px;font-weight:800;line-height:1}
+.cal-day{margin:0 0 20px}
+.cal-day h3{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:15.5px;font-weight:700;color:var(--ink)}
+.cal-day h3 em{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  padding:3px 8px;border-radius:20px;background:var(--lilac);color:var(--on-lilac)}
+.cal-empty{margin:0 0 4px;color:var(--haze);font-size:14.5px}
+.cal-open-day{margin:2px 0 0}
+.cal-swap{animation:calSwap .17s var(--glide) both}
+.cal-from-r{animation:tabInR .17s var(--glide) both}
+.cal-from-l{animation:tabInL .17s var(--glide) both}
+@keyframes calSwap{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
+@media (prefers-reduced-motion: reduce){
+  .tabbar,.tb,.tb svg,.tb-pill,.tb-dot,.cal-cell{transition:none !important}
+  .tb-pill i.go,.tb.on svg,.overlay.open.tab-in-r,.overlay.open.tab-in-l,.overlay.open.tab-out-r,.overlay.open.tab-out-l,
+  body:not(.locked) .screen.tab-in-r,body:not(.locked) .screen.tab-in-l,.cal-swap,.cal-from-r,.cal-from-l{animation:none !important}
+}
+
+/* ═══ trucks & crews, tappable (v91) ═══ */
+.cw-trucks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px;margin:2px 0 24px}
+.cw-truck{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:12px 10px 14px;
+  border-radius:13px;background:var(--sunk);border:2.5px solid var(--line-2);color:var(--ink);text-align:center;
+  box-shadow:3px 4px 0 var(--pop);-webkit-tap-highlight-color:transparent;
+  transition:transform .14s var(--spring),box-shadow .14s var(--glide)}
+.cw-truck:active{transform:translate(2px,2px) scale(.98);box-shadow:1px 1px 0 var(--pop)}
+.cw-truck .truck-art{width:100%;max-width:118px;height:auto;margin-bottom:5px}
+.cw-truck .cw-desk,.tp-art .cw-desk{width:52px;height:52px;margin:6px 0 9px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.cw-truck b{font-size:16px;font-weight:700}
+.cw-truck span{font-size:12px;color:var(--haze);line-height:1.25}
+.cw-truck em{font-style:normal;font-size:13px;font-weight:700;color:var(--lilac);margin-top:4px}
+.tp-art{text-align:center}
+.tp-art .truck-art{display:block;width:210px;max-width:72%;height:auto;margin:0 auto 10px}
+.tp-art .cw-desk{display:block;margin:0 auto 10px}
+#truckPage h2,#truckPage #tpSub{text-align:center}
+.tp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 24px}
+.tp-stats div{background:var(--sunk);border:2px solid var(--edge);border-radius:12px;padding:11px 6px;text-align:center;min-width:0}
+.tp-stats b{display:block;font-size:19px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-stats span{font-size:12px;color:var(--haze)}
+.cw-day{margin:0 0 20px}
+.cw-day h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 9px;
+  font-size:15.5px;font-weight:700;color:var(--ink)}
+.cw-day h3 em{font-style:normal;font-size:13px;font-weight:700;color:var(--lilac);white-space:nowrap}
+.cw-line{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:11px 12px 11px 15px;
+  border-radius:12px;background:var(--sunk);border:2px solid var(--edge)}
+.cw-line .who{flex:1;min-width:0}
+.cw-line .who b{display:block;font-size:16px;font-weight:650}
+.cw-line .who span{display:block;font-size:13px;color:var(--haze);margin-top:1px}
+.cw-move{flex:none;padding:9px 15px;border-radius:9px;font-size:14.5px;font-weight:700;
+  background:var(--lilac);color:var(--on-lilac);border:2px solid var(--line);box-shadow:2px 3px 0 var(--pop);
+  transition:transform .1s ease,box-shadow .1s ease}
+.cw-move:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--pop)}
+.cw-pending{opacity:.72}
+.row.cw-pending b{font-size:13px;color:var(--haze)}
+.dw-tfix{margin-left:10px;padding:3px 9px;border-radius:7px;background:transparent;border:1.5px solid var(--lilac);
+  color:var(--lilac);font-size:12.5px;font-weight:700;vertical-align:1px}
+.dw-tfix:active{background:var(--lilac);color:var(--on-lilac)}
+.pick.tf-pick.truck-pick .truck-art{width:132px}
+.pick.tf-cur{border-color:var(--lilac);border-width:2.5px}
+.tf-now{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;
+  background:var(--lilac);color:var(--on-lilac)}
+
 </style>
 </head>
 <body class="locked" data-state="out">
@@ -1480,6 +1658,7 @@ html.light{--brk:#A3410F}
     <p class="clock" id="clock">0:00</p>
     <p class="caption" id="caption" data-i18n="clock.tap">Tap the button when you get to the job.</p>
     <button type="button" class="truck-chip" id="truckChip" hidden>
+      <span class="chip-art" id="chipArt" hidden></span>
       <svg id="chipTruck" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7.5h11v9h-11z"/><path d="M13.5 11h4l3 3v2.5h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
       <svg id="chipDesk" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M3 20V9.5L12 4l9 5.5V20"/><path d="M9 20v-6h6v6"/></svg>
       <span id="truckName">Truck 1</span><em id="truckMates"></em>
@@ -1494,6 +1673,9 @@ html.light{--brk:#A3410F}
     <span class="next-body">
       <span class="next-top"><em id="nextWhen">—</em><b id="nextTitle"></b></span>
       <span class="next-where" id="nextWhere"></span>
+    </span>
+    <span class="next-go next-call" id="nextCall" role="button" aria-label="Call or text" data-i18n-aria="next.phone" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
     </span>
     <span class="next-go" id="nextGo" role="link" aria-label="Directions" data-i18n-aria="next.maps">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg>
@@ -1655,12 +1837,31 @@ html.light{--brk:#A3410F}
   </button>
   <div class="inner">
   <h2 id="schedTitle" data-i18n="sched.title">Today's jobs</h2>
+  <div class="wk-switch cal-views" id="calViews">
+    <button class="wk-opt on" type="button" data-v="day" data-i18n="cal.day">Day</button>
+    <button class="wk-opt" type="button" data-v="week" data-i18n="cal.week">Week</button>
+    <button class="wk-opt" type="button" data-v="month" data-i18n="cal.month">Month</button>
+  </div>
   <p class="sub" id="schedSub"></p>
+  <div id="calDay">
   <div class="wk-switch" id="schedDays" hidden>
     <button class="wk-opt" id="sdToday" data-i18n="sched.today">Today</button>
     <button class="wk-opt on" id="sdNext" data-i18n="sched.nextDay">Next day</button>
   </div>
   <div id="schedList"></div>
+  </div>
+  <div id="calRange" hidden>
+    <div class="dw-nav">
+      <button class="dw-arrow" type="button" id="calPrev" aria-label="Earlier" data-i18n-aria="cal.prev">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>
+      </button>
+      <span class="dw-total cal-label"><b id="calLabel"></b><em id="calCount"></em></span>
+      <button class="dw-arrow" type="button" id="calNext" aria-label="Later" data-i18n-aria="cal.next">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L15.5 12 9 18.5"/></svg>
+      </button>
+    </div>
+    <div id="calBox"></div>
+  </div>
   </div>
 </div>
 
@@ -1730,6 +1931,51 @@ html.light{--brk:#A3410F}
   <div id="dwDays"></div>
   <button class="pick safe" id="dwMark" hidden data-i18n="pay.mark">Mark this week paid</button>
   <button class="minor-link" type="button" id="dwUnlock" hidden data-i18n="pay.unlock">Unlock this week</button>
+  </div>
+</div>
+
+<!-- ═══ hours by day: everybody on one day, for the office (v85) ═══ -->
+<div class="overlay above" id="dayAll">
+  <button class="back" id="daBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+  <h2 data-i18n="da.title">Hours by day</h2>
+  <div class="da-nav">
+    <button class="dw-arrow" id="daPrev" aria-label="Day before" data-i18n-aria="da.before">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>
+    </button>
+    <span class="dw-total"><b id="daDay"></b><em id="daSub" data-i18n="loading">Loading…</em></span>
+    <button class="dw-arrow" id="daNext" aria-label="Day after" data-i18n-aria="da.after">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L15.5 12 9 18.5"/></svg>
+    </button>
+  </div>
+  <input class="da-pick" id="daPick" type="date" aria-label="Pick a day" data-i18n-aria="da.pick">
+  <button class="pick da-all" type="button" id="daAllBrk" hidden data-i18n="da.allBrk">Add a break for everyone</button>
+  <div id="daDays"></div>
+  </div>
+</div>
+
+<!-- ═══ one break, on everybody it fits ═══ -->
+<div class="overlay top" id="daBrk">
+  <button class="back" id="dbBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="da.brkTitle">A break for everyone</h2>
+    <p class="sub" id="dbSub"></p>
+    <div class="duo">
+      <label class="field"><span data-i18n="ba.from">Break started</span>
+        <input id="dbFrom" type="time" step="60"></label>
+      <label class="field"><span data-i18n="ba.to">Break ended</span>
+        <input id="dbTo" type="time" step="60"></label>
+    </div>
+    <p class="pay-group" data-i18n="da.who">Who took it</p>
+    <div id="dbList"></div>
+    <p class="err" id="dbErr" hidden></p>
+    <button class="pick safe" type="button" id="dbSave" data-i18n="ba.save">Add the break</button>
   </div>
 </div>
 
@@ -1905,6 +2151,52 @@ html.light{--brk:#A3410F}
   </div>
 </div>
 
+<!-- ═══ one truck and its days (v91) ═══ -->
+<div class="overlay above" id="truckPage">
+  <button class="back" id="tpBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <div class="tp-art" id="tpArt"></div>
+    <h2 id="tpTitle"></h2>
+    <p class="sub" id="tpSub"></p>
+    <div class="tp-stats">
+      <div><b id="tpOut">0</b><span data-i18n="cw.daysLbl">Days out</span></div>
+      <div><b id="tpJobs">0</b><span data-i18n="cw.jobsLbl">Jobs</span></div>
+      <div><b id="tpMoney">$0</b><span data-i18n="cw.takenLbl">Taken in</span></div>
+    </div>
+    <div id="tpDays"></div>
+  </div>
+</div>
+
+<!-- ═══ one day, who was on which truck (v91) ═══ -->
+<div class="overlay above" id="crewDay">
+  <button class="back" id="cdBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 id="cdTitle"></h2>
+    <p class="sub" data-i18n="cw.daySub">Who was on which truck. Tap Move if somebody picked the wrong one.</p>
+    <div id="cdList"></div>
+  </div>
+</div>
+
+<!-- ═══ the truck somebody was really on (v91) ═══ -->
+<div class="overlay top" id="truckFix">
+  <button class="back" id="tfBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="tf.title">Which truck?</h2>
+    <p class="sub" id="tfSub"></p>
+    <div id="tfList"></div>
+    <p class="note" data-i18n="tf.note">Their hours stay the same. Their jobs count for the crew on the truck you pick.</p>
+  </div>
+</div>
+
 <!-- ═══ my jobs ═══ -->
 <div class="overlay" id="myjobs">
   <button class="back" id="myjobsBack">
@@ -1962,6 +2254,12 @@ html.light{--brk:#A3410F}
     <button class="pick safe" id="thanksDone" data-i18n="thanks.done">Done for today</button>
   </div>
 </div>
+
+<!-- ═══ the bottom bar (v88): its buttons are made by paintTabs() for whoever is signed in ═══ -->
+<nav class="tabbar away" id="tabbar" aria-label="Pages" data-i18n-aria="tab.bar">
+  <div class="tb-row" id="tbRow"><span class="tb-pill" id="tbPill" aria-hidden="true"><i></i></span></div>
+</nav>
+<div class="wk-switch tab-seg" id="tabSeg" hidden></div>
 
 <!-- ═══ menu ═══ -->
 <div class="overlay" id="menu"><div class="inner">
@@ -2134,6 +2432,36 @@ html.light{--brk:#A3410F}
   </div>
 </div>
 
+<!-- ═══ which maps app opens a job's address (v86) ═══ -->
+<div class="overlay top" id="mapPick">
+  <button class="back" id="mpBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="mp.title">Open in Maps</h2>
+    <p class="sub" id="mpWhere"></p>
+    <a class="pick with-icon" id="mpApple" href="#" target="_blank" rel="noopener"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg><span data-i18n="mp.apple">Apple Maps</span></a>
+    <a class="pick with-icon" id="mpGoogle" href="#" target="_blank" rel="noopener"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg><span data-i18n="mp.google">Google Maps</span></a>
+  </div>
+</div>
+
+<!-- ═══ call or text a customer on Quo (v87) ═══ -->
+<div class="overlay top" id="quoPick">
+  <button class="back" id="qpBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="qp.title">Call or text</h2>
+    <p class="sub" id="qpWho"></p>
+    <p class="sub" id="qpNum"></p>
+    <a class="pick with-icon safe" id="qpText" href="#"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5h15v10.5H10L5.5 19.5v-4h-1z"/></svg><span data-i18n="qp.text">Text on Quo</span></a>
+    <a class="pick with-icon" id="qpCall" href="#"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg><span data-i18n="qp.call">Call on Quo</span></a>
+    <p class="note" data-i18n="qp.note">Opens the Quo app on this phone, from the business number.</p>
+  </div>
+</div>
+
 <!-- ═══ the office clocks somebody in or out ═══ -->
 <div class="overlay top" id="forceSheet">
   <button class="back" id="fcBack">
@@ -2244,6 +2572,7 @@ html.light{--brk:#A3410F}
       </div>
       <p class="wk-range" id="wkRange"></p>
       <div class="day-chips" id="hDays"></div>
+      <button class="pick da-open" type="button" id="hByDay" hidden data-i18n="da.open">Fix hours by day</button>
 
       <div class="hero-num"><b id="hTotal">0h</b><span id="hTotalLabel" data-i18n="hrs.onClock">on the clock</span></div>
 
@@ -2399,6 +2728,15 @@ function fmtDayLong(ms){
 }
 function fmtMonth(ms){
   try { return new Date(ms).toLocaleDateString(locale(), { timeZone: CLOCK_ZONE, month:'long', year:'numeric' }); }
+  catch(e){ return ''; }
+}
+/* v88: how many days the month of this plain day has, and a day's one-letter name */
+function monthDays(iso){
+  const p = String(iso).split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1], 0)).getUTCDate();
+}
+function fmtWeekdayNarrow(iso){
+  try { return new Date(dayMs(iso) + 432e5).toLocaleDateString(locale(), { timeZone: CLOCK_ZONE, weekday:'narrow' }); }
   catch(e){ return ''; }
 }
 /* TZ-END */
@@ -2649,6 +2987,62 @@ const STRINGS = {
   'next.tomorrow':['Tomorrow', 'Amanhã'],
   'next.maps':   ['Directions', 'Como chegar'],
   'next.noAddr': ['No address on this one', 'Sem endereço neste'],
+  'mp.title':    ['Open in Maps', 'Abrir no mapa'],
+  'mp.apple':    ['Apple Maps', 'Apple Maps'],
+  'mp.google':   ['Google Maps', 'Google Maps'],
+  'next.phone':  ['Call or text', 'Ligar ou mandar mensagem'],
+  'qp.title':    ['Call or text', 'Ligar ou mandar mensagem'],
+  'qp.text':     ['Text on Quo', 'Mensagem no Quo'],
+  'qp.call':     ['Call on Quo', 'Ligar no Quo'],
+  'qp.note':     ['Opens the Quo app on this phone, from the business number.', 'Abre o app Quo neste celular, com o número da empresa.'],
+  'tab.bar':     ['Pages', 'Páginas'],
+  'tab.clock':   ['Clock', 'Relógio'],
+  'tab.cal':     ['Calendar', 'Agenda'],
+  'tab.hours':   ['Hours', 'Horas'],
+  'tab.week':    ['My week', 'Minha semana'],
+  'tab.jobs':    ['Jobs', 'Serviços'],
+  'tab.quotes':  ['Quotes', 'Orçamentos'],
+  'tab.more':    ['More', 'Mais'],
+  'seg.hours':   ['Hours', 'Horas'],
+  'seg.pay':     ['Payments', 'Pagamentos'],
+  'seg.comm':    ['Commission', 'Comissão'],
+  'seg.work':    ['Jobs & quotes', 'Serviços e orçamentos'],
+  'seg.follow':  ['Follow-ups', 'Acompanhar'],
+  'seg.reviews': ['Reviews', 'Avaliações'],
+  'seg.myjobs':  ['Jobs', 'Serviços'],
+  'cal.title':   ['Calendar', 'Agenda'],
+  'cal.day':     ['Day', 'Dia'],
+  'cal.week':    ['Week', 'Semana'],
+  'cal.month':   ['Month', 'Mês'],
+  'cal.today':   ['Today', 'Hoje'],
+  'cal.none':    ['Nothing booked', 'Nada marcado'],
+  'cal.fail':    ["Couldn't load the calendar. Check your signal.", 'Não deu pra carregar a agenda. Veja o sinal.'],
+  'cal.allDay':  ['All day', 'O dia todo'],
+  'cal.jobs1':   ['1 job', '1 serviço'],
+  'cal.jobsN':   ['{0} jobs', '{0} serviços'],
+  'cal.openDay': ["Open today's jobs", 'Abrir os serviços de hoje'],
+  'cal.prev':    ['Earlier', 'Antes'],
+  'cal.next':    ['Later', 'Depois'],
+  'cw.sub':      ['The last two weeks. Tap a truck to see its days.', 'As últimas duas semanas. Toque num caminhão para ver os dias.'],
+  'cw.subOwner': ['The last two weeks. Tap a truck to see its days, or a day to put somebody on the right truck.', 'As últimas duas semanas. Toque num caminhão para ver os dias, ou num dia para trocar alguém de caminhão.'],
+  'cw.day1':     ['1 day out', '1 dia na rua'],
+  'cw.dayN':     ['{0} days out', '{0} dias na rua'],
+  'cw.daysLbl':  ['Days out', 'Dias na rua'],
+  'cw.jobsLbl':  ['Jobs', 'Serviços'],
+  'cw.takenLbl': ['Taken in', 'Faturado'],
+  'cw.last14':   ['last two weeks', 'últimas duas semanas'],
+  'cw.notOut':   ['Not out in the last two weeks.', 'Não saiu nas últimas duas semanas.'],
+  'cw.noJobs':   ['No jobs logged', 'Nenhum serviço registrado'],
+  'cw.move':     ['Move', 'Mudar'],
+  'cw.daySub':   ['Who was on which truck. Tap Move if somebody picked the wrong one.', 'Quem estava em qual caminhão. Toque em Mudar se alguém escolheu o errado.'],
+  'tf.title':    ['Which truck?', 'Qual caminhão?'],
+  'tf.now':      ['Picked that day', 'Escolhido nesse dia'],
+  'tf.note':     ['Their hours stay the same. Their jobs count for the crew on the truck you pick.', 'As horas continuam iguais. Os serviços contam para a equipe do caminhão escolhido.'],
+  'tf.moving':   ['{0} moved to the {1}. Saving…', '{0} foi para o {1}. Salvando…'],
+  'tf.change':   ['Change truck', 'Mudar caminhão'],
+  'tf.set':      ['Pick the truck', 'Escolher caminhão'],
+  'tf.none':     ['No truck', 'Sem caminhão'],
+  'tf.noIn':     ['No clock-in that day to put a truck on.', 'Nenhuma entrada nesse dia para pôr o caminhão.'],
   'sched.title': ["Today's jobs", 'Serviços de hoje'],
   'sched.ahead': ['Coming up', 'A seguir'],
   'sched.all':   ['Every truck', 'Todos os caminhões'],
@@ -2872,6 +3266,32 @@ const STRINGS = {
   'grp.extra':   ['Extra crew', 'Equipe extra'],
   'truck.n':     ['Truck {0}', 'Caminhão {0}'],
   'truck.office':['Office', 'Escritório'],
+  'truck.purple':['Purple truck', 'Caminhão roxo'],
+  'truck.white': ['White truck', 'Caminhão branco'],
+  'da.title':    ['Hours by day', 'Horas por dia'],
+  'da.open':     ['Fix hours by day', 'Corrigir horas por dia'],
+  'da.thisDay':  ['Fix this day for everyone', 'Corrigir este dia para todos'],
+  'da.before':   ['Day before', 'Dia anterior'],
+  'da.after':    ['Day after', 'Dia seguinte'],
+  'da.pick':     ['Pick a day', 'Escolher um dia'],
+  'da.sum1':     ['1 person · {0}', '1 pessoa · {0}'],
+  'da.sumN':     ['{0} people · {1}', '{0} pessoas · {1}'],
+  'da.none':     ['Nobody clocked in this day.', 'Ninguém bateu ponto neste dia.'],
+  'da.allBrk':   ['Add a break for everyone', 'Adicionar uma pausa para todos'],
+  'da.brkTitle': ['A break for everyone', 'Uma pausa para todos'],
+  'da.who':      ['Who took it', 'Quem fez a pausa'],
+  'da.on':       ['On the clock then', 'Trabalhando nesse horário'],
+  'da.notOn':    ['Not on the clock then', 'Não estava trabalhando nesse horário'],
+  'da.hasBrk':   ['Already has a break then', 'Já tem uma pausa nesse horário'],
+  'da.paid':     ['Paid, locked', 'Pago, travado'],
+  'da.pickTimes':['Pick when the break started and ended.', 'Escolha quando a pausa começou e terminou.'],
+  'da.nobody':   ['Tick at least one person.', 'Marque pelo menos uma pessoa.'],
+  'da.queued':   ['Break added for {0} people.', 'Pausa adicionada para {0} pessoas.'],
+  'da.queued1':  ['Break added for 1 person.', 'Pausa adicionada para 1 pessoa.'],
+  'day.auto':    ['auto clock-out, check the time', 'saída automática, confira o horário'],
+  'hrs.autoOut': ['Auto clock-out, check the time', 'Saída automática, confira o horário'],
+  'force.outAuto':['You were clocked out automatically at {0}. If that is wrong, tell the office.',
+                  'Sua saída foi registrada automaticamente às {0}. Se estiver errado, avise o escritório.'],
   'truck.officeSub':['Not on a truck today', 'Sem caminhão hoje'],
   'crews.none':  ['Nobody has picked a truck yet.', 'Ninguém escolheu um caminhão ainda.'],
   'crews.nobody':['nobody', 'ninguém'],
@@ -3349,6 +3769,7 @@ function paintMenu(){
     (queue.length ? t('diag.waiting', queue.length) : t('diag.clear')) + ' ' +
     (last ? t('diag.last', fmtDay(last) + ' ' + fmtTime(last)) + ' ' : '') +
     (err ? t('diag.problem', /^err./.test(err) ? t(err) : err) : '');
+  try { hideTabbedInMenu(); } catch(e){ /* v88: what has a tab of its own isn't repeated here */ }
 }
 
 function relabel(){
@@ -3827,14 +4248,55 @@ function tagLabel(tag){
   return tag;
 }
 
+/* The trucks drawn, each in its own colour, so the right one is the one a man
+   taps: a cab-over box truck, our own drawing, no maker's badge. Fixed colours,
+   so it reads the same in the light and the dark. */
+const TRUCK_PAINT = { purple: ['#8d52ff', '#6a2fe0'], white: ['#f8f8fc', '#d4d4e2'] };
+const TRUCK_INK = '#140b2b';
+function truckColor(name){
+  const t = (CONFIG.TRUCKS || []).filter(function(x){ return x && x.name === name; })[0];
+  return t && TRUCK_PAINT[t.color] ? t.color : '';
+}
+function truckNick(color){ return color ? t('truck.' + color) : ''; }
+function truckArt(color){
+  const c = TRUCK_PAINT[color];
+  if (!c) return '';
+  const k = TRUCK_INK, s = ' stroke="' + k + '" stroke-linejoin="round"';
+  return '<svg class="truck-art" viewBox="0 0 132 70" aria-hidden="true">' +
+    '<ellipse cx="66" cy="63.5" rx="60" ry="3" fill="rgba(0,0,0,.28)" stroke="none"/>' +
+    '<rect x="6" y="45" width="116" height="7" rx="2" fill="#2b2241"' + s + ' stroke-width="2.5"/>' +
+    '<rect x="6" y="8" width="78" height="39" rx="3" fill="' + c[0] + '"' + s + ' stroke-width="3"/>' +
+    '<rect x="7.5" y="38" width="75" height="7.5" fill="' + c[1] + '" stroke="none"/>' +
+    '<line x1="14" y1="12" x2="14" y2="43" stroke="' + c[1] + '" stroke-width="2.5"/>' +
+    '<path d="M86 17H111Q117 17 119 23L124 37V49H86Z" fill="' + c[0] + '"' + s + ' stroke-width="3"/>' +
+    '<path d="M91 21.5H109.5Q112.5 21.5 113.5 24.5L116.5 33.5H91Z" fill="#a8dcff"' + s + ' stroke-width="2"/>' +
+    '<line x1="101" y1="36.5" x2="101" y2="47" stroke="' + k + '" stroke-width="1.6"/>' +
+    '<rect x="94" y="38.5" width="5" height="2" rx="1" fill="' + k + '" stroke="none"/>' +
+    '<rect x="117" y="39" width="6" height="4" rx="1" fill="#ffd84a"' + s + ' stroke-width="1.5"/>' +
+    '<rect x="112" y="46" width="14" height="6" rx="1.5" fill="#3b3152"' + s + ' stroke-width="2"/>' +
+    '<circle cx="29" cy="53" r="9" fill="#1b1430"' + s + ' stroke-width="2.5"/>' +
+    '<circle cx="29" cy="53" r="3.5" fill="#cfcfe0" stroke="none"/>' +
+    '<circle cx="103" cy="53" r="9" fill="#1b1430"' + s + ' stroke-width="2.5"/>' +
+    '<circle cx="103" cy="53" r="3.5" fill="#cfcfe0" stroke="none"/>' +
+    '</svg>';
+}
+
 function buildTrucks(){
   const box = $('truckList'); box.innerHTML = '';
   (CONFIG.TRUCKS || []).forEach(function(t){
     // a plain string still works, if the list is ever simplified again
     const name = typeof t === 'string' ? t : t.name;
     const tag  = typeof t === 'string' ? '' : (t.tag || '');
+    const color = truckColor(name);
     const b = document.createElement('button');
-    b.className = 'pick';
+    b.className = 'pick' + (color ? ' truck-pick' : '');
+    if (color){
+      // the picture and its colour in words, then the truck as the sheet names it
+      b.insertAdjacentHTML('beforeend', truckArt(color));
+      const nick = document.createElement('b'); nick.className = 'truck-nick';
+      nick.textContent = truckNick(color);       // not t() here: t is the truck in this loop
+      b.appendChild(nick);
+    }
     const line = document.createElement('span');
     line.textContent = name;
     b.appendChild(line);
@@ -3900,33 +4362,6 @@ async function loadCrew(){
   } catch(e){ /* no signal: the truck alone is enough to go on */ }
 }
 
-function renderCrews(days){
-  const box = $('crewsData'); box.innerHTML = '';
-  if (!days || !days.length){
-    $('crewsSub').textContent = '';
-    const p0 = document.createElement('p'); p0.className = 'note'; p0.textContent = t('crews.none');
-    box.appendChild(p0);
-    return;
-  }
-  $('crewsSub').textContent = t('crews.sub');
-  days.forEach(function(d){
-    const h = document.createElement('p');
-    h.className = 'wk'; h.textContent = fmtDayLong(dayMs(d.date)) || d.label;
-    box.appendChild(h);
-    d.trucks.forEach(function(tr){
-      const el = document.createElement('div'); el.className = 'row';
-      el.innerHTML = '<span></span><b></b>';
-      const who = tr.people.length > 1
-        ? tr.people.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + tr.people[tr.people.length - 1]
-        : (tr.people[0] || t('crews.nobody'));
-      el.firstChild.textContent = placeLabel(tr.truck) + ': ' + who +
-        (tr.jobs ? '  ·  ' + t(tr.jobs === 1 ? 'com.jobs1' : 'com.jobsN', tr.jobs) : '');
-      el.lastChild.textContent = money(tr.revenue);
-      box.appendChild(el);
-    });
-  });
-}
-
 $('truckBack').onclick = closeTruck;
 $('crewsBack').onclick = function(){ $('crews').classList.remove('open'); };
 $('mCrews').onclick = async function(){
@@ -3940,6 +4375,261 @@ $('mCrews').onclick = async function(){
 };
 let crewsAsk = 0;
 
+/* ═══════════ trucks & crews, tappable (v91) ═══════════
+   The last two weeks by truck as well as by day. A truck opens to its days: who
+   was on it, the jobs and the money. The office can put somebody on the truck
+   he was really on — from here, from the day's crew, or from his day card on
+   Hours. It travels in the same queue as every other fix, so it works with no
+   signal, and shows as saving until the sheet has it. */
+let crewsDays = null, tpTruck = '', cdDate = '', tfJob = null;
+const DESK_SVG = '<svg class="cw-desk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9.5L12 4l9 5.5V20"/><path d="M9 20v-6h6v6"/></svg>';
+
+function renderCrews(days){
+  crewsDays = days || [];
+  paintCrewPages();
+}
+function canMoveTrucks(){ return isOwner(); }
+
+/* What the sheet said, with every truck change still on its way laid on top. */
+function crewsNow(){
+  if (!crewsDays) return [];
+  const days = JSON.parse(JSON.stringify(crewsDays));
+  oqMine().filter(function(i){ return i.action === 'settruck'; }).forEach(function(i){
+    const p = i.payload || {};
+    const d = days.filter(function(x){ return x.date === p.date; })[0];
+    if (!d) return;
+    let mine = null;
+    d.trucks.forEach(function(tr){
+      const k = tr.people.indexOf(p.worker);
+      if (k < 0) return;
+      tr.people.splice(k, 1);
+      mine = (tr.crew || []).filter(function(c){ return c.name === p.worker; })[0] || mine;
+      tr.crew = (tr.crew || []).filter(function(c){ return c.name !== p.worker; });
+      tr.pending = true;
+    });
+    let to = d.trucks.filter(function(tr){ return tr.truck === p.truck; })[0];
+    if (!to){ to = { truck: p.truck, people: [], crew: [], jobs: 0, revenue: 0 }; d.trucks.push(to); }
+    to.people.push(p.worker); to.people.sort();
+    to.crew = (to.crew || []).concat([mine || { name: p.worker, jobs: 0, revenue: 0 }]);
+    to.pending = true;
+    to.moving = (to.moving || []).concat([p.worker]);
+    d.trucks = d.trucks.filter(function(tr){ return tr.people.length; });
+  });
+  return days;
+}
+
+/* The trucks in the order the clock-in screen shows them, the office after. */
+function truckNames(days){
+  const known = (CONFIG.TRUCKS || []).map(function(x){ return typeof x === 'string' ? x : x.name; });
+  const all = known.slice();
+  (days || []).forEach(function(d){ d.trucks.forEach(function(tr){ if (all.indexOf(tr.truck) < 0) all.push(tr.truck); }); });
+  const rank = function(n){ const i = known.indexOf(n); return i >= 0 ? i : n === officeName() ? 50 : 60; };
+  return all.sort(function(a, b){ return rank(a) - rank(b) || (a < b ? -1 : 1); });
+}
+function truckStats(days, name){
+  let out = 0, jobs = 0, revenue = 0;
+  days.forEach(function(d){ d.trucks.forEach(function(tr){
+    if (tr.truck !== name || !tr.people.length) return;
+    out++; jobs += tr.jobs || 0; revenue += tr.revenue || 0;
+  }); });
+  return { out: out, jobs: jobs, revenue: Math.round(revenue * 100) / 100 };
+}
+function truckFace(name){
+  const color = truckColor(name);
+  return color ? truckArt(color) : (name === officeName() ? DESK_SVG : '');
+}
+function truckTitle(name){
+  const color = truckColor(name);
+  return color ? truckNick(color) : placeLabel(name);
+}
+
+function paintCrewPages(){
+  if ($('crews').classList.contains('open')) paintCrews();
+  if ($('truckPage').classList.contains('open')) paintTruckPage();
+  if ($('crewDay').classList.contains('open')) paintCrewDay();
+}
+
+function paintCrews(){
+  const box = $('crewsData'); box.innerHTML = '';
+  const days = crewsNow();
+  if (!days.length){
+    $('crewsSub').textContent = '';
+    const p0 = document.createElement('p'); p0.className = 'note'; p0.textContent = t('crews.none');
+    box.appendChild(p0);
+    return;
+  }
+  $('crewsSub').textContent = t(canMoveTrucks() ? 'cw.subOwner' : 'cw.sub');
+
+  // a card for each truck: its picture and how its two weeks went
+  const grid = document.createElement('div'); grid.className = 'cw-trucks';
+  truckNames(days).forEach(function(name){
+    const s = truckStats(days, name);
+    if (!s.out && name === officeName()) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cw-truck';
+    b.insertAdjacentHTML('beforeend', truckFace(name));
+    const nb = document.createElement('b'); nb.textContent = truckTitle(name); b.appendChild(nb);
+    if (truckColor(name)){ const sp = document.createElement('span'); sp.textContent = name; b.appendChild(sp); }
+    const em = document.createElement('em');
+    em.textContent = t(s.out === 1 ? 'cw.day1' : 'cw.dayN', s.out) + '  ·  ' + money(s.revenue);
+    b.appendChild(em);
+    b.onclick = function(){ buzz(10); openTruckPage(name); };
+    grid.appendChild(b);
+  });
+  box.appendChild(grid);
+
+  // then day by day, as before; the office taps a day to put somebody right
+  days.forEach(function(d){
+    const h = document.createElement('p');
+    h.className = 'wk'; h.textContent = fmtDayLong(dayMs(d.date)) || d.label;
+    box.appendChild(h);
+    truckNames([d]).forEach(function(name){
+      const tr = d.trucks.filter(function(x){ return x.truck === name; })[0];
+      if (!tr) return;
+      const el = document.createElement('div');
+      el.className = 'row' + (canMoveTrucks() ? ' tappable' : '') + (tr.pending ? ' cw-pending' : '');
+      el.innerHTML = '<span></span><b></b>';
+      el.firstChild.textContent = truckTitle(tr.truck) + ': ' + crewWords(tr.people) +
+        (tr.jobs ? '  ·  ' + t(tr.jobs === 1 ? 'com.jobs1' : 'com.jobsN', tr.jobs) : '');
+      el.lastChild.textContent = tr.pending ? t('oq.day') : money(tr.revenue);
+      if (canMoveTrucks()) el.onclick = function(){ buzz(10); openCrewDay(d.date); };
+      box.appendChild(el);
+    });
+  });
+}
+function crewWords(people){
+  return people.length > 1
+    ? people.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + people[people.length - 1]
+    : (people[0] || t('crews.nobody'));
+}
+
+/* One truck, its days. */
+function openTruckPage(name){
+  tpTruck = name;
+  $('truckPage').classList.add('open'); $('truckPage').scrollTop = 0;
+  paintTruckPage();
+}
+function paintTruckPage(){
+  const days = crewsNow(), name = tpTruck, s = truckStats(days, name);
+  $('tpArt').innerHTML = truckFace(name);
+  $('tpTitle').textContent = truckTitle(name);
+  $('tpSub').textContent = truckColor(name) ? name + '  ·  ' + t('cw.last14') : t('cw.last14');
+  $('tpOut').textContent = String(s.out);
+  $('tpJobs').textContent = String(s.jobs);
+  $('tpMoney').textContent = money(s.revenue);
+  const box = $('tpDays'); box.innerHTML = '';
+  const mine = days.filter(function(d){ return d.trucks.some(function(tr){ return tr.truck === name; }); });
+  if (!mine.length){
+    const p = document.createElement('p'); p.className = 'note'; p.textContent = t('cw.notOut');
+    box.appendChild(p); return;
+  }
+  mine.forEach(function(d){
+    const tr = d.trucks.filter(function(x){ return x.truck === name; })[0];
+    box.appendChild(crewDayBlock(d, tr, true));
+  });
+}
+
+/* One day, every truck on it. */
+function openCrewDay(date){
+  cdDate = date;
+  $('crewDay').classList.add('open'); $('crewDay').scrollTop = 0;
+  paintCrewDay();
+}
+function paintCrewDay(){
+  const d = crewsNow().filter(function(x){ return x.date === cdDate; })[0];
+  $('cdTitle').textContent = fmtDayLong(dayMs(cdDate)) || cdDate;
+  const box = $('cdList'); box.innerHTML = '';
+  if (!d){ const p = document.createElement('p'); p.className = 'note'; p.textContent = t('crews.none'); box.appendChild(p); return; }
+  truckNames([d]).forEach(function(name){
+    const tr = d.trucks.filter(function(x){ return x.truck === name; })[0];
+    if (tr) box.appendChild(crewDayBlock(d, tr, false));
+  });
+}
+
+/* A heading (the day, or the truck) and a line for each person on it. */
+function crewDayBlock(d, tr, byDay){
+  const sec = document.createElement('section'); sec.className = 'cw-day';
+  const h = document.createElement('h3');
+  h.textContent = byDay ? (fmtDayLong(dayMs(d.date)) || d.label) : truckTitle(tr.truck);
+  const tot = document.createElement('em');
+  tot.textContent = tr.pending ? t('oq.day')
+    : (tr.jobs ? t(tr.jobs === 1 ? 'com.jobs1' : 'com.jobsN', tr.jobs) + '  ·  ' : '') + money(tr.revenue);
+  h.appendChild(tot);
+  sec.appendChild(h);
+  tr.people.forEach(function(name){
+    const c = (tr.crew || []).filter(function(x){ return x.name === name; })[0] || { jobs: 0, revenue: 0 };
+    const line = document.createElement('div');
+    const moving = (tr.moving || []).indexOf(name) >= 0;
+    line.className = 'cw-line' + (moving ? ' cw-pending' : '');
+    const who = document.createElement('div'); who.className = 'who';
+    const b = document.createElement('b'); b.textContent = name;
+    const sp = document.createElement('span');
+    sp.textContent = moving ? t('oq.day')
+      : (c.jobs ? t(c.jobs === 1 ? 'com.jobs1' : 'com.jobsN', c.jobs) + '  ·  ' + money(c.revenue) : t('cw.noJobs'));
+    who.appendChild(b); who.appendChild(sp);
+    line.appendChild(who);
+    if (canMoveTrucks()){
+      const mv = document.createElement('button');
+      mv.type = 'button'; mv.className = 'cw-move'; mv.textContent = t('cw.move');
+      mv.onclick = function(){ buzz(10); openTruckFix(name, d.date, tr.truck); };
+      line.appendChild(mv);
+    }
+    sec.appendChild(line);
+  });
+  return sec;
+}
+
+/* Which truck was he really on? Every truck, the office, and the one the sheet
+   has now marked. Picking another queues the change. */
+function openTruckFix(who, date, current){
+  tfJob = { who: who, date: date, current: current || '' };
+  $('tfSub').textContent = who + '  ·  ' + (fmtDay(dayMs(date)) || date);
+  const box = $('tfList'); box.innerHTML = '';
+  const names = (CONFIG.TRUCKS || []).map(function(x){ return typeof x === 'string' ? x : x.name; }).concat([officeName()]);
+  if (current && names.indexOf(current) < 0) names.push(current);
+  names.forEach(function(name){
+    const color = truckColor(name);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick tf-pick' + (color ? ' truck-pick' : '') + (name === current ? ' tf-cur' : '');
+    if (color){
+      b.insertAdjacentHTML('beforeend', truckArt(color));
+      const nick = document.createElement('b'); nick.className = 'truck-nick'; nick.textContent = truckNick(color);
+      b.appendChild(nick);
+    }
+    const line = document.createElement('span'); line.textContent = placeLabel(name);
+    b.appendChild(line);
+    if (name === current){ const now = document.createElement('small'); now.className = 'tf-now'; now.textContent = t('tf.now'); b.appendChild(now); }
+    b.onclick = function(){ pickTruckFix(name); };
+    box.appendChild(b);
+  });
+  $('truckFix').classList.add('open'); $('truckFix').scrollTop = 0;
+}
+function pickTruckFix(name){
+  const j = tfJob;
+  $('truckFix').classList.remove('open');
+  if (!j || name === j.current) return;
+  buzz(35);
+  queueOffice('settruck', { worker: j.who, date: j.date, truck: name },
+              { worker: j.who, weekStart: isoWeekStart(j.date, j.who) });
+  paintCrewPages();
+  toast(t('tf.moving', j.who, truckTitle(name)));
+}
+$('tfBack').onclick = function(){ $('truckFix').classList.remove('open'); };
+$('tpBack').onclick = function(){ $('truckPage').classList.remove('open'); };
+$('cdBack').onclick = function(){ $('crewDay').classList.remove('open'); };
+
+/* When the sheet has taken it, the pages show the sheet again. */
+async function reloadCrews(){
+  if (!$('crews').classList.contains('open')) return;
+  const mine = ++crewsAsk;
+  try {
+    const d = await ask({ action:'crews', days:14 });
+    if (d && d.ok && mine === crewsAsk){ keepCopy('crews', d); renderCrews(d.days || []); }
+  } catch(e){ /* the saved one, with the change on top, stays up */ }
+}
+
+
 /* ═══════════ what's next ═══════════
    The round comes off the company calendar by way of the script — no phone ever
    signs in to Google. Silent when there is nothing booked or no signal: an empty
@@ -3950,12 +4640,53 @@ function mapsHref(where){
   return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(where);
 }
 
-/* Google Maps opens its own app when it is installed and the browser otherwise,
-   which is the behaviour a man wants without being asked which he prefers. */
+/* v86: Apple Maps or Google Maps, his pick each time. Both are plain links:
+   the phone opens the maps app itself, and the website when it has none. The
+   one he used last is the coloured one, so the usual tap is in the same place. */
+function appleMapsHref(where){
+  return 'https://maps.apple.com/?daddr=' + encodeURIComponent(where) + '&dirflg=d';
+}
 function openMaps(where){
   if (!where) return;
-  window.open(mapsHref(where), '_blank', 'noopener');
+  $('mpWhere').textContent = where;
+  $('mpApple').href = appleMapsHref(where);
+  $('mpGoogle').href = mapsHref(where);
+  const last = DB.get('jh.maps', isIOS ? 'apple' : 'google');
+  $('mpApple').classList.toggle('safe', last === 'apple');
+  $('mpGoogle').classList.toggle('safe', last === 'google');
+  $('mapPick').classList.add('open'); $('mapPick').scrollTop = 0;
 }
+function closeMaps(){ $('mapPick').classList.remove('open'); }
+$('mpBack').onclick = closeMaps;
+[['mpApple', 'apple'], ['mpGoogle', 'google']].forEach(function(p){
+  $(p[0]).onclick = function(){
+    DB.set('jh.maps', p[1]); buzz(12);
+    setTimeout(closeMaps, 400);   // the link goes first; the sheet is gone when he comes back
+  };
+});
+
+/* v87: the customer's number comes off the booking's notes ("Customer number:
+   978-555-1234"), read by the script. Both buttons are Quo's own links, so the
+   call or text goes out from the business line in the Quo app, never from the
+   man's own number. Text is the coloured one: most of these are "on our way". */
+function fmtPhone(p){
+  const d = String(p || '').replace(/\D/g, '').slice(-10);
+  return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : String(p || '');
+}
+function openPhone(j){
+  if (!j || !j.phone) return;
+  const n = encodeURIComponent(j.phone);
+  $('qpWho').textContent = j.title || '';
+  $('qpNum').textContent = fmtPhone(j.phone);
+  $('qpText').href = 'openphone://message?number=' + n;
+  $('qpCall').href = 'openphone://dial?number=' + n + '&action=call';
+  $('quoPick').classList.add('open'); $('quoPick').scrollTop = 0;
+}
+function closePhone(){ $('quoPick').classList.remove('open'); }
+$('qpBack').onclick = closePhone;
+['qpText', 'qpCall'].forEach(function(id){
+  $(id).onclick = function(){ buzz(12); setTimeout(closePhone, 400); };
+});
 
 /* What goes in the left-hand column of a job: that it is finished, the time it
    was booked for, or that it is the one in hand. The end of a slot means
@@ -4146,6 +4877,7 @@ function paintNext(){
   const go = $('nextGo');
   go.classList.toggle('off', !j.where);
   go.setAttribute('aria-disabled', j.where ? 'false' : 'true');
+  $('nextCall').hidden = !j.phone;
 }
 
 async function loadSchedule(){
@@ -4167,7 +4899,7 @@ async function loadSchedule(){
                  at: Date.now() };
     paintNext();
     // an open board is rebuilt from the new objects, so its rows never go stale
-    if ($('schedule').classList.contains('open')) renderSchedule();
+    if ($('schedule').classList.contains('open') && calView === 'day') renderSchedule();
   } catch(e){ /* no signal; whatever was last known stays on screen */ }
 }
 
@@ -4217,6 +4949,15 @@ function renderSchedule(){
     what.appendChild(b); what.appendChild(sp);
 
     row.appendChild(when); row.appendChild(what);
+
+    if (j.phone){
+      const ph = document.createElement('button');
+      ph.type = 'button'; ph.className = 'next-go next-call';
+      ph.setAttribute('aria-label', t('next.phone'));
+      ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>';
+      ph.onclick = function(e){ e.stopPropagation(); openPhone(j); buzz(12); };
+      row.appendChild(ph);
+    }
 
     if (j.where){
       const go = document.createElement('button');
@@ -4326,16 +5067,21 @@ function closeSchedule(){ $('schedule').classList.remove('open'); }
 
 $('sdToday').onclick = function(){ schedView = 'today'; renderSchedule(); buzz(12); };
 $('sdNext').onclick  = function(){ schedView = 'day';   renderSchedule(); buzz(12); };
-$('truckChip').onclick = function(){ openSchedule(); buzz(12); };
+$('truckChip').onclick = function(){ calView = 'day'; goTab('cal'); };
 $('schedBack').onclick = closeSchedule;
 $('nextJob').onclick = function(e){
-  // the pin is its own action; the rest of the card opens the day
+  // the phone and the pin are their own actions; the rest of the card opens the day
+  if ($('nextCall').contains(e.target)){
+    const pj = currentJob();
+    if (pj && pj.phone){ openPhone(pj); buzz(12); }
+    return;
+  }
   if ($('nextGo').contains(e.target)){
-    const j = schedule.jobs[0];
+    const j = currentJob();     // the job the card shows, not the first of the day
     if (j && j.where){ openMaps(j.where); buzz(12); }
     return;
   }
-  openSchedule();
+  calView = 'day'; goTab('cal');
 };
 
 /* ═══════════ a share of what he brought in ═══════════
@@ -4435,16 +5181,30 @@ function renderWeekDetail(){
 
   const box = $('dwDays'); box.innerHTML = '';
   d.days.forEach(function(day){
-    // a day moved to its month tab is history: shown, never changed
-    // nor while a saved copy is up: the fresh one may already differ
-    const canChange = d.canEdit && !d.paid && !day.archived && !d.stale;
+    box.appendChild(dayCard(day, {
+      // a day moved to its month tab is history: shown, never changed
+      // nor while a saved copy is up: the fresh one may already differ
+      canChange: d.canEdit && !d.paid && !day.archived && !d.stale,
+      canCopy: canPay, who: dwWorker,
+      // named from its date: Andy's week does not start on the crew's day
+      title: dayNameOn(day.date) + '  ·  ' + (fmtDayNum(dayMs(day.date)) || '')
+    }));
+  });
+}
+/* One person's day as a card: the hours, the truck and who was on it, every
+   clock-in, clock-out and break, each a tap to fix when it may be changed.
+   The week page draws one per day; the day page one per person. o.ready runs
+   before any fix is opened, so the sheet knows whose day it is. */
+function dayCard(day, o){
+    const canChange = o.canChange;
+    const go = function(fn){ return function(){ if (o.ready) o.ready(); fn(); }; };
     const card = document.createElement('div');
     card.className = 'dw-day' + (day.hours ? '' : ' empty');
 
     const top = document.createElement('div'); top.className = 'dw-day-top';
     const nm = document.createElement('b');
-    // named from its date: Andy's week does not start on the crew's day
-    nm.textContent = dayNameOn(day.date) + '  ·  ' + (fmtDayNum(dayMs(day.date)) || '');
+    if (o.whoTitle) nm.className = 'dw-who';
+    nm.textContent = o.title;
     top.appendChild(nm);
     // the hours, with the day's break time quietly underneath
     const sum = document.createElement('span'); sum.className = 'dw-sum';
@@ -4467,13 +5227,26 @@ function renderWeekDetail(){
     card.appendChild(top);
 
     // which truck, and who was on it too
-    (day.crew || []).forEach(function(c){
-      const p = document.createElement('p'); p.className = 'dw-crew';
+    const truckFix = function(cur){        // v91: put him on the truck he was really on
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'dw-tfix';
+      bt.textContent = t(cur ? 'tf.change' : 'tf.set');
+      bt.onclick = go(function(){ openTruckFix(o.who || dwWorker, day.date, cur); });
+      return bt;
+    };
+    (day.crew || []).forEach(function(c, i){
+      const p = document.createElement('p'); p.className = 'dw-crew' + (c.pending ? ' cw-pending' : '');
       const tb = document.createElement('b'); tb.textContent = placeLabel(c.truck);
       p.appendChild(tb);
-      p.appendChild(document.createTextNode('  ·  ' + (c.with && c.with.length ? t('day.with', c.with.join(', ')) : t('day.noOneElse'))));
+      p.appendChild(document.createTextNode('  ·  ' + (c.pending ? t('oq.day') : c.with && c.with.length ? t('day.with', c.with.join(', ')) : t('day.noOneElse'))));
+      if (canChange && i === 0) p.appendChild(truckFix(c.truck));
       card.appendChild(p);
     });
+    if (canChange && !(day.crew || []).length && (day.punches || []).some(function(x){ return x.type === 'in'; })){
+      const p = document.createElement('p'); p.className = 'dw-crew';
+      const tb = document.createElement('b'); tb.textContent = t('tf.none');
+      p.appendChild(tb); p.appendChild(truckFix(''));
+      card.appendChild(p);
+    }
 
     if (!day.punches.length){
       const none = document.createElement('p');
@@ -4510,7 +5283,7 @@ function renderWeekDetail(){
     items.forEach(function(it){
       if (it.punch){
         const p = it.punch;
-        const row = line('dw-punch', function(){ openEditPunch(day.date, p); });
+        const row = line('dw-punch', go(function(){ openEditPunch(day.date, p); }));
         const lbl = document.createElement('span'); lbl.className = 'lbl';
         lbl.textContent = p.type === 'in' ? t('day.in') : t('day.out');
         const tm = document.createElement('span'); tm.className = 'tm';
@@ -4518,8 +5291,8 @@ function renderWeekDetail(){
         row.appendChild(lbl); row.appendChild(tm);
         if (p.pending || p.edited){
           const mk = document.createElement('span');
-          mk.className = 'mark' + (p.pending ? ' saving' : '');
-          mk.textContent = p.pending ? t('oq.pending') : editedWord(p);
+          mk.className = 'mark' + (p.pending ? ' saving' : p.editedBy === AUTO_OUT_BY ? ' auto' : '');
+          mk.textContent = p.pending ? t('oq.pending') : editedWord(p, o.who);
           row.appendChild(mk);
         }
         chevron(row);
@@ -4527,7 +5300,7 @@ function renderWeekDetail(){
         return;
       }
       const b = it.brk;
-      const blk = line('dw-break', function(){ openEditBreak(day.date, b); });
+      const blk = line('dw-break', go(function(){ openEditBreak(day.date, b); }));
       const lbl = document.createElement('span'); lbl.className = 'lbl'; lbl.textContent = t('day.brk');
       const span = document.createElement('span'); span.className = 'span';
       span.textContent = fmtTime(b.startMs) + ' → ' +
@@ -4536,7 +5309,7 @@ function renderWeekDetail(){
         const why = document.createElement('em');
         why.textContent = b.pending ? t('oq.pending')
           : [!b.endMs ? t('day.brkOpen') : '', b.toClockOut ? t('day.brkToOut') : '',
-             b.late ? t('day.late') : '', b.edited && !b.late ? editedWord(b) : ''].filter(Boolean).join('  ·  ');
+             b.late ? t('day.late') : '', b.edited && !b.late ? editedWord(b, o.who) : ''].filter(Boolean).join('  ·  ');
         span.appendChild(why);
       }
       blk.appendChild(lbl); blk.appendChild(span);
@@ -4565,23 +5338,23 @@ function renderWeekDetail(){
       add.type = 'button'; add.className = 'dw-addone'; add.textContent = t('day.addOne');
       // a break needs a shift to sit in, so only offered on a day that has one
       const canBreak = day.punches.length > 0;
-      add.onclick = function(){ openAddToDay(day.date, canBreak); };
+      add.onclick = go(function(){ openAddToDay(day.date, canBreak); });
       card.appendChild(add);
-      if (canPay && day.copy && day.copy.length){
+      if (o.canCopy && day.copy && day.copy.length){
         const cp = document.createElement('button');
         cp.type = 'button'; cp.className = 'dw-addone dw-copy'; cp.textContent = t('day.copyBrk');
-        cp.onclick = function(){ openCopyBreak(day); };
+        cp.onclick = go(function(){ openCopyBreak(day); });
         card.appendChild(cp);
       }
     }
-    box.appendChild(card);
-  });
+    return card;
 }
 
 /* "corrected" — or, when the person whose week it is changed it himself, his name
    and what it used to say. */
-function editedWord(x){
-  if (!x.editedBy || x.editedBy !== dwWorker) return t('day.edited');
+function editedWord(x, who){
+  if (x.editedBy === AUTO_OUT_BY) return t('day.auto');
+  if (!x.editedBy || x.editedBy !== (who || dwWorker)) return t('day.edited');
   return t('day.editedBy', x.editedBy) + (x.original ? '  ·  ' + t('jb.was', x.original) : '');
 }
 /* For the office, on top of the week: he changed his own hours, and what. */
@@ -4645,7 +5418,7 @@ function dayWords(err){
             'no such break': t('ba.gone'), 'bad time': t('tf.badTime'),
             'busy, retry': t('srv.busy'), 'not allowed': t('srv.denied'),
             'no shift': t('ba.noShift'), 'overlaps': t('ba.overlap'), 'not yet': t('ba.future'),
-            'ends before it starts': t('ba.order') })[err] || t('net.fail');
+            'ends before it starts': t('ba.order'), 'no clock-in that day': t('tf.noIn') })[err] || t('net.fail');
 }
 
 /* One line of a day, changed or added: a clock-in, a clock-out or a break.
@@ -4684,6 +5457,7 @@ function queueOffice(action, payload, where){
   hoursDirty = true;
   applyLocal(item);
   renderWeekDetail();
+  if ($('dayAll').classList.contains('open')){ applyDay(item); renderDayAll(); }
   paintSaving();
   sendOffice();
 }
@@ -4705,9 +5479,10 @@ async function sendOffice(){
   const batch = mine.slice(0, 20);
   const want = $('dayWeek').classList.contains('open') && dwWorker && dwStart
     ? { worker: dwWorker, weekStart: dwStart } : null;
+  const wantDay = $('dayAll').classList.contains('open') && daDate ? { date: daDate } : null;
   let again = false, settled = false;
   try {
-    const d = await ask({ action:'batchedit', week: want,
+    const d = await ask({ action:'batchedit', week: want, day: wantDay,
       edits: batch.map(function(i){ return Object.assign({ eid: i.eid, action: i.action }, i.payload); }) });
     if (!d || !d.ok){
       if (d && (d.error === 'not allowed' || d.error === 'unauthorized')){
@@ -4735,11 +5510,20 @@ async function sendOffice(){
         reapplyLocal();
         renderWeekDetail();
       } else if ($('dayWeek').classList.contains('open')) loadWeekDetail();
+      // and the day page, everybody on it as they now stand
+      if (d.day && d.day.ok && wantDay && daDate === d.day.date){
+        keepCopy('dayall|' + d.day.date, d.day);
+        daData = Object.assign({}, d.day, { stale: false });
+        reapplyDay();
+        renderDayAll();
+      } else if ($('dayAll').classList.contains('open')) loadDayAll();
     }
   } catch(e){ again = true; }
   finally { oqSending = false; paintSaving(); }
-  if (settled && $('owner').classList.contains('open') && !$('dayWeek').classList.contains('open')) refreshHours();
+  if (settled && $('owner').classList.contains('open') && !$('dayWeek').classList.contains('open') &&
+      !$('dayAll').classList.contains('open')) refreshHours();
   if (settled && $('owner').classList.contains('open')) loadRightNow(false);
+  if (settled) reloadCrews();
   if (oqMine().length){
     clearTimeout(oqTimer);
     oqTimer = setTimeout(sendOffice, again ? 6000 : 200);
@@ -4754,7 +5538,20 @@ function applyLocal(item){
   if (!d.__own){ d.days = JSON.parse(JSON.stringify(d.days)); d.__own = true; }   // never the saved copy
   const p = item.payload;
   const day = d.days.filter(function(x){ return x.date === p.date; })[0];
-  if (!day) return;
+  if (day) changeDay(day, item);
+}
+/* The same on the day page: the person's card for that date. */
+function applyDay(item){
+  const d = daData, p = item.payload || {};
+  if (!d || !d.people || p.date !== d.date) return;
+  if (!d.__own){ d.people = JSON.parse(JSON.stringify(d.people)); d.__own = true; }
+  const day = d.people.filter(function(x){ return x.worker === item.worker; })[0];
+  if (day) changeDay(day, item);
+}
+function reapplyDay(){ oqMine().forEach(applyDay); }
+/* What one queued change does to one day, until the sheet answers. */
+function changeDay(day, item){
+  const p = item.payload;
   day.punches = day.punches || []; day.breaks = day.breaks || [];
   const mins = function(a, b){ return Math.round((b - a) / 60000); };
   if (item.action === 'editpunch'){
@@ -4778,6 +5575,8 @@ function applyLocal(item){
     }
   } else if (item.action === 'voidbreak'){
     day.breaks = day.breaks.filter(function(q){ return q.startId !== p.startId; });
+  } else if (item.action === 'settruck'){
+    day.crew = [{ truck: p.truck, with: [], pending: true }];
   }
   day.pending = true;
 }
@@ -4941,6 +5740,695 @@ async function openPayments(){
   });
 }
 $('phBack').onclick = function(){ $('payHist').classList.remove('open'); };
+
+/* ═══════════ hours by day (v85) ═══════════
+   One day, everybody who was on the clock: each person's day the way their own
+   week shows it, every line a tap to fix, and one break put on the whole crew
+   at once. Full admins only — the sheet checks. Changes go in the same queue as
+   the week page's, so they keep on the phone and send when there is signal. */
+const AUTO_OUT_BY = 'Auto clock-out';          // the night check's name — must match Code.gs
+let daDate = null, daData = null;
+function openDayAll(date){
+  daDate = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? date : ymd(new Date());
+  daData = null;
+  $('daDays').innerHTML = '';
+  $('dayAll').classList.add('open'); $('dayAll').scrollTop = 0;
+  paintDayHead();
+  loadDayAll(true);
+}
+function closeDayAll(){
+  $('dayAll').classList.remove('open'); daData = null;
+  if (hoursDirty) refreshHours();
+}
+function paintDayHead(){
+  $('daDay').textContent = fmtDayLong(dayMs(daDate)) || daDate;
+  $('daNext').disabled = daDate >= ymd(new Date());
+  $('daPick').value = daDate; $('daPick').max = ymd(new Date());
+  if (!daData){ $('daSub').textContent = t('loading'); $('daAllBrk').hidden = true; }
+}
+async function loadDayAll(useSaved){
+  const date = daDate, what = 'dayall|' + date;
+  const current = function(){ return daDate === date && $('dayAll').classList.contains('open'); };
+  const show = function(d, fresh){ daData = Object.assign({}, d, { stale: !fresh }); reapplyDay(); renderDayAll(); };
+  const fail = function(){ $('daSub').textContent = t('hrs.fail'); };
+  if (useSaved){ await loadWithCopy(what, { action:'dayall', date: date }, show, current, fail); return; }
+  try {
+    const d = await ask({ action:'dayall', date: date });
+    if (!d || !d.ok) throw new Error('failed');
+    keepCopy(what, d);
+    if (current()) show(d, true);
+  } catch(e){ if (current()) fail(); }
+}
+function dayCanChange(pe){ return !!daData && !daData.stale && !pe.paid && !pe.archived; }
+function renderDayAll(){
+  const d = daData;
+  if (!d) return;
+  paintDayHead();
+  const people = d.people || [];
+  const total = people.reduce(function(a, x){ return a + (Number(x.hours) || 0); }, 0);
+  $('daSub').textContent = !people.length ? t('da.none')
+    : people.length === 1 ? t('da.sum1', hrsText(total)) : t('da.sumN', people.length, hrsText(total));
+  $('daAllBrk').hidden = !people.some(dayCanChange);
+  const box = $('daDays'); box.innerHTML = '';
+  people.forEach(function(pe){
+    const card = dayCard(pe, {
+      canChange: dayCanChange(pe), canCopy: true, who: pe.worker, title: pe.worker, whoTitle: true,
+      // the fix sheets work on one person's week: point them at this one
+      ready: function(){ dwWorker = pe.worker; dwStart = pe.weekStart; dwData = null; }
+    });
+    if (pe.paid){
+      const lk = document.createElement('p'); lk.className = 'dw-old'; lk.textContent = t('da.paid');
+      card.appendChild(lk);
+    }
+    box.appendChild(card);
+  });
+}
+$('daBack').onclick = closeDayAll;
+$('daPrev').onclick = function(){ daDate = isoPlus(daDate, -1); daData = null; paintDayHead(); $('daDays').innerHTML = ''; loadDayAll(true); buzz(12); };
+$('daNext').onclick = function(){
+  if (daDate >= ymd(new Date())) return;
+  daDate = isoPlus(daDate, 1); daData = null; paintDayHead(); $('daDays').innerHTML = ''; loadDayAll(true); buzz(12);
+};
+$('daPick').onchange = function(){
+  const v = this.value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v > ymd(new Date())) return;
+  daDate = v; daData = null; paintDayHead(); $('daDays').innerHTML = ''; loadDayAll(true);
+};
+$('hByDay').onclick = function(){
+  // the day picked on the Hours page, or today
+  const iso = hoursData.sel === 0 ? hoursData.nowISO : hoursData.prevISO;
+  const picked = hoursData.day >= 0 && iso ? (hourDays(iso).filter(function(x){ return x.i === hoursData.day; })[0] || {}).iso : null;
+  openDayAll(picked || ymd(new Date()));
+};
+
+/* One break, on everybody it fits: the times once, then everybody on the
+   clock then is ticked; untick whoever did not take it. Each one goes in as
+   its own break, checked by the sheet like one added by hand. */
+let dbTicks = {};
+function dbIntervals(pe){
+  // clock-in to clock-out, from the day's own lines; one still open runs to now
+  const ps = (pe.punches || []).filter(function(p){ return p.type === 'in' || p.type === 'out'; })
+    .slice().sort(function(a, b){ return a.ms - b.ms; });
+  const out = []; let open = null;
+  ps.forEach(function(p){
+    if (p.type === 'in') open = p.ms;
+    else if (open != null){ out.push([open, p.ms]); open = null; }
+  });
+  if (open != null) out.push([open, Date.now()]);
+  return out;
+}
+function dbState(pe, a, b){
+  if (!dayCanChange(pe)) return 'paid';
+  if (a == null) return 'on';
+  if (!dbIntervals(pe).some(function(x){ return x[0] <= a && b <= x[1]; })) return 'notOn';
+  if ((pe.breaks || []).some(function(x){ return x.startMs < b && (x.endMs || Infinity) > a; })) return 'hasBrk';
+  return 'on';
+}
+function dbTimes(){
+  const f = $('dbFrom').value, to = $('dbTo').value;
+  if (!f || !to || to.slice(0, 5) <= f.slice(0, 5)) return null;
+  return { f: f.slice(0, 5), to: to.slice(0, 5), a: localMs(daDate, f.slice(0, 5)), b: localMs(daDate, to.slice(0, 5)) };
+}
+function paintDbList(){
+  const tm = dbTimes();
+  const box = $('dbList'); box.innerHTML = '';
+  (daData && daData.people || []).forEach(function(pe){
+    const state = dbState(pe, tm ? tm.a : null, tm ? tm.b : null);
+    const can = state === 'on';
+    if (!can) dbTicks[pe.worker] = false;
+    else if (dbTicks[pe.worker] == null) dbTicks[pe.worker] = true;
+    const row = document.createElement('button');
+    row.type = 'button'; row.className = 'da-row' + (dbTicks[pe.worker] ? ' on' : '');
+    row.disabled = !can;
+    row.setAttribute('aria-pressed', dbTicks[pe.worker] ? 'true' : 'false');
+    const box2 = document.createElement('i'); row.appendChild(box2);
+    const txt = document.createElement('span');
+    const nm = document.createElement('b'); nm.textContent = pe.worker; txt.appendChild(nm);
+    const why = document.createElement('em');
+    why.textContent = t({ on: 'da.on', notOn: 'da.notOn', hasBrk: 'da.hasBrk', paid: 'da.paid' }[state]);
+    txt.appendChild(why); row.appendChild(txt);
+    row.onclick = function(){ dbTicks[pe.worker] = !dbTicks[pe.worker]; paintDbList(); buzz(8); };
+    box.appendChild(row);
+  });
+}
+$('daAllBrk').onclick = function(){
+  if (!daData) return;
+  dbTicks = {};
+  $('dbFrom').value = ''; $('dbTo').value = '';
+  $('dbFrom').classList.remove('bad'); $('dbTo').classList.remove('bad');
+  $('dbErr').hidden = true;
+  $('dbSub').textContent = fmtDayLong(dayMs(daDate)) || daDate;
+  paintDbList();
+  $('daBrk').classList.add('open'); $('daBrk').scrollTop = 0;
+};
+$('dbFrom').onchange = $('dbTo').onchange = function(){ $('dbErr').hidden = true; paintDbList(); };
+$('dbBack').onclick = function(){ $('daBrk').classList.remove('open'); };
+$('dbSave').onclick = function(){
+  const tm = dbTimes();
+  $('dbFrom').classList.toggle('bad', !$('dbFrom').value); $('dbTo').classList.toggle('bad', !$('dbTo').value);
+  const err = function(m){ $('dbErr').textContent = m; $('dbErr').hidden = false; };
+  if (!$('dbFrom').value || !$('dbTo').value) return err(t('da.pickTimes'));
+  if (!tm){ $('dbTo').classList.add('bad'); return err(t('ba.order')); }
+  const who = (daData.people || []).filter(function(pe){ return dbTicks[pe.worker] && dbState(pe, tm.a, tm.b) === 'on'; });
+  if (!who.length) return err(t('da.nobody'));
+  who.forEach(function(pe){
+    queueOffice('addbreak', { worker: pe.worker, date: daDate, from: tm.f, to: tm.to,
+                              startPid: 'adm_' + uid(), endPid: 'adm_' + uid() },
+                { worker: pe.worker, weekStart: pe.weekStart });
+  });
+  buzz(35);
+  $('daBrk').classList.remove('open');
+  toast(who.length === 1 ? t('da.queued1') : t('da.queued', who.length));
+};
+
+/* ═══════════ going back (v85) ═══════════
+   A page opened from the menu goes back to the menu, not to the clock. Pages
+   opened on top of another already went back to it: they stack. */
+(function(){
+  let menuTapAt = 0, backTapAt = 0;
+  $('menu').addEventListener('click', function(e){
+    if (e.target.closest('button')) menuTapAt = Date.now();
+  }, true);
+  document.addEventListener('click', function(e){
+    if (e.target.closest('.back')) backTapAt = Date.now();
+  }, true);
+  const seen = new WeakMap();
+  const watch = new MutationObserver(function(list){
+    list.forEach(function(m){
+      const el = m.target;
+      if (el.id === 'menu') return;
+      const open = el.classList.contains('open'), was = seen.get(el) || false;
+      seen.set(el, open);
+      if (open && !was){
+        if (Date.now() - menuTapAt < 1500 && !$('menu').classList.contains('open')) el.dataset.back = 'menu';
+        else delete el.dataset.back;
+      } else if (!open && was && el.dataset.back === 'menu'){
+        delete el.dataset.back;
+        const another = document.querySelector('.overlay.open');
+        if (Date.now() - backTapAt < 1500 && !another && unlocked && worker){
+          paintMenu(); $('menu').classList.add('open');
+        }
+      }
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.overlay'), function(el){
+    seen.set(el, el.classList.contains('open'));
+    watch.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+
+/* ═══════════ the bottom bar (v88) ═══════════
+   Every page has a fixed place now instead of living behind the menu. A tab
+   opens the very pages the menu always opened — the same code and the same
+   data — so nothing anybody could do before is gone, and whatever is not on
+   someone's bar is still in More. The bar shows on the clock and on the tabs'
+   own pages, and steps aside for anything opened on top of them, which has its
+   own Go back. */
+const TAB_ICONS = {
+  clock: '<circle cx="12" cy="12.6" r="8"/><path d="M12 8.2v4.4l2.9 1.9M9.6 2.9h4.8"/>',
+  cal:   '<rect x="3.8" y="5.1" width="16.4" height="15" rx="2.6"/><path d="M3.8 9.7h16.4M8.3 3.1v3.6M15.7 3.1v3.6"/><path d="M8 13.6h2M14 13.6h2M8 16.9h2"/>',
+  hours: '<path d="M4.6 20V13.5M9.5 20V8.5M14.5 20v-9M19.4 20V4.8"/>',
+  week:  '<path d="M4.6 20V13.5M9.5 20V8.5M14.5 20v-9M19.4 20V4.8"/>',
+  jobs:  '<rect x="5" y="4.4" width="14" height="16.2" rx="2.3"/><path d="M9.2 4.4V3h5.6v1.4M8.6 10h6.8M8.6 13.4h6.8M8.6 16.8h4.2"/>',
+  quotes:'<path d="M4.4 5.2h15.2v10.4H11l-4.6 3.9v-3.9h-2z"/><path d="M8.6 9.2h6.8M8.6 12h4.4"/>',
+  more:  '<circle class="f" cx="5.6" cy="12" r="1.55"/><circle class="f" cx="12" cy="12" r="1.55"/><circle class="f" cx="18.4" cy="12" r="1.55"/>'
+};
+const TAB_SETS = {
+  owner: [
+    { key: 'clock', label: 'tab.clock', pages: [] },
+    { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
+    { key: 'hours', label: 'tab.hours', pages: ['owner', 'payHist', 'commCalc'], seg: ['seg.hours', 'seg.pay', 'seg.comm'] },
+    { key: 'jobs',  label: 'tab.jobs',  pages: ['work', 'quotes', 'reviews'], seg: ['seg.work', 'seg.follow', 'seg.reviews'] },
+    { key: 'more',  label: 'tab.more',  pages: ['menu'] }],
+  jobs: [                                 // Andy: quotes to follow up get a tab of their own
+    { key: 'clock', label: 'tab.clock', pages: [] },
+    { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
+    { key: 'jobs',  label: 'tab.jobs',  pages: ['work', 'reviews'], seg: ['seg.work', 'seg.reviews'] },
+    { key: 'quotes',label: 'tab.quotes',pages: ['quotes'] },
+    { key: 'more',  label: 'tab.more',  pages: ['menu'] }],
+  crew: [
+    { key: 'clock', label: 'tab.clock', pages: [] },
+    { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
+    { key: 'week',  label: 'tab.week',  pages: ['owner', 'myjobs'], seg: ['seg.hours', 'seg.myjobs'] },
+    { key: 'more',  label: 'tab.more',  pages: ['menu'] }]
+};
+/* What each page's menu button always did, called as it was. */
+const PAGE_OPEN = {
+  schedule: function(){ openCalendar(); },
+  owner:    function(){ $('mOwner').onclick(); },
+  myjobs:   function(){ $('mMine').onclick(); },
+  work:     function(){ $('mWork').onclick(); },
+  quotes:   function(){ $('mQuotes').onclick(); },
+  reviews:  function(){ $('mReviews').onclick(); },
+  payHist:  function(){ openPayments(); },
+  commCalc: function(){ $('mComm').onclick(); },
+  menu:     function(){ $('who').onclick(); }
+};
+const ALL_TAB_PAGES = Object.keys(PAGE_OPEN);
+const MOVE_MS = 180;
+const tabs = { sig: '', cur: 'clock', last: {}, busy: null, leaving: [], lifted: null, timer: 0, dotAt: 0, dots: {} };
+
+function tabList(){ return isOwner() ? TAB_SETS.owner : isJobAdmin() ? TAB_SETS.jobs : TAB_SETS.crew; }
+function tabByKey(key){ return tabList().filter(function(x){ return x.key === key; })[0] || null; }
+function tabOfPage(id){ return tabList().filter(function(x){ return x.pages.indexOf(id) >= 0; })[0] || null; }
+function tabIndex(key){ const l = tabList(); for (let i = 0; i < l.length; i++) if (l[i].key === key) return i; return 0; }
+function rootPages(){ return [].concat.apply([], tabList().map(function(x){ return x.pages; })); }
+function tabsLive(){ return !!(worker && unlocked && !document.body.classList.contains('locked')); }
+
+function paintTabs(){
+  const list = tabList(), sig = list.map(function(x){ return x.key; }).join() + '|' + lang;
+  if (sig !== tabs.sig){
+    tabs.sig = sig;
+    const row = $('tbRow');
+    [].slice.call(row.querySelectorAll('.tb')).forEach(function(b){ b.remove(); });
+    row.style.setProperty('--n', list.length);
+    list.forEach(function(tb){
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tb'; b.dataset.tab = tb.key;
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_ICONS[tb.key] + '</svg><span></span><i class="tb-dot"></i>';
+      b.querySelector('span').textContent = t(tb.label);
+      b.onclick = function(){ goTab(tb.key); };
+      row.appendChild(b);
+    });
+    tabs.placed = false;
+    tabs.segFor = '';
+  }
+  syncTabs();
+}
+
+/* Where we are, worked out from what is open — so a page opened any other way
+   (the truck chip, a menu button) still lights the right tab. */
+function syncTabs(){
+  const live = tabsLive(), roots = rootPages();
+  const open = [].filter.call(document.querySelectorAll('.overlay.open'), function(el){
+    return tabs.leaving.indexOf(el) < 0;
+  });
+  const stray = open.some(function(el){ return roots.indexOf(el.id) < 0; });
+  $('tabbar').classList.toggle('away', !live || stray);
+  document.body.classList.toggle('tabs-on', live);
+  ALL_TAB_PAGES.forEach(function(id){ const el = $(id); if (el) el.classList.toggle('tabroot', live && roots.indexOf(id) >= 0); });
+
+  const mine = open.filter(function(el){ return roots.indexOf(el.id) >= 0; });
+  const top = mine.length ? mine[mine.length - 1] : null;
+  const tb = tabs.busy ? tabByKey(tabs.busy.to) : (top ? tabOfPage(top.id) : null);
+  tabs.cur = tb ? tb.key : 'clock';
+  if (top && tb && !tabs.busy) tabs.last[tb.key] = top.id;
+  paintPill();
+  placeSeg(tabs.busy ? (tabs.busy.page ? $(tabs.busy.page) : null) : top);
+  paintTabDots();
+}
+
+function paintPill(){
+  const row = $('tbRow'), pill = $('tbPill');
+  const btn = row.querySelector('.tb[data-tab="' + tabs.cur + '"]');
+  [].forEach.call(row.querySelectorAll('.tb'), function(b){
+    const on = b === btn;
+    if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
+    b.setAttribute('aria-current', on ? 'page' : 'false');
+  });
+  if (!btn || !btn.offsetWidth) return;
+  const x = btn.offsetLeft, w = btn.offsetWidth;
+  const was = pill.dataset.x;
+  if (!tabs.placed){ pill.classList.add('still'); }
+  pill.style.width = w + 'px';
+  pill.style.transform = 'translate3d(' + x + 'px,0,0)';
+  if (!tabs.placed){ void pill.offsetWidth; pill.classList.remove('still'); tabs.placed = true; }
+  else if (was !== undefined && was !== String(x)){
+    // the blob stretches as it travels and settles when it lands
+    const blob = pill.firstElementChild;
+    blob.classList.remove('go'); void blob.offsetWidth; blob.classList.add('go');
+  }
+  pill.dataset.x = String(x);
+}
+window.addEventListener('resize', function(){ tabs.placed = false; paintPill(); });
+
+/* Red dots, from what the phone already has: an auto clock-out nobody has
+   checked (Hours), jobs that disagree (Jobs), a follow-up due (Quotes), a phone
+   waiting to be let in (More). Never asks the server by itself. */
+function paintTabDots(){
+  if (Date.now() - tabs.dotAt > 2500){
+    tabs.dotAt = Date.now();
+    const d = {};
+    try {
+      const sum = savedCopy('summary');
+      d.hours = !!(isOwner() && sum && JSON.stringify(sum.data).indexOf('"autoOut":true') >= 0);
+      const jw = savedCopy('jobs|' + weekStartISO(new Date()));
+      d.jobs = !!((isOwner() || isJobAdmin()) && jw && jw.data && jw.data.toReview > 0);
+      const oq = savedCopy('openquotes'), today = ymd(Date.now());
+      const due = !!(oq && oq.data && (oq.data.quotes || []).some(function(q){ return q.next && q.next <= today; }));
+      d.quotes = isJobAdmin() && due;
+      if (isOwner() && due) d.jobs = true;
+      d.more = isOwner() && typeof waitingNow !== 'undefined' && waitingNow.length > 0;
+    } catch(e){ /* a dot is a nicety */ }
+    tabs.dots = d;
+  }
+  [].forEach.call($('tbRow').querySelectorAll('.tb'), function(b){
+    const dot = b.querySelector('.tb-dot'), on = !!tabs.dots[b.dataset.tab];
+    if (dot.classList.contains('on') !== on) dot.classList.toggle('on', on);
+  });
+}
+
+/* Two or three pages under one tab get a switch across the top of whichever
+   of them is showing. */
+function placeSeg(page){
+  const seg = $('tabSeg');
+  const tb = page ? tabOfPage(page.id) : null;
+  if (!tb || !tb.seg || !tabsLive()){ seg.hidden = true; return; }
+  if (tabs.segFor !== tb.key + '|' + lang){
+    tabs.segFor = tb.key + '|' + lang;
+    seg.innerHTML = '';
+    seg.style.gridTemplateColumns = 'repeat(' + tb.pages.length + ',1fr)';
+    tb.pages.forEach(function(id, i){
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'wk-opt'; b.dataset.page = id;
+      b.textContent = t(tb.seg[i]);
+      b.onclick = function(){
+        const at = tb.pages.indexOf(tabs.last[tb.key] || tb.pages[0]);
+        if (tb.pages[at] === id && $(id).classList.contains('open')) return;
+        buzz(8);
+        showPage(id, i >= at ? 1 : -1, tb.key);
+      };
+      seg.appendChild(b);
+    });
+  }
+  const inner = page.querySelector('.inner');
+  if (inner && seg.parentNode !== inner){
+    // the page on its way out keeps a copy, so nothing on it jumps while it fades
+    const from = seg.parentNode;
+    if (from && tabs.leaving.some(function(el){ return el.contains(from); })){
+      const ghost = seg.cloneNode(true); ghost.removeAttribute('id'); ghost.classList.add('seg-ghost');
+      from.replaceChild(ghost, seg);
+    }
+    inner.insertBefore(seg, inner.firstChild);
+  }
+  [].forEach.call(seg.children, function(b){ b.classList.toggle('on', b.dataset.page === page.id); });
+  seg.hidden = false;
+}
+
+function goTab(key){
+  const tb = tabByKey(key);
+  if (!tb) return;
+  buzz(8);
+  if (key === tabs.cur && !tabs.busy){
+    // the tab you are on: back to the top of it
+    const open = tb.pages.map($).filter(function(el){ return el && el.classList.contains('open'); })[0];
+    if (open) open.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (key === 'clock') sync();
+    return;
+  }
+  const page = tb.pages.length ? (tb.pages.indexOf(tabs.last[key]) >= 0 ? tabs.last[key] : tb.pages[0]) : null;
+  showPage(page, tabIndex(key) >= tabIndex(tabs.cur) ? 1 : -1, key);
+}
+
+/* The move itself. The new page comes in over the old one from the side it
+   sits on in the bar (fast off the mark, easing into place), and the old one
+   goes when it has landed — so there is never a flash of the clock between
+   two pages. Going to the clock, the page slides away instead. */
+function showPage(id, dir, key){
+  finishMove();
+  const roots = rootPages();
+  const leaving = [].filter.call(document.querySelectorAll('.overlay.open'), function(el){
+    return roots.indexOf(el.id) >= 0 && el.id !== id;
+  });
+  tabs.busy = { to: key, page: id };
+  tabs.leaving = leaving;
+  if (id){
+    PAGE_OPEN[id]();
+    // a page that shuts the menu as it opens (they all did) keeps it on screen until we land
+    leaving.forEach(function(el){
+      if (!el.classList.contains('open')) el.classList.add('tab-hold', 'open');
+    });
+    const el = $(id);
+    el.style.zIndex = '22';
+    el.classList.remove('tab-in-r', 'tab-in-l'); void el.offsetWidth;
+    el.classList.add(dir > 0 ? 'tab-in-r' : 'tab-in-l');
+    tabs.lifted = el;
+    tabs.last[key] = id;
+  } else {
+    leaving.forEach(function(el){ el.classList.add(dir > 0 ? 'tab-out-l' : 'tab-out-r'); });
+    const sc = $('app');
+    sc.classList.remove('tab-in-r', 'tab-in-l'); void sc.offsetWidth;
+    sc.classList.add(dir > 0 ? 'tab-in-r' : 'tab-in-l');
+    sync();          // what "Go to clock" always did: send anything stuck in the queue
+  }
+  syncTabs();
+  tabs.timer = setTimeout(finishMove, MOVE_MS);
+}
+function finishMove(){
+  if (!tabs.busy) return;
+  clearTimeout(tabs.timer);
+  const leaving = tabs.leaving;
+  tabs.busy = null; tabs.leaving = [];
+  leaving.forEach(function(el){ el.classList.remove('open', 'tab-hold', 'tab-out-l', 'tab-out-r'); });
+  [].forEach.call(document.querySelectorAll('.seg-ghost'), function(g){ g.remove(); });
+  if (tabs.lifted){ tabs.lifted.style.zIndex = ''; tabs.lifted = null; }
+  syncTabs();
+}
+
+/* More keeps everything the menu had, minus what already has a tab. */
+const MENU_PAGE = { mOwner: 'owner', mMine: 'myjobs', mWork: 'work', mQuotes: 'quotes',
+                    mReviews: 'reviews', mPay: 'payHist', mComm: 'commCalc' };
+function hideTabbedInMenu(){
+  const live = tabsLive(), roots = live ? rootPages() : [];
+  Object.keys(MENU_PAGE).forEach(function(b){
+    const tabbed = roots.indexOf(MENU_PAGE[b]) >= 0;
+    if (b === 'mOwner' || b === 'mMine') $(b).hidden = tabbed;   // paintMenu leaves these two alone
+    else if (tabbed) $(b).hidden = true;
+  });
+  const office = $('mOffice');
+  if (!office.hidden) office.hidden = ![].some.call(office.querySelectorAll('.pick'), function(x){ return !x.hidden; });
+}
+
+/* Watch the pages and the lock, so the bar always matches the screen. */
+(function(){
+  let queued = false;
+  const later = function(){
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function(){ queued = false; paintTabs(); });
+  };
+  const mo = new MutationObserver(later);
+  [].forEach.call(document.querySelectorAll('.overlay'), function(el){
+    mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', later);
+  setInterval(later, 4000);          // a role or a dot can change without a page moving
+  later();
+})();
+
+/* ═══════════ the calendar (v88) ═══════════
+   Day is the round it always was: today's jobs, ticks, track job, mark done.
+   Week and Month read the same books for a longer stretch: every booking with
+   its call/text and directions. The crew get Day and Week, a week either side;
+   the office and Andy can page through months. */
+let calView = 'day', calAnchor = '', calPick = '', calAsk = 0;
+const calData = {};
+function calWide(){ return isOwner() || isJobAdmin(); }
+
+function openCalendar(){
+  if (calView === 'month' && !calWide()) calView = 'week';
+  if (!calAnchor) calAnchor = ymd(Date.now());
+  schedView = 'day';
+  renderSchedule();
+  $('schedule').classList.add('open'); $('schedule').scrollTop = 0;
+  paintCalViews(false);
+  if (calView === 'day') loadSchedule(); else loadRange();
+}
+
+function paintCalViews(swap){
+  const wide = calWide();
+  [].forEach.call($('calViews').children, function(b){
+    b.hidden = b.dataset.v === 'month' && !wide;
+    b.classList.toggle('on', b.dataset.v === calView);
+  });
+  $('calViews').style.gridTemplateColumns = 'repeat(' + (wide ? 3 : 2) + ',1fr)';
+  const day = calView === 'day';
+  $('calDay').hidden = !day;
+  $('calRange').hidden = day;
+  $('schedSub').hidden = !day;
+  if (!day) $('schedTitle').textContent = t('cal.title');
+  else renderSchedule();
+  if (swap){
+    const box = day ? $('calDay') : $('calRange');
+    box.classList.remove('cal-swap'); void box.offsetWidth; box.classList.add('cal-swap');
+  }
+}
+
+[].forEach.call($('calViews').children, function(b){
+  b.onclick = function(){
+    if (calView === b.dataset.v) return;
+    calView = b.dataset.v; buzz(8);
+    calAnchor = ymd(Date.now()); calPick = '';
+    paintCalViews(true);
+    if (calView === 'day') loadSchedule(); else loadRange();
+  };
+});
+
+/* The stretch on screen: a Sunday-to-Saturday week, or the whole weeks that
+   cover a month. */
+function calSpan(){
+  const a = calAnchor || ymd(Date.now());
+  if (calView === 'week') return { from: isoPlus(a, -isoWeekday(a)), days: 7 };
+  const m1 = a.slice(0, 8) + '01', dim = monthDays(m1);
+  const cells = Math.ceil((isoWeekday(m1) + dim) / 7) * 7;
+  return { from: isoPlus(m1, -isoWeekday(m1)), days: cells, month: m1.slice(0, 7) };
+}
+
+async function loadRange(){
+  const sp = calSpan(), key = 'cal|' + sp.from + '|' + sp.days, mine = ++calAsk;
+  paintRange(sp, calData[key] || null, false);
+  if (isTest()) { paintRange(sp, { jobs: [] }, false); return; }
+  await loadWithCopy(key, { action: 'calendar', from: sp.from, days: sp.days, truck: st.truck || '' },
+    function(d){ calData[key] = d; if (mine === calAsk) paintRange(sp, d, false); },
+    function(){ return mine === calAsk && $('schedule').classList.contains('open') && calView !== 'day'; },
+    function(){ if (mine === calAsk) paintRange(sp, calData[key] || null, true); });
+}
+
+function calMove(step){
+  const a = calAnchor || ymd(Date.now());
+  if (calView === 'week') calAnchor = isoPlus(a, step * 7);
+  else {
+    const p = a.split('-').map(Number);
+    let y = p[0], m = p[1] + step;
+    if (m < 1){ m = 12; y--; } if (m > 12){ m = 1; y++; }
+    calAnchor = y + '-' + pad2(m) + '-01';
+  }
+  calPick = '';
+  buzz(8);
+  const box = $('calBox');
+  box.classList.remove('cal-swap', 'cal-from-l', 'cal-from-r'); void box.offsetWidth;
+  box.classList.add(step > 0 ? 'cal-from-r' : 'cal-from-l');
+  loadRange();
+}
+$('calPrev').onclick = function(){ if (!this.disabled) calMove(-1); };
+$('calNext').onclick = function(){ if (!this.disabled) calMove(1); };
+
+function paintRange(sp, d, failed){
+  const today = ymd(Date.now());
+  const week = calView === 'week';
+  const last = isoPlus(sp.from, sp.days - 1);
+  $('calLabel').textContent = week
+    ? fmtDayNum(dayMs(sp.from) + 432e5) + ' – ' + fmtDayNum(dayMs(last) + 432e5)
+    : fmtMonth(dayMs(sp.month + '-01') + 432e5);
+  // the crew may look one week either side of this one
+  if (!calWide()){
+    const thisWeek = isoPlus(today, -isoWeekday(today));
+    $('calPrev').disabled = sp.from <= isoPlus(thisWeek, -7);
+    $('calNext').disabled = sp.from >= isoPlus(thisWeek, 7);
+  } else { $('calPrev').disabled = false; $('calNext').disabled = false; }
+
+  const byDay = {};
+  const jobs = d && d.jobs ? d.jobs : [];
+  jobs.forEach(function(j){ (byDay[j.date] = byDay[j.date] || []).push(j); });
+  const inView = week ? jobs.length : jobs.filter(function(j){ return j.date.slice(0, 7) === sp.month; }).length;
+  $('calCount').textContent = d ? t(inView === 1 ? 'cal.jobs1' : 'cal.jobsN', inView) : (failed ? '' : t('loading'));
+
+  const box = $('calBox');
+  box.innerHTML = '';
+  if (!d && failed){
+    const p = document.createElement('p'); p.className = 'note'; p.textContent = t('cal.fail');
+    box.appendChild(p); return;
+  }
+  if (week){
+    for (let i = 0; i < 7; i++){
+      const iso = isoPlus(sp.from, i);
+      box.appendChild(calDayBlock(iso, byDay[iso] || [], iso === today, !!d));
+    }
+    return;
+  }
+  // the month: a grid of days with a dot per booking, and the picked day below it
+  if (!calPick || calPick.slice(0, 7) !== sp.month) calPick = today.slice(0, 7) === sp.month ? today : sp.month + '-01';
+  const grid = document.createElement('div'); grid.className = 'cal-grid';
+  for (let i = 0; i < 7; i++){
+    const h = document.createElement('span'); h.className = 'cal-wd';
+    h.textContent = fmtWeekdayNarrow(isoPlus(sp.from, i));
+    grid.appendChild(h);
+  }
+  for (let i = 0; i < sp.days; i++){
+    const iso = isoPlus(sp.from, i), n = (byDay[iso] || []).length;
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'cal-cell' + (iso.slice(0, 7) !== sp.month ? ' out' : '') +
+                  (iso === today ? ' today' : '') + (iso === calPick ? ' cal-on' : '');
+    const num = document.createElement('b'); num.textContent = String(Number(iso.slice(8)));
+    const dots = document.createElement('span'); dots.className = 'cal-dots';
+    for (let k = 0; k < Math.min(n, 3); k++) dots.appendChild(document.createElement('i'));
+    if (n > 3){ const more = document.createElement('em'); more.textContent = '+'; dots.appendChild(more); }
+    c.appendChild(num); c.appendChild(dots);
+    c.setAttribute('aria-label', fmtDayLong(dayMs(iso) + 432e5) + (n ? ', ' + t(n === 1 ? 'cal.jobs1' : 'cal.jobsN', n) : ''));
+    c.onclick = function(){
+      if (calPick === iso) return;
+      calPick = iso; buzz(8);
+      [].forEach.call(grid.querySelectorAll('.cal-cell'), function(x){ x.classList.toggle('cal-on', x === c); });
+      const old = box.querySelector('.cal-day');
+      const fresh = calDayBlock(iso, byDay[iso] || [], iso === today, true);
+      fresh.classList.add('cal-swap');
+      if (old) box.replaceChild(fresh, old); else box.appendChild(fresh);
+    };
+    grid.appendChild(c);
+  }
+  box.appendChild(grid);
+  box.appendChild(calDayBlock(calPick, byDay[calPick] || [], calPick === today, !!d));
+}
+
+function calDayBlock(iso, list, isToday, known){
+  const sec = document.createElement('section');
+  sec.className = 'cal-day' + (isToday ? ' today' : '');
+  const h = document.createElement('h3');
+  h.textContent = fmtDayLong(dayMs(iso) + 432e5);
+  if (isToday){ const em = document.createElement('em'); em.textContent = t('cal.today'); h.appendChild(em); }
+  sec.appendChild(h);
+  if (!list.length){
+    const p = document.createElement('p'); p.className = 'cal-empty';
+    p.textContent = known ? t('cal.none') : t('loading');
+    sec.appendChild(p);
+  }
+  list.forEach(function(j){ sec.appendChild(calRow(j)); });
+  // today's own page, with the ticks and the job buttons, is one tap away
+  if (isToday && list.length){
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'minor-link cal-open-day';
+    go.textContent = t('cal.openDay');
+    go.onclick = function(){ calView = 'day'; buzz(8); paintCalViews(true); loadSchedule(); $('schedule').scrollTop = 0; };
+    sec.appendChild(go);
+  }
+  return sec;
+}
+
+function calRow(j){
+  const row = document.createElement('div');
+  row.className = 'job-card cal-row';
+  const when = document.createElement('div');
+  when.className = 'when';
+  when.textContent = j.allDay ? t('cal.allDay') : (j.when || fmtTime(j.startMs));
+  const what = document.createElement('div');
+  what.className = 'what';
+  const b = document.createElement('b'); b.textContent = j.title;
+  const sp = document.createElement('span');
+  sp.textContent = (j.truck ? j.truck + '  ·  ' : '') + (j.where || t('next.noAddr'));
+  what.appendChild(b); what.appendChild(sp);
+  row.appendChild(when); row.appendChild(what);
+  if (j.phone){
+    const ph = document.createElement('button');
+    ph.type = 'button'; ph.className = 'next-go next-call';
+    ph.setAttribute('aria-label', t('next.phone'));
+    ph.innerHTML = PHONE_SVG;
+    ph.onclick = function(e){ e.stopPropagation(); openPhone(j); buzz(12); };
+    row.appendChild(ph);
+  }
+  if (j.where){
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'next-go';
+    go.setAttribute('aria-label', t('next.maps'));
+    go.innerHTML = PIN_SVG;
+    go.onclick = function(e){ e.stopPropagation(); openMaps(j.where); buzz(12); };
+    row.appendChild(go);
+  }
+  return row;
+}
+const PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>';
+const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg>';
 
 /* ═══════════ putting a wrong entry right ═══════════
    A figure typed in a hurry at the kerbside is going to be wrong sometimes.
@@ -5342,8 +6830,12 @@ function paint(){
   if (st.status !== 'out' && st.truck){
     chip.hidden = false;
     const desk = st.truck === officeName();
+    // the truck he is on, in its colour, so a wrong pick is plain to see
+    const color = desk ? '' : truckColor(st.truck);
+    $('chipArt').innerHTML = truckArt(color);
+    $('chipArt').hidden = !color;
     // an svg has no .hidden property of its own — set the attribute
-    $('chipTruck').toggleAttribute('hidden', desk);
+    $('chipTruck').toggleAttribute('hidden', desk || !!color);
     $('chipDesk').toggleAttribute('hidden', !desk);
     $('truckName').textContent = placeLabel(st.truck);
     const mates = st.mates || [];
@@ -6904,7 +8396,8 @@ async function checkMyState(){
            last: worked, lastAt: c.last.at, lastBy: worker };
     save(); paint();
     if (xc){ xc = null; closeCrewCheck(); }
-    toast(self ? t('force.outSelf', fmtTime(c.last.at)) : t('force.outMe', by, fmtTime(c.last.at)));
+    toast(c.last.by === AUTO_OUT_BY ? t('force.outAuto', fmtTime(c.last.at))
+          : self ? t('force.outSelf', fmtTime(c.last.at)) : t('force.outMe', by, fmtTime(c.last.at)));
   } else if (st.status === 'out' && c.status !== 'out' && c.last.type === 'in' && c.since &&
              c.since > (st.lastAt || 0)){
     st = { status: c.status === 'break' ? 'break' : 'in', shiftStart: c.since,
@@ -7853,6 +9346,7 @@ function render(weeks, everyone){
   hoursData.nowLabel  = weekLabel(nowISO, who) || t('wk.this');
   hoursData.prevLabel = weekLabel(prevISO, who) || t('wk.last');
   hoursData.list = list; hoursData.nowISO = nowISO; hoursData.prevISO = prevISO;
+  $('hByDay').hidden = !everyone;
   if (hoursData.day == null) hoursData.day = -1;
   $('hoursTop').hidden = false;
   paintHours();
@@ -7890,6 +9384,11 @@ function paintHoursList(){
         const ow = document.createElement('em'); ow.className = 'row-self row-wk';
         ow.textContent = t('hrs.ownWeek', weekLabel(rw.start, rw.worker, rw.end));
         el.firstChild.appendChild(ow);
+      }
+      if (rw.autoOut){
+        const ao = document.createElement('em'); ao.className = 'row-self row-auto';
+        ao.textContent = t('hrs.autoOut');
+        el.firstChild.appendChild(ao);
       }
       if (everyone && rw.selfEdited){
         const se = document.createElement('em'); se.className = 'row-self';
@@ -8172,6 +9671,12 @@ function paintDayList(box, list, everyone){
   const h = document.createElement('p'); h.className = 'wk';
   h.textContent = fmtDayLong(dayMs(date));
   box.appendChild(h);
+  if (everyone){
+    const fix = document.createElement('button');
+    fix.type = 'button'; fix.className = 'pick da-open'; fix.textContent = t('da.thisDay');
+    fix.onclick = function(){ openDayAll(date); };
+    box.appendChild(fix);
+  }
   const own = function(r){ return everyone && !!weekRuleOf(r.worker); };
   const rows = w ? w.rows.filter(function(r){ return !own(r) && ((r.days || [])[i] || 0) > 0; })
                          .map(function(r){ return { worker: r.worker, h: r.days[i], start: w.start }; }) : [];
