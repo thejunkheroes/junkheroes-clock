@@ -27,7 +27,7 @@
 /* Which build this is. Shown faintly in the corner of the menu, so anybody can
    tell at a glance whether a phone has picked up the latest. Goes up by one
    every release, together with CACHE in sw.js. */
-const APP_VERSION = 91;
+const APP_VERSION = 92;
 
 /* ══════════════════════════════════════════════════════════════
    EDIT THIS BLOCK, THEN YOU'RE DONE.
@@ -1618,6 +1618,19 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
 .tf-now{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;
   background:var(--lilac);color:var(--on-lilac)}
 
+/* ═══ the booking's notes, one tap away (v92) ═══ */
+.notes-btn{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:3px 9px 3px 10px;border-radius:7px;
+  background:transparent;border:1.5px solid var(--lilac);color:var(--lilac);font-size:12.5px;font-weight:700;line-height:1.3;
+  -webkit-tap-highlight-color:transparent}
+.job-card .what .notes-btn{display:inline-flex}
+.job-card .what .notes-btn span{display:inline;margin:0;font-size:inherit;color:inherit}
+.notes-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .2s var(--glide)}
+.notes-btn.on{background:var(--lilac);color:var(--on-lilac)}
+.notes-btn.on svg{transform:rotate(180deg)}
+.job-notes{margin:-4px 0 12px;padding:12px 15px 13px;border-radius:0 0 12px 12px;background:var(--sunk);
+  border:2px solid var(--edge);border-top:0;color:var(--ink);font-size:14.5px;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;animation:calSwap .18s var(--glide) both}
 </style>
 </head>
 <body class="locked" data-state="out">
@@ -3023,6 +3036,8 @@ const STRINGS = {
   'cal.openDay': ["Open today's jobs", 'Abrir os serviços de hoje'],
   'cal.prev':    ['Earlier', 'Antes'],
   'cal.next':    ['Later', 'Depois'],
+  'next.logYours':['{0} done · log yours', '{0} terminou · registre o seu'],
+  'sched.notes': ['Notes', 'Notas'],
   'cw.sub':      ['The last two weeks. Tap a truck to see its days.', 'As últimas duas semanas. Toque num caminhão para ver os dias.'],
   'cw.subOwner': ['The last two weeks. Tap a truck to see its days, or a day to put somebody on the right truck.', 'As últimas duas semanas. Toque num caminhão para ver os dias, ou num dia para trocar alguém de caminhão.'],
   'cw.day1':     ['1 day out', '1 dia na rua'],
@@ -4700,6 +4715,7 @@ function slotLabel(j){
 }
 
 function whenLabel(j){
+  if (crewmateDone(j)) return t('next.logYours', j.doneBy);     // v92
   if (!j.done && !schedule.today) return t('next.tomorrow');
   return slotLabel(j);
 }
@@ -4861,10 +4877,22 @@ async function sendTicks(){
 /* The one the crew is on. Time does not decide this — a job is current until
    somebody says it is finished, because jobs run long and that is normal. */
 function currentJob(){
+  // v92: today's first, including one a crewmate finished that I have not logged yet
+  const today = schedule.today ? (schedule.jobs || []) : (schedule.alsoToday || []);
+  for (let i = 0; i < today.length; i++) if (!doneForMe(today[i])) return today[i];
+  if (schedule.today) return null;
   const list = schedule.jobs || [];
   for (let i = 0; i < list.length; i++) if (!list[i].done) return list[i];
   return null;
 }
+/* v92: everybody logs every job they were on. One that somebody on my truck
+   today finished is still mine until I have logged it too; one the other truck
+   finished, or one I finished or ticked myself, is done. */
+function crewmateDone(j){
+  return !!(j && j.done && j.doneBy && j.doneBy !== worker && !loggedHere(j) && st.status !== 'out' &&
+            (st.mates || []).indexOf(j.doneBy) >= 0);
+}
+function doneForMe(j){ return !!j.done && !crewmateDone(j); }
 
 function paintNext(){
   const card = $('nextJob');
@@ -4947,6 +4975,8 @@ function renderSchedule(){
     sp.textContent = (schedule.merged && j.truck ? j.truck + '  ·  ' : '') +
                      (j.where || t('next.noAddr'));
     what.appendChild(b); what.appendChild(sp);
+    const notes = notesFor(j);                 // v92
+    if (notes) what.appendChild(notes.btn);
 
     row.appendChild(when); row.appendChild(what);
 
@@ -4978,6 +5008,7 @@ function renderSchedule(){
     row.appendChild(tick);
 
     box.appendChild(row);
+    if (notes) box.appendChild(notes.panel);
 
     if (j.done && j.doneBy && j.doneBy !== worker){
       const by = document.createElement('p');
@@ -5081,7 +5112,9 @@ $('nextJob').onclick = function(e){
     if (j && j.where){ openMaps(j.where); buzz(12); }
     return;
   }
+  const cj = currentJob();
   calView = 'day'; goTab('cal');
+  if (cj && crewmateDone(cj) && !schedule.today){ schedView = 'today'; renderSchedule(); }   // v92
 };
 
 /* ═══════════ a share of what he brought in ═══════════
@@ -6396,6 +6429,32 @@ function calDayBlock(iso, list, isToday, known){
   return sec;
 }
 
+/* v92: a Notes button for a booking with notes, and the panel it opens under
+   the row. Shut to start with; one opened stays open while the list redraws. */
+const notesOpen = {};
+function notesFor(j){
+  if (!j || !j.notes) return null;
+  const key = j.id + '|' + (j.date || '');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'notes-btn';
+  btn.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+  btn.firstChild.textContent = t('sched.notes');
+  const panel = document.createElement('div');
+  panel.className = 'job-notes';
+  panel.textContent = j.notes;
+  const show = function(on){
+    panel.hidden = !on; btn.classList.toggle('on', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  show(!!notesOpen[key]);
+  btn.onclick = function(e){
+    e.stopPropagation(); buzz(8);
+    notesOpen[key] = !notesOpen[key];
+    show(notesOpen[key]);
+  };
+  return { btn: btn, panel: panel };
+}
+
 function calRow(j){
   const row = document.createElement('div');
   row.className = 'job-card cal-row';
@@ -6408,6 +6467,8 @@ function calRow(j){
   const sp = document.createElement('span');
   sp.textContent = (j.truck ? j.truck + '  ·  ' : '') + (j.where || t('next.noAddr'));
   what.appendChild(b); what.appendChild(sp);
+  const notes = notesFor(j);                   // v92
+  if (notes) what.appendChild(notes.btn);
   row.appendChild(when); row.appendChild(what);
   if (j.phone){
     const ph = document.createElement('button');
@@ -6425,7 +6486,10 @@ function calRow(j){
     go.onclick = function(e){ e.stopPropagation(); openMaps(j.where); buzz(12); };
     row.appendChild(go);
   }
-  return row;
+  if (!notes) return row;
+  const both = document.createDocumentFragment();
+  both.appendChild(row); both.appendChild(notes.panel);
+  return both;
 }
 const PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>';
 const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg>';
