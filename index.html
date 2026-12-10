@@ -27,7 +27,7 @@
 /* Which build this is. Shown faintly in the corner of the menu, so anybody can
    tell at a glance whether a phone has picked up the latest. Goes up by one
    every release, together with CACHE in sw.js. */
-const APP_VERSION = 92;
+const APP_VERSION = 93;
 
 /* ══════════════════════════════════════════════════════════════
    EDIT THIS BLOCK, THEN YOU'RE DONE.
@@ -776,7 +776,7 @@ button.jb-row:active{transform:scale(.985);background:var(--tint)}
 #enrol .inner,#truckSheet .inner,#crews .inner,#myjobs .inner,#schedule .inner,#lockScreen.hasback .lock,#setup.hasback .inner{padding-top:calc(env(safe-area-inset-top) + 88px)}
 #myjobs .inner,#trackSheet .inner,#reviewSheet .inner,#work .inner,#owner .inner,
 #join .inner,#waitList .inner,#recent .inner,#dayWeek .inner,#payHist .inner,
-#jobAct .inner,#brkAdd .inner,#brkCheck .inner,#crewChk .inner,#commCalc .inner,#quotes .inner,#reviews .inner,#qSheet .inner,#copyBrk .inner,#mapPick .inner,#quoPick .inner,#truckPage .inner,#crewDay .inner,#truckFix .inner{
+#jobAct .inner,#brkAdd .inner,#brkCheck .inner,#crewChk .inner,#commCalc .inner,#quotes .inner,#reviews .inner,#qSheet .inner,#copyBrk .inner,#mapPick .inner,#quoPick .inner,#truckPage .inner,#crewDay .inner,#truckFix .inner,#places .inner{
   padding-top:calc(env(safe-area-inset-top) + 88px)}
 h2{font-size:25px;font-weight:680;letter-spacing:.005em;margin:0 0 6px}
 .sub{color:var(--haze);margin:0 0 24px;font-size:16px;line-height:1.5}
@@ -1631,6 +1631,26 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
 .job-notes{margin:-4px 0 12px;padding:12px 15px 13px;border-radius:0 0 12px 12px;background:var(--sunk);
   border:2px solid var(--edge);border-top:0;color:var(--ink);font-size:14.5px;line-height:1.5;
   white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;animation:calSwap .18s var(--glide) both}
+/* ═══ quick destinations (v93) ═══ two across, the first four big: ten of them
+   fit a small phone without scrolling */
+#places h2{margin:0 0 2px}
+#places .sub{margin:0 0 14px;font-size:15px}
+#plList{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.place{display:flex;align-items:center;gap:8px;min-width:0;min-height:60px;margin:0;padding:6px 8px;
+  border-width:2.5px;box-shadow:3px 3px 0 var(--pop);font-size:14.5px;letter-spacing:.02em}
+.place .pl-ic{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.place .pl-ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.place .pl-tx{flex:1;min-width:0;line-height:1.1}
+.place .pl-tx small{font-size:12.5px;line-height:1.2;margin-top:2px}
+.place.big{min-height:86px;padding:9px 9px;border-width:3px;box-shadow:4px 4px 0 var(--pop);font-size:16px}
+.place.big .pl-ic{width:40px;height:40px;border-radius:10px;background:var(--lilac);border:2px solid var(--line)}
+.place.big .pl-ic svg{width:25px;height:25px;stroke:var(--on-lilac)}
+@media (min-height:760px){
+  #places .sub{margin-bottom:18px}
+  #plList{gap:13px}
+  .place{min-height:76px}
+  .place.big{min-height:112px}
+}
 </style>
 </head>
 <body class="locked" data-state="out">
@@ -1706,6 +1726,10 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
     <button class="track" id="review" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.47 6.04.88-4.37 4.26 1.03 6.01L12 17.19l-5.4 2.83 1.03-6.01L3.26 9.75l6.04-.88z"/></svg>
       <span data-i18n="btn.review">Review</span>
+    </button>
+    <button class="track" id="goPlaces" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg>
+      <span data-i18n="tab.places">Places</span>
     </button>
   </div>
   <p class="foot" id="foot"></p>
@@ -2445,6 +2469,19 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
   </div>
 </div>
 
+<!-- ═══ quick destinations (v93): the list comes from the script, never written here ═══ -->
+<div class="overlay" id="places">
+  <button class="back" id="plBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="pl.title">Quick destinations</h2>
+    <p class="sub" id="plSub" data-i18n="pl.sub">Tap a place for directions.</p>
+    <div id="plList"></div>
+  </div>
+</div>
+
 <!-- ═══ which maps app opens a job's address (v86) ═══ -->
 <div class="overlay top" id="mapPick">
   <button class="back" id="mpBack">
@@ -3036,6 +3073,14 @@ const STRINGS = {
   'cal.openDay': ["Open today's jobs", 'Abrir os serviços de hoje'],
   'cal.prev':    ['Earlier', 'Antes'],
   'cal.next':    ['Later', 'Depois'],
+  'tab.places':  ['Places', 'Lugares'],
+  'pl.title':    ['Quick destinations', 'Destinos rápidos'],
+  'pl.sub':      ['Tap a place for directions.', 'Toque num lugar para ver o caminho.'],
+  'pl.backup':   ['Backup dump', 'Lixão reserva'],
+  'pl.scrap':    ['Scrap metal', 'Ferro-velho'],
+  'pl.mattress': ['Mattresses', 'Colchões'],
+  'pl.none':     ['No places on the list yet.', 'Nenhum lugar na lista ainda.'],
+  'pl.fail':     ["Couldn't load the places. Check your signal.", 'Não deu pra carregar os lugares. Veja o sinal.'],
   'next.logYours':['{0} done · log yours', '{0} terminou · registre o seu'],
   'sched.notes': ['Notes', 'Notas'],
   'cw.sub':      ['The last two weeks. Tap a truck to see its days.', 'As últimas duas semanas. Toque num caminhão para ver os dias.'],
@@ -4661,9 +4706,9 @@ function mapsHref(where){
 function appleMapsHref(where){
   return 'https://maps.apple.com/?daddr=' + encodeURIComponent(where) + '&dirflg=d';
 }
-function openMaps(where){
+function openMaps(where, name){
   if (!where) return;
-  $('mpWhere').textContent = where;
+  $('mpWhere').textContent = name ? name + '  ·  ' + where : where;
   $('mpApple').href = appleMapsHref(where);
   $('mpGoogle').href = mapsHref(where);
   const last = DB.get('jh.maps', isIOS ? 'apple' : 'google');
@@ -5979,6 +6024,7 @@ $('dbSave').onclick = function(){
    own Go back. */
 const TAB_ICONS = {
   clock: '<circle cx="12" cy="12.6" r="8"/><path d="M12 8.2v4.4l2.9 1.9M9.6 2.9h4.8"/>',
+  places:'<path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/>',
   cal:   '<rect x="3.8" y="5.1" width="16.4" height="15" rx="2.6"/><path d="M3.8 9.7h16.4M8.3 3.1v3.6M15.7 3.1v3.6"/><path d="M8 13.6h2M14 13.6h2M8 16.9h2"/>',
   hours: '<path d="M4.6 20V13.5M9.5 20V8.5M14.5 20v-9M19.4 20V4.8"/>',
   week:  '<path d="M4.6 20V13.5M9.5 20V8.5M14.5 20v-9M19.4 20V4.8"/>',
@@ -6002,6 +6048,7 @@ const TAB_SETS = {
   crew: [
     { key: 'clock', label: 'tab.clock', pages: [] },
     { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
+    { key: 'places',label: 'tab.places',pages: ['places'] },
     { key: 'week',  label: 'tab.week',  pages: ['owner', 'myjobs'], seg: ['seg.hours', 'seg.myjobs'] },
     { key: 'more',  label: 'tab.more',  pages: ['menu'] }]
 };
@@ -6015,6 +6062,7 @@ const PAGE_OPEN = {
   reviews:  function(){ $('mReviews').onclick(); },
   payHist:  function(){ openPayments(); },
   commCalc: function(){ $('mComm').onclick(); },
+  places:   function(){ openPlaces(); },
   menu:     function(){ $('who').onclick(); }
 };
 const ALL_TAB_PAGES = Object.keys(PAGE_OPEN);
@@ -6494,6 +6542,64 @@ function calRow(j){
 const PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>';
 const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></svg>';
 
+/* ═══════════ quick destinations (v93) ═══════════
+   The places the trucks go all the time: one tap, then the maps app. The list
+   is kept by the script and only sent to a phone that is signed in, because
+   this page is public and one of them is a home. The phone keeps a copy, so it
+   is there at once and without signal. */
+const PLACE_ICONS = {
+  house:  '<path d="M4 11.2L12 4.4l8 6.8"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.4h4V20"/>',
+  dump:   '<path d="M4.6 6.8h14.8M9.4 6.8V4.4h5.2v2.4M6.4 6.8l1 13.2h9.2l1-13.2"/><path d="M10.2 10.6l.4 5.8M13.8 10.6l-.4 5.8"/>',
+  storage:'<path d="M3.6 20V8.6L12 4l8.4 4.6V20"/><path d="M7 20v-8.6h10V20M7 14.3h10M7 17.2h10"/>',
+  gas:    '<path d="M5 20V5.4A1.4 1.4 0 0 1 6.4 4h6.2A1.4 1.4 0 0 1 14 5.4V20M3.6 20h11.8M7.4 7.2h4.2v3.6H7.4z"/><path d="M14 12h1.6a1.6 1.6 0 0 1 1.6 1.6v2.6a1.6 1.6 0 0 0 3.2 0V9.4L17.6 6.6"/>',
+  store:  '<path d="M13.4 8.2l-8.6 8.6a1.9 1.9 0 0 0 2.7 2.7l8.6-8.6"/><path d="M10.6 6.4c2-2.2 5-2.8 7.4-1.6l-1.4 2.6 3.4 3.4-2.2 2.2z"/>',
+  scrap:  '<path d="M5.5 4v8.2a6.5 6.5 0 0 0 13 0V4h-4.2v8.2a2.3 2.3 0 0 1-4.6 0V4z"/><path d="M5.5 8h4.2M14.3 8h4.2"/>',
+  mattress:'<path d="M3 18.6V6.4M3 15.4h18M21 18.6v-4.4a3.2 3.2 0 0 0-3.2-3.2H10v4.4"/><circle cx="6.5" cy="12" r="1.7"/>',
+  backup: '<path d="M3.2 9.4h17.6l-1.7 8.4H4.9z"/><path d="M4.4 9.4l1.4-3.2h12.4l1.4 3.2M9.2 12.4v2.6M14.8 12.4v2.6M7.4 17.8v2M16.6 17.8v2"/>',
+  food:   '<path d="M7 4v5.2a2.4 2.4 0 0 0 4.8 0V4M9.4 4v16"/><path d="M16.8 20v-6.6h-2V7.6C14.8 5.6 15.6 4 16.8 4z"/>',
+  pin:    '<path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/>'
+};
+const PLACE_FOR = { backup: 'pl.backup', scrap: 'pl.scrap', mattress: 'pl.mattress' };   // what it is for, where the name does not say
+const BIG_PLACES = 4;                // the list comes most used first
+let placesAsk = 0;
+async function openPlaces(){
+  $('places').classList.add('open'); $('places').scrollTop = 0;
+  $('plSub').textContent = t('loading');
+  const mine = ++placesAsk;
+  await loadWithCopy('places', { action: 'places' }, paintPlaces,
+    function(){ return mine === placesAsk && $('places').classList.contains('open'); },
+    function(){ $('plSub').textContent = t('pl.fail'); });
+}
+function paintPlaces(d){
+  const list = (d && d.places) || [], box = $('plList');
+  $('plSub').textContent = t(list.length ? 'pl.sub' : 'pl.none');
+  box.innerHTML = '';
+  list.forEach(function(p, i){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pick place' + (i < BIG_PLACES ? ' big' : '');
+    const ic = document.createElement('span'); ic.className = 'pl-ic';
+    ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      (Object.prototype.hasOwnProperty.call(PLACE_ICONS, p.icon) ? PLACE_ICONS[p.icon] : PLACE_ICONS.pin) + '</svg>';
+    const tx = document.createElement('span'); tx.className = 'pl-tx';
+    const nm = document.createElement('span'); nm.textContent = p.name;
+    const ad = document.createElement('small');                  // the whole address is on the next screen, with the maps
+    ad.textContent = Object.prototype.hasOwnProperty.call(PLACE_FOR, p.icon) ? t(PLACE_FOR[p.icon]) : String(p.address.split(',')[1] || '').trim();
+    tx.appendChild(nm); tx.appendChild(ad);
+    b.appendChild(ic); b.appendChild(tx);
+    b.onclick = function(){ buzz(12); openMaps(p.address, p.name); };
+    box.appendChild(b);
+  });
+}
+/* Fetched once when the app opens, so the first tap is instant. */
+async function warmPlaces(){
+  if (isTest() || !worker || savedCopy('places')) return;
+  const who = worker;
+  try { const d = await ask({ action: 'places' }); if (d && d.ok && who === worker) keepCopy('places', d); }
+  catch(e){ /* no signal: it loads when he opens the page */ }
+}
+$('plBack').onclick = function(){ $('places').classList.remove('open'); };
+$('goPlaces').onclick = function(){ buzz(10); openPlaces(); };
+
 /* ═══════════ putting a wrong entry right ═══════════
    A figure typed in a hurry at the kerbside is going to be wrong sometimes.
    This lists what this man logged himself — never anybody else's — and loads
@@ -6838,6 +6944,7 @@ function unlock(){
   sendOffice();                     // anything the office saved before the app was closed
   checkMyState();                   // anything the office did for him while it was closed
   xcWarm();
+  warmPlaces();
 }
 async function offerBio(){
   if (!confirm(t('bio.ask', bioName()))) return;
@@ -6913,6 +7020,7 @@ function paint(){
   // Reviews are gathered on the doorstep, so this is the crew's button. Andy
   // is not on a job, and the two owners have the whole sheet in front of them.
   $('review').hidden = isOwner() || isJobAdmin();
+  $('goPlaces').hidden = !$('review').hidden;      // v93: the crew have it in the bar
   paintNext();
 
   paintCommission();
