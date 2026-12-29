@@ -20,14 +20,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1B0B44">
+<meta name="theme-color" content="#240C5C">
 <meta name="robots" content="noindex, nofollow">
 
 <script>
 /* Which build this is. Shown faintly in the corner of the menu, so anybody can
    tell at a glance whether a phone has picked up the latest. Goes up by one
    every release, together with CACHE in sw.js. */
-const APP_VERSION = 94;
+const APP_VERSION = 95;
 
 /* ══════════════════════════════════════════════════════════════
    EDIT THIS BLOCK, THEN YOU'RE DONE.
@@ -45,7 +45,7 @@ const CONFIG = {
     { group: "Admins", key: "grp.admins", admin: true, pair: true, names: ["Henrique", "Filipe"] },
     { group: "Main truck crew",      key: "grp.main",     names: ["Rey", "Paulo"] },
     { group: "Assistant & Dispatch", key: "grp.dispatch", names: ["Andy"] },
-    { group: "Extra crew",           key: "grp.extra",    names: ["Ryan", "Ethan", "Chase"] }
+    { group: "Extra crew",           key: "grp.extra",    names: ["Ryan", "Ethan", "Chase", "Nathan", "Alejandro"] }
   ],
 
   // 6. The trucks a man can be on. Two people who pick the same one on the same
@@ -94,7 +94,7 @@ const CONFIG = {
    and the saves. The working and break grounds stay green-teal and rust on
    purpose: a man glancing at his phone reads the state off the colour. */
 :root{
-  --void:#1B0B44;        /* off the clock — the site's header bar */
+  --void:#240C5C;        /* off the clock — the site's header bar, a touch brighter (v95) */
   --working:#0C4A4A;     /* on the clock — a deep teal */
   --onbreak:#7E3512;     /* on break — rust */
   --ink:#FAFAFB;
@@ -139,9 +139,9 @@ const CONFIG = {
   --pop-soft:#0E0532;             /* their shadow */
   --action:#22E8DA;               /* money actions only */
   --on-action:#12081F;
-  --rw-star:#FFC93C;              /* a collected review */
+  --rw-star:#22E8DA;              /* a collected review */
   --on-rw-star:#12081F;
-  --rw-star-text:#FFC93C;
+  --rw-star-text:#22E8DA;
   --brand:#7C4DFF;
   --back-line:#7C4DFF;
   --ghost-bg:rgba(18,8,31,.32);   /* a button that sits on whatever ground is there */
@@ -158,7 +158,7 @@ const CONFIG = {
    The same app in daylight: the state colours become tints rather than
    darks, and every fill that carried white text now carries dark. */
 html.light{
-  --void:#F5F2FC;        /* the site's lavender section ground */
+  --void:#E8DFFE;        /* the site's lavender, a shade deeper so white glass stands off it */
   --working:#CFF3EF;
   --onbreak:#FBE2D3;
   --ink:#12081F;
@@ -180,7 +180,7 @@ html.light{
   --shadow:rgba(18,8,31,.18);
   --shadow-deep:rgba(18,8,31,.26);
   --tint:rgba(74,31,168,.10);
-  --rw-star-text:#8A5B00;
+  --rw-star-text:#0A7C73;
   --tint-soft:rgba(74,31,168,.07);
   --tint-key:rgba(74,31,168,.14);
   --tint-pick:rgba(74,31,168,.10);
@@ -201,8 +201,8 @@ html.light{
   --clock-shadow:#CDBEF5;
   --ray:rgba(124,77,255,.16);
 
-  --s-now:#4a3aa7;       /* stepped for the light surface, same two hues */
-  --s-prev:#1baf7a;
+  --s-now:#5A2BD8;       /* stepped for the light surface, same two hues */
+  --s-prev:#4F9096;
   --glow-1:rgba(126,182,255,.42);
   --glow-2:rgba(160,130,235,.38);
   --glow-3:rgba(150,124,252,.26);
@@ -528,8 +528,8 @@ body:not(.locked) .minor,body:not(.locked) .track{animation:riseIn .34s var(--ea
    palette validator against #221E2B and pass every check: worst CVD deltaE 16.4,
    normal-vision 24.1, both inside the lightness band for this surface. */
 :root{
-  --s-now:#9085e9;      /* the week being looked at */
-  --s-prev:#20AC80;     /* the week before it */
+  --s-now:#A07CFF;      /* the week being looked at: the bright one */
+  --s-prev:#4E9499;     /* the week before it: a faded teal, so it stays behind */
 }
 
 .wk-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 16px;
@@ -776,7 +776,7 @@ button.jb-row:active{transform:scale(.985);background:var(--tint)}
 #enrol .inner,#truckSheet .inner,#crews .inner,#myjobs .inner,#schedule .inner,#lockScreen.hasback .lock,#setup.hasback .inner{padding-top:calc(env(safe-area-inset-top) + 88px)}
 #myjobs .inner,#trackSheet .inner,#reviewSheet .inner,#work .inner,#owner .inner,
 #join .inner,#waitList .inner,#recent .inner,#dayWeek .inner,#payHist .inner,
-#jobAct .inner,#brkAdd .inner,#brkCheck .inner,#crewChk .inner,#commCalc .inner,#quotes .inner,#reviews .inner,#qSheet .inner,#copyBrk .inner,#mapPick .inner,#quoPick .inner,#truckPage .inner,#crewDay .inner,#truckFix .inner,#places .inner{
+#jobAct .inner,#paySet .inner,#brkAdd .inner,#brkCheck .inner,#crewChk .inner,#commCalc .inner,#quotes .inner,#reviews .inner,#qSheet .inner,#copyBrk .inner,#mapPick .inner,#quoPick .inner,#truckPage .inner,#crewDay .inner,#truckFix .inner,#places .inner,#late .inner,#numbers .inner,#codes .inner,#guest .inner{
   padding-top:calc(env(safe-area-inset-top) + 88px)}
 h2{font-size:25px;font-weight:680;letter-spacing:.005em;margin:0 0 6px}
 .sub{color:var(--haze);margin:0 0 24px;font-size:16px;line-height:1.5}
@@ -1324,12 +1324,26 @@ html.light{--brk:#A3410F}
 /* ── the commission calculator ── */
 .cc-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:15px 16px;border-radius:14px;
   background:var(--sunk);border:2px solid var(--card-line);box-shadow:4px 5px 0 var(--pop-soft)}
-.cc-row .who{flex:1;min-width:0}
+.cc-row .who{display:block;flex:1;min-width:0}
 .cc-row .who b{display:block;font-family:var(--font-display);font-weight:500;font-size:20px;
   text-transform:uppercase;letter-spacing:.03em}
 .cc-row .who span{display:block;margin-top:3px;font-size:13.5px;color:var(--haze);line-height:1.4}
 .cc-row .earn{flex:none;font-family:var(--font-display);font-weight:700;font-size:26px;color:var(--lilac);
   font-variant-numeric:tabular-nums}
+
+button.cc-row{width:100%;gap:14px;color:var(--ink);text-align:left}
+.cc-row .who .miss{color:var(--warn-text);font-weight:600}
+.cc-row .earn:not(.set){font-size:23px}
+.cc-row .earn.set{font-family:var(--font-label);font-size:16px;letter-spacing:.03em}
+.cc-row.small{min-height:52px;padding:9px 16px;margin-bottom:8px}
+.cc-row.small .who b{font-family:inherit;font-size:16px;font-weight:650;text-transform:none;letter-spacing:0}
+.cc-row.small .earn{font-family:inherit;font-size:15px;font-weight:600;color:var(--haze)}
+.cc-miss{margin:-6px 0 16px;text-align:center;font-size:14.5px;font-weight:600;color:var(--warn-text)}
+.cc-miss[hidden]{display:none}
+#ccOthers{margin-top:26px}
+.money.pct b{left:auto;right:17px} .money.pct input{padding-left:17px;padding-right:38px}
+#paySet .dd{margin:0 0 22px}
+#psLogBox{margin-top:30px}
 
 /* ── quotes: their status, and the follow-up list ── */
 .jb-what .jb-st{display:inline-block;margin:0 0 0 7px;padding:1px 7px;border-radius:3px;vertical-align:1px;
@@ -1514,7 +1528,7 @@ html.light{--brk:#A3410F}
 .tb-pill i.go{animation:tbBounce .3s ease-out}
 @keyframes tbBounce{0%{transform:scale(1,1)}24%{transform:scale(.7,.78)}56%{transform:scale(1.16,.9)}76%{transform:scale(.94,1.06)}90%{transform:scale(1.02,.98)}100%{transform:scale(1,1)}}
 .tb-dot{position:absolute;top:5px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;
-  background:var(--danger);box-shadow:0 0 0 2px var(--sunk);transform:scale(0);transition:transform .4s var(--spring)}
+  background:var(--danger);box-shadow:0 0 0 2px var(--void);transform:scale(0);transition:transform .4s var(--spring)}
 .tb-dot.on{transform:scale(1)}
 
 /* room for the bar under the clock and under every page it leads to */
@@ -1650,6 +1664,368 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
   #plList{gap:13px}
   .place{min-height:76px}
   .place.big{min-height:112px}
+}
+/* ── the clock page on one screen (v95) ──
+   Everything on it shows at once, above the bar, on any phone. fitClock() counts
+   what does not fit and steps the page down one notch at a time until it does:
+   first the empty space goes, then the big things get smaller, last of all the
+   words under the clock. A tall phone keeps the page the way it was. */
+.screen.f1 .hero{min-height:0;padding:10px 0 0}
+.screen.f1 .log-row{padding-top:14px}
+.screen.f1 .next{margin-top:14px}
+.screen.f1 .commission{margin-top:12px}
+.screen.f1 .foot{margin:10px 0 0;min-height:0}
+.screen.f1 .foot:empty{display:none}
+.screen.f1 .stack{padding-top:12px}
+.screen.f2 .clock{font-size:clamp(50px,15vw,66px)}
+.screen.f2 .caption{margin-top:7px;font-size:15px;line-height:1.3;max-width:none;-webkit-line-clamp:1}
+.screen.f2 .truck-chip{margin-top:8px}
+.screen.f2 .punch{width:min(206px,54vw)}
+.screen.f2 .minor{min-height:50px}
+.screen.f2 .minor.ghost{display:none}
+.screen.f2 .commission{flex-direction:row;align-items:baseline;gap:8px;padding:6px 16px}
+.screen.f3 .punch{width:170px;font-size:24px}
+.screen.f3 .minor{width:min(238px,63vw);min-height:46px;font-size:17px}
+.screen.f3 .stack{gap:9px;padding-top:9px}
+.screen.f3 .next{margin-top:11px;padding:8px 10px 8px 13px}
+.screen.f3 .next-go{width:38px;height:38px}
+.screen.f3 .commission{margin-top:9px;padding:4px 14px}
+.screen.f3 .commission b{font-size:18px}
+.screen.f3 .log-row{padding-top:11px}
+.screen.f3 .hero{padding-top:4px}
+.screen.f3 .foot{display:none}
+.screen.f4 .clock{font-size:44px}
+.screen.f4 .punch{width:136px;font-size:20px}
+.screen.f4 .caption{display:none}
+.screen.f4 .minor{min-height:42px}
+.screen.f4 .track{min-height:44px}
+.screen.f4 .truck-chip{margin-top:6px;padding-top:3px;padding-bottom:3px}
+body.tabs-on .screen.f3{padding-bottom:calc(env(safe-area-inset-bottom) + 88px)}
+body.tabs-on .screen.f4{padding-top:calc(env(safe-area-inset-top) + 8px)}
+
+/* four pages under one tab */
+.tab-seg.four{gap:4px}
+.tab-seg.four .wk-opt{padding:11px 2px;font-size:14.5px;letter-spacing:.02em}
+.wait-guest{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--warn-text)}
+
+/* ── codes (v95) ── */
+.pl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pl-codes{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border-radius:6px;
+  background:var(--lilac);color:var(--on-lilac);border:2.5px solid var(--line);box-shadow:3px 4px 0 var(--pop);
+  font-family:var(--font-label);font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.pl-codes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pl-codes:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--pop)}
+.code-card{margin-bottom:16px;padding:16px;border-radius:14px;background:var(--sunk);
+  border:2px solid var(--card-line);box-shadow:4px 5px 0 var(--pop-soft);text-align:center}
+.code-card h3{margin:0 0 10px;font-family:var(--font-label);font-weight:700;font-size:16px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--haze)}
+.code-nums{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.code-nums b{font-size:44px;line-height:1.1;font-weight:730;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--ink);
+  -webkit-user-select:text;user-select:text}
+.code-nums.long b{font-size:32px;letter-spacing:.04em}
+.code-nums i{font-style:normal;font-size:16px;color:var(--haze)}
+.code-card p{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:var(--haze)}
+
+/* ── tracked later (v95) ── */
+.lt-notes{margin:9px 0 0;font-size:14px;line-height:1.4;color:var(--haze);white-space:pre-line;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.lt-maybe{margin:9px 0 0;padding:9px 11px;border-radius:8px;background:var(--tint-soft);font-size:14px;line-height:1.4}
+.lt-why{margin-top:10px}
+.lt-why p{margin:0 0 8px;font-size:14px;color:var(--haze)}
+.lt-why .pays{grid-template-columns:1fr;margin:0}
+.lt-why .pay{min-height:44px;flex-direction:row}
+.q-row.still{cursor:default}
+.lt-other{margin:26px 0 0;padding-top:20px;border-top:2px solid var(--edge)}
+.trk-who{margin:0 0 18px}
+.trk-who .pays{grid-template-columns:repeat(3,1fr);margin:0}
+.trk-who .pay{min-height:46px;padding:6px 4px}
+
+/* ── the numbers (v95) ── */
+/* a dropdown: what is chosen, and the list under it */
+.dd-row{display:flex;gap:10px;margin:16px 0 26px}
+.dd{position:relative;flex:1 1 0;min-width:0}
+.dd[hidden]{display:none}
+.dd.open{z-index:20}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:50px;padding:0 13px 0 15px;
+  font-family:var(--font-label);font-weight:700;font-size:17px;letter-spacing:.03em;color:var(--ink);text-align:left}
+.dd-btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn svg,.dd-opt svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dd-btn svg{color:var(--haze);transition:transform .15s ease}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-list{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:calc(100vw - 2 * var(--pad));
+  max-height:min(400px,56vh);overflow-y:auto;padding:5px;border-radius:12px}
+.dd:last-child:not(:first-child) .dd-list{left:auto;right:0}
+.dd-opt{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:46px;padding:0 11px;border-radius:8px;
+  background:none;color:var(--ink);font-size:16px;font-weight:560;text-align:left}
+.dd-opt svg{visibility:hidden;color:var(--good-text)}
+.dd-opt.on{font-weight:720} .dd-opt.on svg{visibility:visible}
+.dd-opt:active{background:var(--tint-soft)}
+.dd-opt.gap{margin-top:11px}
+.dd-opt.gap::before{content:"";position:absolute;left:14px;right:14px;height:1px;margin-top:-57px;background:var(--edge)}
+/* the one number the page is about; its name is the dropdown over it */
+.nm-hero{margin:0 0 26px;text-align:center}
+.nm-hero .dd{display:inline-block;max-width:100%}
+.nm-hero .dd-btn{width:auto;min-height:42px;margin:0 auto;padding:0 10px 0 14px;font-size:16px}
+.nm-hero .dd-list{left:50%;right:auto;transform:translateX(-50%)}
+.nm-hero .cap{margin:0;font-size:16px;font-weight:600;color:var(--haze)}
+.nm-hero .hero-num{margin:12px 0 0}
+.nm-hero .hero-num b{font-size:60px}
+.nm-when{margin:5px 0 0;font-size:14px;color:var(--haze)}
+.nm-diff{margin:12px 0 0;text-align:center;font-size:16px;font-weight:600;color:var(--haze)}
+.nm-diff.up{color:var(--good-text)} .nm-diff.down{color:var(--warn-text)}
+.nm-list>div{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:7px 2px;border-top:1px solid var(--edge)}
+.nm-list>div:first-child{border-top:0}
+.nm-list span{font-size:15px;color:var(--ink)}
+.nm-list small{display:block;margin-top:1px;font-size:13px;color:var(--haze)}
+.nm-list b{flex:none;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.nm-row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;width:100%;padding:8px 0;background:none;text-align:left}
+.nm-row .n{font-size:15px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm-row .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:52px}
+.nm-row .v small{display:block;font-size:12px;font-weight:500;color:var(--haze)}
+.nm-row .bars{display:flex;flex-direction:column;gap:2px}
+.nm-row .bars i{display:block;height:9px;min-width:2px;border-radius:0 4px 4px 0}
+.nm-row .bars .a{background:var(--s-now)} .nm-row .bars .b{background:var(--s-prev)}
+.nm-row.none .v,.nm-row.none .n{color:var(--haze);font-weight:500}
+
+/* ── quotes won, and all of them (v95) ── */
+#qfMode{grid-template-columns:repeat(3,1fr)}
+.q-ask{margin-top:11px;padding:11px 12px;border-radius:8px;background:var(--tint-soft);border:1.5px solid var(--warn-text)}
+.q-ask b{display:block;font-size:15px;font-weight:700}
+.q-ask span{display:block;margin:3px 0 0;font-size:13.5px;line-height:1.4;color:var(--haze)}
+.q-ask .q-acts{margin-top:9px}
+.q-ask .q-acts button{min-height:42px;font-size:15px}
+.q-tag.won{border-color:var(--good-text);color:var(--good-text)}
+.qb-sum{margin:0 0 16px;text-align:center;font-size:15px;color:var(--haze)}
+.qb-sum b{display:block;font-family:var(--font-display);font-size:34px;color:var(--ink);font-weight:500}
+.qf-check{margin:-6px auto 16px}
+#qSheet.view .inner>*{display:none}
+#qSheet.view .inner>.keep{display:block}
+
+/* ── price rejected (v95) ── */
+/* the three fill the line between them, with the words as big as the phone allows */
+.job-actions{display:flex;gap:8px;margin:-1px 0 18px}
+.job-actions button{flex:1 1 auto;min-width:0;min-height:48px;padding:0 6px;font-size:clamp(14px,4.4vw,18.5px);letter-spacing:.02em;white-space:nowrap}
+.job-actions .reject,.pick.reject{background:var(--reject);color:var(--on-solid);border-color:var(--line)}
+.pick.reject{box-shadow:5px 5px 0 var(--pop),inset 0 -5px 0 rgba(0,0,0,.16)}
+.pick.reject small{color:var(--on-solid);opacity:.88}
+.pick.reject:active{background:var(--reject);filter:none}
+.done-by.no,.job-card.refused.done .when{color:var(--err-text)}
+.job-card.refused .tick,.job-card.refused.done .tick{background:var(--reject);color:var(--on-solid)}
+
+/* ── any two days (v95) ── */
+.rv-days{margin:-12px 0 22px}
+.rv-days[hidden]{display:none}
+.rv-days .field input{min-width:0;padding-left:11px;padding-right:6px;font-size:16px}
+#rvOut{transition:opacity .15s ease} #rvOut.wait{opacity:.5}
+#rvSplit .nm-row{border:0;color:var(--ink);font:inherit;padding:9px 0}
+#rvSplit .nm-row .v{min-width:72px}
+#rvSplit .bars i{height:12px}
+#rvListT{margin-top:24px}
+.rv-job{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
+.rv-job>div:first-child{min-width:0}
+.rv-job b{display:block;font-size:16.5px;font-weight:700}
+.rv-job span{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--haze)}
+.rv-job .amt{flex:none;font-size:18px;font-weight:730;font-variant-numeric:tabular-nums}
+#rvMore{display:block;margin:4px auto 0}
+#rvMore[hidden]{display:none}
+
+/* ═══════════ FROSTED GLASS (v95) ═══════════
+   One layer over the comic skin; take this block out and the flat look is back.
+   The ground gets soft coloured light, the cards become panes that let it
+   through. Nothing has an outline: a pane or a button stands out by being a
+   little brighter than what is behind it (a track, a box to type in: a little
+   darker), with a hairline of light on the top left edge and a hairline of shade
+   on the bottom right. Flat on purpose: no glow inside, no big soft shadows, and
+   corners that are only a little round. The tab bar is the one deeper pane.
+   Clock in and the two solid choices keep their cartoon shadow.
+
+   :is(…,#g) is only there to outrank the older rules above; there is no #g.
+
+   Only what floats over moving content (the tab bar, the way back, the little
+   pill) really blurs what is behind it. A blur on every card of a long list
+   makes an older phone stutter, so the cards are milky enough not to need one. */
+:root{
+  --reject:#D62A45;
+  --sunk:linear-gradient(142deg,rgba(255,255,255,.115),rgba(255,255,255,.075)),
+         linear-gradient(rgba(78,42,178,.46),rgba(78,42,178,.46));
+  --ghost-bg:linear-gradient(165deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 60%);
+  --card-line:rgba(226,214,255,.36);
+  --edge:rgba(218,206,250,.24);
+  --haze:#CBBFF0;
+  --pop:#0D0430;
+  --pop-soft:rgba(10,2,40,.42);
+  --dots:rgba(150,116,255,.13);
+  --lit:rgba(255,255,255,.46); --lit-2:rgba(255,255,255,.30);     /* light on one corner */
+  --dim:rgba(14,2,58,.46);     --dim-2:rgba(14,2,58,.42);         /* shade on the other */
+  --btn:linear-gradient(142deg,rgba(184,154,255,.33),rgba(160,126,255,.27));
+  --well:rgba(14,3,56,.42);                 /* pressed in: a track, an empty circle */
+  --warn-pane:linear-gradient(142deg,rgba(255,144,74,.30),rgba(255,138,61,.24));
+  --no-pane:linear-gradient(142deg,rgba(255,96,110,.28),rgba(255,84,100,.23));
+  --tag:rgba(255,255,255,.15); --tag-warn:rgba(255,138,61,.24); --tag-no:rgba(255,84,100,.26); --tag-yes:rgba(34,232,218,.20);
+  --rim:inset 1px 1px 0 rgba(255,255,255,.17),inset -1px -1px 0 rgba(14,2,58,.20);
+  --bar-rim:inset 1.3px 1.3px 1px var(--lit),inset 9px 9px 14px -11px var(--lit-2),inset -1.3px -1.3px 1px var(--dim),inset -9px -9px 14px -10px var(--dim-2),5px 10px 22px -8px var(--glass-drop);
+  --rim-in:inset 1px 1px 2px rgba(14,2,58,.28);
+  --rim-solid:inset 1px 1px 0 rgba(255,255,255,.42),inset -1px -1px 0 rgba(18,8,31,.14);
+  --rim-dark:inset 1px 1px 0 rgba(255,255,255,.24),inset -1px -1px 0 rgba(20,0,20,.18);   /* the same, on red and deep purple */
+  --lift:1px 2px 5px -2px rgba(8,0,38,.42);
+  --lift-big:1px 3px 9px -5px rgba(8,0,38,.50);
+  --glass-drop:rgba(8,0,38,.62);
+  --float:linear-gradient(142deg,rgba(255,255,255,.24),rgba(255,255,255,.09) 60%),linear-gradient(rgba(74,38,170,.62),rgba(74,38,170,.62));   /* what really blurs */
+  --light-1:rgba(140,84,255,.50);           /* the coloured light on the ground */
+  --light-2:rgba(196,92,255,.26);
+  --light-3:rgba(34,208,220,.20);
+  --light-4:rgba(104,72,255,.38);
+}
+html.light{
+  --sunk:linear-gradient(142deg,rgba(255,255,255,.88),rgba(255,255,255,.76));
+  --ghost-bg:linear-gradient(165deg,rgba(255,255,255,.96),rgba(255,255,255,.66));
+  --card-line:rgba(92,58,170,.34);
+  --edge:rgba(75,54,118,.24);
+  --haze:#574774;
+  --pop:#12081F;
+  --pop-soft:rgba(124,77,255,.24);
+  --dots:rgba(124,77,255,.09);
+  --lit:#FFFFFF; --lit-2:rgba(255,255,255,.95);
+  --dim:rgba(74,31,168,.30); --dim-2:rgba(74,31,168,.24);
+  --btn:linear-gradient(142deg,rgba(255,255,255,.94),rgba(255,255,255,.82));
+  --rim:inset 1px 1px 0 #FFFFFF,inset -1px -1px 0 rgba(74,31,168,.13);
+  --rim-in:inset 1px 1px 2px rgba(74,31,168,.18);
+  --lift:1px 2px 5px -2px rgba(74,31,168,.28);--lift-big:1px 3px 9px -5px rgba(74,31,168,.34);
+  --btn-in:linear-gradient(142deg,rgba(124,77,255,.12),rgba(124,77,255,.15));
+  --well:rgba(74,31,168,.13);
+  --warn-pane:linear-gradient(142deg,rgba(255,222,198,.92),rgba(255,214,184,.88));
+  --no-pane:linear-gradient(142deg,rgba(255,216,220,.92),rgba(255,206,212,.88));
+  --tag:rgba(74,31,168,.10); --tag-warn:rgba(217,99,26,.17); --tag-no:rgba(214,42,69,.15); --tag-yes:rgba(10,124,115,.15);
+  --glass-drop:rgba(74,31,168,.30);
+  --float:linear-gradient(142deg,rgba(255,255,255,.90),rgba(255,255,255,.62));
+  --light-1:rgba(150,104,255,.32);
+  --light-2:rgba(214,130,255,.20);
+  --light-3:rgba(34,200,210,.20);
+  --light-4:rgba(124,96,255,.22);
+}
+/* on the clock and on break the ground is teal or rust: clear panes, no purple in them */
+html:not(.light) body[data-state="in"] .screen,html:not(.light) body[data-state="break"] .screen{
+  --lit:rgba(255,255,255,.44);--dim:rgba(0,0,0,.30);--dim-2:rgba(0,0,0,.28);--well:rgba(0,0,0,.24);
+  --btn:linear-gradient(142deg,rgba(255,255,255,.22),rgba(255,255,255,.17));
+  --rim:inset 1px 1px 0 rgba(255,255,255,.18),inset -1px -1px 0 rgba(0,0,0,.14);
+  --sunk:linear-gradient(142deg,rgba(255,255,255,.145),rgba(255,255,255,.105));
+  --card-line:rgba(255,255,255,.32);--edge:rgba(255,255,255,.22);--pop-soft:rgba(0,0,0,.24);--glass-drop:rgba(0,0,0,.42)}
+html:not(.light) body[data-state="in"] .screen{--haze:#BFE3E1}
+html:not(.light) body[data-state="break"] .screen{--haze:#F3D2BF}
+body[data-state="in"] .bg{--light-1:rgba(34,232,218,.30);--light-2:rgba(80,190,255,.20);--light-3:rgba(124,77,255,.30);--light-4:rgba(20,160,150,.34)}
+body[data-state="break"] .bg{--light-1:rgba(255,150,70,.40);--light-2:rgba(255,110,90,.24);--light-3:rgba(124,77,255,.24);--light-4:rgba(255,170,90,.24)}
+html.light body[data-state="in"] .bg{--light-1:rgba(34,200,190,.32);--light-3:rgba(124,77,255,.14);--light-4:rgba(34,200,190,.20)}
+html.light body[data-state="break"] .bg{--light-1:rgba(255,160,90,.34);--light-3:rgba(124,77,255,.10);--light-4:rgba(255,170,100,.24)}
+body.locked .bg{--light-1:rgba(140,84,255,.50);--light-2:rgba(196,92,255,.26);--light-3:rgba(34,208,220,.20);--light-4:rgba(104,72,255,.38)}
+html.light body.locked .bg{--light-1:rgba(150,104,255,.32);--light-2:rgba(214,130,255,.20);--light-3:rgba(34,200,210,.20);--light-4:rgba(124,96,255,.22)}
+
+body[data-state] .bg,.overlay{
+  background-image:radial-gradient(var(--dots) 1.4px,transparent 1.5px),
+    radial-gradient(64% 40% at 88% 4%,var(--light-1),transparent 72%),
+    radial-gradient(58% 36% at 4% 34%,var(--light-2),transparent 72%),
+    radial-gradient(60% 34% at 100% 66%,var(--light-3),transparent 72%),
+    radial-gradient(80% 42% at 18% 100%,var(--light-4),transparent 74%);
+  background-size:14px 14px,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+
+/* the panes: things that inform */
+:is(.split-part,.stat,.chart-card,.dw-day,.rec-row,.jb-row,.job-card,.ph-row,.wait-row,.heard,.crew-line,.next,.commission,
+.dw-nav,.truck-chip,.pay-state,.rn-card,.xc-row,.rv-card,.cc-row,.q-row,.rw-row,.qf-stats,.code-card,.cw-truck,.cw-line,
+.tp-stats div,.cb-row,.da-row,.job-notes,.dw-self,.rw-stray,.jb-review,.q-ask,#g){
+  border:0;background:var(--sunk);background-origin:border-box;box-shadow:var(--rim),var(--lift-big)}
+:is(.split-part,.stat,.chart-card,.dw-day,.rec-row,.jb-row,.job-card,.ph-row,.wait-row,.heard,.crew-line,.next,.dw-nav,.pay-state,
+.rn-card,.xc-row,.rv-card,.cc-row,.q-row,.rw-row,.qf-stats,.code-card,.cw-truck,.cw-line,.tp-stats div,.cb-row,#g){border-radius:12px}
+.job-notes{border-radius:0 0 12px 12px}
+.dw-self,.jb-review,.rw-stray,.q-ask{border-radius:10px}
+:is(.job-card.on-now,#g){background:var(--btn),var(--sunk);box-shadow:var(--rim),0 4px 14px -7px var(--brand)}
+:is(.rv-card,.dw-self,.jb-review:not(.on),.q-ask,#g){background:var(--warn-pane)}
+:is(.rw-stray,.q-ask,.job-notes,#g){box-shadow:var(--rim)}
+:is(.rec-row,button.jb-row,.next,.commission,.truck-chip,.cw-truck,.cb-row,.da-row,.jb-review,#g):active{box-shadow:var(--rim)}
+
+/* what you press: a brighter pane */
+:is(.pick,.minor,.track,.jb-chip,.pay,.jb-tile,.day-chip,.job-actions button,.wait-acts button,.q-acts button,.logout,.say,.log-too,
+.key:not(.blank):not(.util):not(.bio),.dw-arrow,.tick,.notes-btn,.dw-tfix,.da-pick,.rn-row button,.xc-row button,.rv-line button,
+.next-go,.rw-mark,.cal-cell,.cw-move,.pl-codes,.dd-btn,#g){
+  border:0;background:var(--btn);background-origin:border-box;box-shadow:var(--rim),var(--lift)}
+.pick,.minor,.track,.jb-tile,.logout{border-radius:10px}
+.jb-chip,.pay,.day-chip,.job-actions button,.wait-acts button,.q-acts button,.log-too,.next-go,.pl-codes,.cw-move,.dd-btn{border-radius:9px}
+.rn-row button,.xc-row button,.rv-line button,.notes-btn,.dw-tfix{border-radius:7px}
+:is(.say,#g){border-radius:12px}
+.truck-chip{border-radius:12px}
+:is(.pick,.minor,.track,.jb-chip,.pay,.jb-tile,.day-chip,.job-actions button,.wait-acts button,.q-acts button,.logout,.say,
+.key:not(.blank):not(.util):not(.bio),.dw-arrow,.tick,.next-go,.rn-row button,.xc-row button,.rv-line button,.rw-mark,.pl-codes,#g):active{
+  transform:translate(1px,1.5px) scale(.985);box-shadow:var(--rim-in)}
+:is(.pick,.minor,.track,.jb-tile,.say,#g){box-shadow:var(--rim),var(--lift-big)}
+:is(.pick.test-user,.log-too,#g){background:var(--well);box-shadow:var(--rim-in)}
+:is(.cal-cell,#g){box-shadow:var(--rim)}
+:is(.cal-cell.today,.pick.tf-cur,#g){background:rgba(180,152,255,.50)}
+:is(.pays.bad .pay:not(.on),.rn-row button.out,.rw-mark:not(.on),#g){background:var(--no-pane)}
+/* on white cards a white button would vanish, so there it is the darker of the two */
+html.light :is(.tick,.notes-btn,.dw-tfix,.dw-arrow,.q-acts button,.wait-acts button,.rn-row button,.xc-row button,.lt-why .pay,.next-go.off,#g){
+  --btn:var(--btn-in);--lift:0 0 0 0 transparent}
+
+/* solid colour: chosen, money, no */
+:is(.wk-opt.on,.jb-chip.on,.pay.on,.jb-tile.on,.day-chip.on,.cal-cell.cal-on,.next-go:not(.off),.wait-acts .yes,.q-acts .upd,.cw-move,.pl-codes,
+.jb-review.on,.tb-pill i,.toast,.grp,.place.big .pl-ic,#mSync,#cBreak,#g){border:0;background:var(--lilac);box-shadow:var(--rim-solid),var(--lift)}
+html.light :is(.wk-opt.on,.jb-chip.on,.pay.on,.jb-tile.on,.day-chip.on,.cal-cell.cal-on,.next-go:not(.off),.wait-acts .yes,.q-acts .upd,.cw-move,.pl-codes,
+.jb-review.on,.tb-pill i,.toast,.grp,.place.big .pl-ic,#mSync,#cBreak,#g){
+  background:var(--lilac);box-shadow:var(--rim-dark),var(--lift)}
+:is(.job-actions .fin,.q-acts .won,.pick.safe,.punch,#g){border:0;background:var(--action);box-shadow:var(--rim-solid),var(--lift)}
+:is(.job-card.done .tick,.rw-mark.on,#g){background:var(--good-text);box-shadow:var(--rim-solid)}
+:is(.job-actions .reject,.pick.reject,.pick.danger,.logout.armed,.job-card.refused.done .tick,#g){border:0;background:var(--reject);
+  box-shadow:var(--rim-dark),var(--lift)}
+:is(.punch.stop,#g){background:var(--stop-bg)}
+:is(.punch,#g){box-shadow:var(--rim-solid),7px 7px 0 var(--pop-solid)}
+:is(.pick.safe,#g){box-shadow:var(--rim-solid),4px 4px 0 var(--pop-solid)}
+:is(.pick.reject,#g){box-shadow:var(--rim-dark),4px 4px 0 var(--pop-solid)}
+:root{--pop-solid:rgba(10,2,42,.58)} html.light{--pop-solid:rgba(74,31,168,.26)}
+:is(.punch,#g):active{transform:translate(5px,5px);box-shadow:var(--rim-solid),3px 3px 0 var(--pop-solid)}
+:is(.pick.safe,.pick.reject,#g):active{transform:translate(3px,3px);box-shadow:var(--rim-solid),2px 2px 0 var(--pop-solid)}
+.punch::after{border-color:var(--action)}
+
+/* pressed in: tracks, boxes to type in, empty circles */
+:is(.wk-switch,.pip,.da-row i,#g){border:0;background:var(--well);box-shadow:var(--rim-in)}
+.wk-switch{border-radius:11px} .wk-opt{border:0;border-radius:7px}
+:is(.pip.on,.da-row.on i,#g){background:var(--lilac);box-shadow:var(--rim-solid)}
+:is(.field input,.field textarea,.field select,#g){border:0;border-radius:9px;box-shadow:inset 1px 1px 2px rgba(18,8,31,.22)}
+:is(.field input,.field textarea,#g):focus{box-shadow:inset 1px 1px 3px rgba(18,8,31,.24),0 0 0 3px var(--brand)}
+:is(.field input.bad,.field textarea.bad,#g){box-shadow:inset 1px 1px 3px rgba(18,8,31,.24),0 0 0 3px var(--reject)}
+
+/* little labels: a tint, no line round them */
+:is(.q-tag,.jb-what .jb-st,.job-tag,.dw-punch .mark.auto,.dw-punch .mark.saving,#g){border:0;background:var(--tag)}
+:is(.q-tag.due,.q-tag.saving,.dw-punch .mark.auto,.dw-punch .mark.saving,#g){background:var(--tag-warn)}
+:is(.q-tag.late,.jb-what .jb-st.lost,#g){background:var(--tag-no)}
+:is(.q-tag.won,.jb-what .jb-st.won,#g){background:var(--tag-yes)}
+
+/* a day on the calendar: the time on a line of its own, so names and streets get the width */
+#schedList .job-card{flex-wrap:wrap;row-gap:3px}
+#schedList .job-card .when{width:100%}
+.job-actions .qt{color:var(--ink)}
+:is(.tb:not(.on),#g){color:#E9E1FF} html.light :is(.tb:not(.on),#g){color:#4B3A6B}
+
+/* the round check is the one way to just tick a job off, so it shows its check */
+.job-card .tick{width:42px;height:42px} .screen.f3 .tick{width:38px;height:38px}
+.job-card .tick svg{width:20px;height:20px;opacity:.82}
+
+/* a list that is open lies over the page: solid enough to read, a thin edge, a small shadow */
+:is(.dd-list,#g){background:#43239A;box-shadow:var(--rim),0 10px 26px -10px rgba(8,0,38,.75)} html.light :is(.dd-list,#g){background:#FFFFFF;box-shadow:0 0 0 1px rgba(74,31,168,.10),0 10px 26px -10px rgba(74,31,168,.45)}
+:is(.dd.open .dd-btn,#g){box-shadow:var(--rim-in)}
+
+/* what floats: real frost */
+:is(.tb-row,.back,.fresh-pill,#g){border:0;background:var(--float);background-origin:border-box;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:var(--rim),var(--lift-big)}
+.back{border-radius:9px}
+:is(.tb-row,#g){box-shadow:var(--bar-rim)}
+:is(.back,#g):active{transform:translate(1px,1.5px) scale(.985);box-shadow:var(--rim-in)}
+.save-pill{color:var(--warn-text)}
+html:not(.light):not(.sheet) body[data-state="in"] .tb-row{--float:linear-gradient(142deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 60%),linear-gradient(rgba(14,92,92,.62),rgba(14,92,92,.62));--haze:#CBE9E7}
+html:not(.light):not(.sheet) body[data-state="break"] .tb-row{--float:linear-gradient(142deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 60%),linear-gradient(rgba(140,62,26,.62),rgba(140,62,26,.62));--haze:#F6DCCD}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :is(.tb-row,.back,.fresh-pill,#g){background:var(--void)}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root{--sunk:#3A1C84;--btn:#4E2BA6;--ghost-bg:#4E2BA6} html.light{--sunk:#FFFFFF;--btn:#FFFFFF;--ghost-bg:#FFFFFF}
+  :is(.tb-row,.back,.fresh-pill,#g){background:var(--void);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 </style>
 </head>
@@ -1806,6 +2182,29 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
 
 <!-- ═══ clock-out check ═══ -->
 <!-- ═══ track a job or a quote ═══ -->
+<!-- ═══ jobs nobody tracked, and tracking one on a later day (v95) ═══ -->
+<div class="overlay" id="late">
+  <button class="back" id="ltBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="lt.title">Untracked jobs</h2>
+    <p class="sub" id="ltSub"></p>
+    <div id="ltList"></div>
+    <div class="lt-other">
+      <p class="flabel" data-i18n="lt.other">Not on the list? Track one from any day</p>
+      <label class="field"><span data-i18n="lt.day">Which day was it?</span>
+        <input id="ltDate" type="date"></label>
+      <p class="err" id="ltErr" hidden></p>
+      <div class="q-acts">
+        <button type="button" class="won" id="ltJob" data-i18n="lt.job">Track a job</button>
+        <button type="button" id="ltQuote" data-i18n="lt.quote">Track a quote</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="trackSheet">
   <button class="back" id="trkBackTop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
@@ -1818,12 +2217,18 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
     <p class="sub" data-i18n="trk.which">Which one was it?</p>
     <button class="pick safe" id="trkJobBtn" data-i18n-html="trk.jobFull">Completed job<small>Work is done and you collected payment</small></button>
     <button class="pick" id="trkQuoteBtn" data-i18n-html="trk.quoteFull">Gave a quote<small>You priced it. No work done yet.</small></button>
+    <button class="pick reject" type="button" id="trkNoBtn" data-i18n-html="no.full">Price rejected<small>They said no to the price. We leave them alone.</small></button>
+    <button class="pick" type="button" id="trkLateBtn" data-i18n="trk.late">Job from another day</button>
     <button class="minor-link" type="button" id="trkFix" data-i18n="edit.recent">Fix a recent one</button>
   </div>
 
   <form id="trkForm" hidden novalidate>
     <h2 id="trkTitle">Completed job</h2>
     <p class="sub" id="trkSub" data-i18n="trk.fill">Fill it in, or say it.</p>
+    <div class="trk-who" id="trkWho" hidden>
+      <p class="flabel" id="trkWhoL" data-i18n="trk.who">Who did it?</p>
+      <div class="pays" id="trkWhoList"></div>
+    </div>
 
     <button class="say mini" type="button" id="trkSay" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
@@ -2036,7 +2441,7 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
     <span data-i18n="back">Go back</span>
   </button>
   <div class="inner">
-    <h2 data-i18n="cc.title">Commission</h2>
+    <h2 data-i18n="cc.title">Payroll</h2>
     <p class="sub" id="ccSub"></p>
     <div class="dw-nav">
       <button class="dw-arrow" id="ccPrev" aria-label="Earlier week" data-i18n-aria="wk.earlier">
@@ -2047,8 +2452,41 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L15.5 12 9 18.5"/></svg>
       </button>
     </div>
+    <p class="cc-miss" id="ccMiss" hidden></p>
     <div id="ccList"></div>
-    <p class="note" data-i18n="cc.note">Worked out from the jobs each person logged themselves that week. Quotes and deleted jobs don't count.</p>
+    <div id="ccOthers" hidden>
+      <p class="flabel" data-i18n="pr.others">No hours that week</p>
+      <div id="ccOthersList"></div>
+    </div>
+    <p class="note" data-i18n="cc.note">Before taxes.</p>
+  </div>
+</div>
+
+<!-- ═══ what one person is paid (Henrique and Filipe) ═══ -->
+<div class="overlay above" id="paySet">
+  <button class="back" id="psBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 id="psName"></h2>
+    <p class="sub" data-i18n="ps.sub">Only Henrique and Filipe can see this.</p>
+    <p class="cc-miss" id="psSoon" hidden></p>
+    <div class="duo">
+      <label class="field"><span data-i18n="ps.hour">Pay per hour</span>
+        <span class="money"><b>$</b><input id="psHour" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"></span></label>
+      <label class="field"><span data-i18n="ps.comm">Commission</span>
+        <span class="money pct"><b>%</b><input id="psComm" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"></span></label>
+    </div>
+    <p class="flabel" data-i18n="ps.when">Starts</p>
+    <div class="dd" id="psWhen"></div>
+    <p class="err" id="psErr" hidden></p>
+    <button class="pick safe" type="button" id="psSave" data-i18n="ps.save">Save</button>
+    <p class="note" data-i18n="ps.note">Leave a box empty for none.</p>
+    <div id="psLogBox" hidden>
+      <p class="flabel" data-i18n="ps.log">Changes</p>
+      <div class="chart-card"><div class="nm-list" id="psLog"></div></div>
+    </div>
   </div>
 </div>
 
@@ -2059,10 +2497,23 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
     <span data-i18n="back">Go back</span>
   </button>
   <div class="inner">
-    <h2 data-i18n="qf.title">Quotes to follow up</h2>
+    <h2 id="qfTitle" data-i18n="qf.title">Quotes to follow up</h2>
+    <div class="wk-switch" id="qfMode">
+      <button class="wk-opt on" type="button" data-m="follow" data-i18n="qb.follow">Follow up</button>
+      <button class="wk-opt" type="button" data-m="won" data-i18n="qb.won">Won</button>
+      <button class="wk-opt" type="button" data-m="all" data-i18n="qb.all">All</button>
+    </div>
     <p class="sub" id="qfSub" data-i18n="qf.sub">Open quotes from the last 60 days, and any with a follow-up day. Tap one to add a note.</p>
+    <button class="minor-link qf-check" type="button" id="qfCheck" hidden data-i18n="qa.check">Check for ones we already did</button>
     <div class="qf-stats" id="qfStats" hidden></div>
     <div id="qfList"></div>
+    <div id="qbWrap" hidden>
+      <label class="field"><span data-i18n="qb.find">Find a name or town</span>
+        <input id="qbFind" type="search" autocomplete="off" enterkeyhint="search"></label>
+      <p class="qb-sum" id="qbSum"></p>
+      <div id="qbList"></div>
+      <button class="pick calm" type="button" id="qbOlder" hidden data-i18n="qb.older">Show older ones</button>
+    </div>
   </div>
 </div>
 
@@ -2092,8 +2543,8 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
     <span data-i18n="back">Go back</span>
   </button>
   <div class="inner">
-    <h2 id="qsTitle"></h2>
-    <p class="sub" id="qsSub"></p>
+    <h2 class="keep" id="qsTitle"></h2>
+    <p class="sub keep" id="qsSub"></p>
     <p class="flabel" data-i18n="qe.what">What happened?</p>
     <div class="pays qs-two" id="qsTry">
       <button type="button" class="pay" data-k="noanswer"><span data-i18n="qt.noanswer">No answer</span></button>
@@ -2143,8 +2594,8 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
       </div>
     </div>
 
-    <p class="flabel qs-hist" data-i18n="qe.history">History</p>
-    <div class="qs-log" id="qsLog"></div>
+    <p class="flabel qs-hist keep" data-i18n="qe.history">History</p>
+    <div class="qs-log keep" id="qsLog"></div>
     <button class="minor-link" type="button" id="qsEdit" hidden data-i18n="qe.edit">Change the name, town, amount or anything else</button>
   </div>
 </div>
@@ -2309,6 +2760,10 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
   <div class="mgrid">
     <button class="pick" id="mOwner" data-i18n="menu.myHours">My hours</button>
     <button class="pick" id="mMine" data-i18n="menu.myJobs">My jobs</button>
+    <button class="pick" id="mSeeQ" hidden data-i18n="seg.quotes">Quotes</button>
+    <button class="pick" id="mNums" hidden data-i18n="menu.nums">Numbers</button>
+    <button class="pick" id="mLate" hidden data-i18n="menu.late">Untracked jobs</button>
+    <button class="pick" id="mCodes" hidden data-i18n="menu.codes">Codes</button>
   </div>
   <div class="mgroup" id="mOffice" hidden>
     <p class="theme-label" data-i18n="menu.office">Office</p>
@@ -2319,7 +2774,7 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
       <button class="pick" id="mReviews" hidden data-i18n="menu.reviews">Reviews</button>
       <button class="pick" id="mCrews" hidden data-i18n="menu.crews">Trucks &amp; crews</button>
       <button class="pick" id="mPay" hidden data-i18n="pay.history">Payments</button>
-      <button class="pick" id="mComm" hidden data-i18n="menu.comm">Calculate commission</button>
+      <button class="pick" id="mComm" hidden data-i18n="menu.comm">Payroll</button>
     </div>
   </div>
   <div class="mgroup">
@@ -2476,9 +2931,124 @@ body:not(.locked) .screen.tab-in-l{animation:tabInL .17s var(--glide) both}
     <span data-i18n="back">Go back</span>
   </button>
   <div class="inner">
-    <h2 data-i18n="pl.title">Quick destinations</h2>
+    <div class="pl-head">
+      <h2 data-i18n="pl.title">Quick destinations</h2>
+      <button class="pl-codes" type="button" id="plCodes" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.6L19.5 4M16 7.5l2.6 2.6M13.4 10.2l2 2"/></svg>
+        <span data-i18n="cx.title">Codes</span>
+      </button>
+    </div>
     <p class="sub" id="plSub" data-i18n="pl.sub">Tap a place for directions.</p>
     <div id="plList"></div>
+  </div>
+</div>
+
+<!-- ═══ lockbox and storage codes (v95): sent by the script to a signed-in phone, never written here ═══ -->
+<div class="overlay above" id="codes">
+  <button class="back" id="cxBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="cx.title">Codes</h2>
+    <p class="sub" id="cxSub"></p>
+    <div id="cxList"></div>
+  </div>
+</div>
+
+<!-- ═══ the numbers: this week against last, and one man against another (v95) ═══ -->
+<div class="overlay" id="numbers">
+  <button class="back" id="nmBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 id="nmTitle" data-i18n="nm.mine">My numbers</h2>
+    <p class="sub" id="nmSub" data-i18n="loading">Loading…</p>
+    <div id="nmTop" hidden>
+      <div class="dd-row">
+        <div class="dd" id="nmWhen"></div>
+        <div class="dd" id="nmWho" hidden></div>
+        <div class="dd" id="rvHow" hidden></div>
+      </div>
+      <div id="rvBox" hidden>
+        <div class="duo rv-days" id="rvDays" hidden>
+          <label class="field"><span data-i18n="rv.from">From</span><input id="rvFrom" type="date"></label>
+          <label class="field"><span data-i18n="rv.to">To</span><input id="rvTo" type="date"></label>
+        </div>
+        <p class="err" id="rvErr" hidden></p>
+        <div id="rvOut" hidden>
+          <div class="nm-hero">
+            <p class="cap" id="rvBigL"></p>
+            <div class="hero-num"><b id="rvBig">—</b></div>
+            <p class="nm-diff" id="rvLine"></p>
+            <p class="nm-when" id="rvRange"></p>
+          </div>
+          <div class="chart-card" id="rvSplitCard">
+            <p class="chart-title" data-i18n="rv.split">How it was paid</p>
+            <div id="rvSplit"></div>
+            <p class="chart-tip" data-i18n="rv.splitTip">Tap one to count it or leave it out.</p>
+          </div>
+          <p class="qf-group" id="rvListT" data-i18n="rv.list">The jobs</p>
+          <div id="rvList"></div>
+          <button class="minor-link" type="button" id="rvMore" hidden></button>
+          <p class="note" id="rvNote"></p>
+        </div>
+      </div>
+      <div id="nmWeek">
+      <div class="nm-hero">
+        <div class="dd" id="nmWhat"></div>
+        <div class="hero-num"><b id="nmBig">—</b></div>
+        <p class="nm-diff" id="nmDiff"></p>
+        <p class="nm-when" id="nmRange"></p>
+      </div>
+      <div class="chart-card">
+        <p class="chart-title" id="nmDayT"></p>
+        <div class="legend">
+          <span><i class="now"></i><span id="nmLegA" data-i18n="wk.this">This week</span></span>
+          <span><i class="prev"></i><span id="nmLegB" data-i18n="wk.last">Last week</span></span>
+        </div>
+        <div class="chart" id="nmDays"></div>
+        <p class="chart-tip" id="nmDaysTip" data-i18n="hrs.tapDay">Tap a day for the numbers.</p>
+      </div>
+      <div class="chart-card" id="nmCmpCard" hidden>
+        <p class="chart-title" id="nmCmpT"></p>
+        <div class="legend">
+          <span><i class="now"></i><span id="nmLegC" data-i18n="wk.this">This week</span></span>
+          <span><i class="prev"></i><span id="nmLegD" data-i18n="wk.last">Last week</span></span>
+        </div>
+        <div id="nmCmp"></div>
+      </div>
+      <div class="chart-card">
+        <p class="chart-title" data-i18n="nm.rest">The rest of the week</p>
+        <div class="nm-list" id="nmStats"></div>
+      </div>
+      <div class="chart-card">
+        <p class="chart-title" id="nmWksT"></p>
+        <div class="chart" id="nmWks"></div>
+        <p class="chart-tip" id="nmWksTip" data-i18n="nm.tapWeek">Tap a week for the number.</p>
+      </div>
+      <p class="note" id="nmNote"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ somebody here only for the day (v95) ═══ -->
+<div class="overlay above" id="guest">
+  <button class="back" id="gsBack">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.5 5.5L5 12l6.5 6.5"/></svg>
+    <span data-i18n="back">Go back</span>
+  </button>
+  <div class="inner">
+    <h2 data-i18n="gs.title">Working with us today?</h2>
+    <p class="sub" data-i18n="gs.sub">Type your name. Henrique or Filipe approves it on their phone, and it works until 4 AM tomorrow.</p>
+    <form id="gsForm" novalidate>
+      <label class="field"><span data-i18n="gs.name">Your name</span>
+        <input id="gsName" type="text" autocomplete="off" autocapitalize="words" maxlength="30" enterkeyhint="go"></label>
+      <p class="err" id="gsErr" hidden></p>
+      <button class="pick safe" type="submit" data-i18n="gs.go">Ask to be let in</button>
+    </form>
   </div>
 </div>
 
@@ -2912,7 +3482,7 @@ function applyTheme(name){
   const light = name === 'light';
   document.documentElement.classList.toggle('light', light);
   const meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.setAttribute('content', light ? '#F5F2FC' : '#1B0B44');
+  if (meta) meta.setAttribute('content', light ? '#E8DFFE' : '#240C5C');
   const dark = $('thDark'), lit = $('thLight');
   if (dark && lit){
     dark.classList.toggle('on', !light);
@@ -3055,7 +3625,7 @@ const STRINGS = {
   'tab.more':    ['More', 'Mais'],
   'seg.hours':   ['Hours', 'Horas'],
   'seg.pay':     ['Payments', 'Pagamentos'],
-  'seg.comm':    ['Commission', 'Comissão'],
+  'seg.comm':    ['Payroll', 'A pagar'],
   'seg.work':    ['Jobs & quotes', 'Serviços e orçamentos'],
   'seg.follow':  ['Follow-ups', 'Acompanhar'],
   'seg.reviews': ['Reviews', 'Avaliações'],
@@ -3081,6 +3651,164 @@ const STRINGS = {
   'pl.mattress': ['Mattresses', 'Colchões'],
   'pl.none':     ['No places on the list yet.', 'Nenhum lugar na lista ainda.'],
   'pl.fail':     ["Couldn't load the places. Check your signal.", 'Não deu pra carregar os lugares. Veja o sinal.'],
+  'seg.workS':   ['Jobs', 'Serviços'],
+  'seg.quotes':  ['Quotes', 'Orçamentos'],
+  'seg.late':    ['Untracked', 'Sem registro'],
+  'seg.nums':    ['Numbers', 'Números'],
+  'menu.late':   ['Untracked jobs', 'Serviços sem registro'],
+  'menu.codes':  ['Codes', 'Códigos'],
+  'menu.nums':   ['Numbers', 'Números'],
+  'cx.title':    ['Codes', 'Códigos'],
+  'cx.sub':      ['Only for the crew. Please keep them to ourselves.', 'Só para a equipe. Não passe para ninguém.'],
+  'cx.fail':     ["Couldn't load the codes. Check your signal.", 'Não deu pra carregar os códigos. Veja o sinal.'],
+  'cx.none':     ['No codes on the list yet.', 'Nenhum código na lista ainda.'],
+  'cx.lockbox':  ['Lockboxes', 'Caixas de chave'],
+  'cx.or':       ['or', 'ou'],
+  'cx.lockNote': ['Lockbox codes are either {0}. If one does not open it, try the other.', 'O código da caixa é {0}. Se um não abrir, tente o outro.'],
+  'cx.storage':  ['Storage unit', 'Depósito'],
+  'cx.unit':     ['Our unit is number {0}.', 'O nosso é o número {0}.'],
+  'who.else':    ['Someone else', 'Outra pessoa'],
+  'who.elseSub': ['Here just for today', 'Só por hoje'],
+  'gs.title':    ['Working with us today?', 'Vai trabalhar com a gente hoje?'],
+  'gs.sub':      ['Type your name. Henrique or Filipe approves it on their phone, and it works until 4 AM tomorrow.',
+                  'Digite o seu nome. O Henrique ou o Filipe aprova no celular dele, e vale até as 4 da manhã de amanhã.'],
+  'gs.name':     ['Your name', 'Seu nome'],
+  'gs.go':       ['Ask to be let in', 'Pedir para entrar'],
+  'gs.bad':      ['Type your name with letters only.', 'Digite o seu nome só com letras.'],
+  'gs.over':     ["{0}'s day is over. Tap Someone else to ask again.", 'O dia de {0} acabou. Toque em Outra pessoa para pedir de novo.'],
+  'wait.guest':  ['Not on the crew list. Works until 4 AM tomorrow.', 'Não está na lista da equipe. Vale até as 4 da manhã de amanhã.'],
+  'no.btn':      ['Price rejected', 'Preço recusado'],
+  'no.full':     ['Price rejected<small>They said no to the price. We leave them alone.</small>',
+                  'Preço recusado<small>Não aceitou o preço. Não entramos mais em contato.</small>'],
+  'no.sub':      ['No follow-ups and no review link for this customer, unless they come back to us.',
+                  'Sem retorno e sem link de avaliação para este cliente, a não ser que nos procure.'],
+  'no.price':    ['Price they said no to', 'Preço que recusou'],
+  'no.save':     ['Save as rejected', 'Salvar como recusado'],
+  'no.saved':    ['Got it. We will leave {0} alone.', 'Certo. Não vamos mais procurar {0}.'],
+  'no.by':       ['Price rejected, by {0}', 'Preço recusado, por {0}'],
+  'no.amt':      ['What price did they say no to?', 'Qual preço recusou?'],
+  'rv.pick':     ['Pick dates', 'Datas'],
+  'rv.from':     ['From', 'De'],
+  'rv.to':       ['To', 'Até'],
+  'rv.month':    ['This month', 'Este mês'],
+  'rv.lastM':    ['Last month', 'Mês passado'],
+  'rv.three':    ['Last 3 months', 'Últimos 3 meses'],
+  'rv.year':     ['This year', 'Este ano'],
+  'rv.how':      ['Paid with', 'Pago com'],
+  'rv.all':      ['All payments', 'Todas as formas'],
+  'rv.none':     ['Not said', 'Não informado'],
+  'rv.should':   ['We should have', 'Devemos ter'],
+  'rv.shouldOf': ['We should have from {0}', 'Devemos ter em {0}'],
+  'rv.and':      ['{0} and {1}', '{0} e {1}'],
+  'rv.line':     ['{0} jobs, {1} each on average', '{0} serviços, {1} cada em média'],
+  'rv.line1':    ['1 job', '1 serviço'],
+  'rv.line0':    ['No jobs in those days', 'Nenhum serviço nesses dias'],
+  'rv.split':    ['How it was paid', 'Como foi pago'],
+  'rv.splitTip': ['Tap one to count it or leave it out.', 'Toque para contar ou tirar.'],
+  'rv.jobs1':    ['1 job', '1 serviço'],
+  'rv.jobsN':    ['{0} jobs', '{0} serviços'],
+  'rv.list':     ['The jobs', 'Os serviços'],
+  'rv.more':     ['Show {0} more', 'Mostrar mais {0}'],
+  'rv.capped':   ['Only the newest {0} jobs are listed. The totals count all of them.', 'Só os {0} serviços mais novos aparecem. Os totais contam todos.'],
+  'rv.since':    ['Nothing was tracked before {0}.', 'Nada foi registrado antes de {0}.'],
+  'rv.note':     ['Each job counts once, at the price that was tracked. Compare it with the bank, the cash and the checks.',
+                  'Cada serviço conta uma vez, pelo valor registrado. Compare com o banco, o dinheiro e os cheques.'],
+  'rv.bad':      ['Pick both days.', 'Escolha os dois dias.'],
+  'rv.long':     ['Pick two years or less.', 'Escolha até dois anos.'],
+  'lt.no':       ['They rejected the price', 'Recusou o preço'],
+  'trk.late':    ['Job from another day', 'Serviço de outro dia'],
+  'trk.for':     ['This was {0}. It is saved on that day.', 'Foi {0}. Fica salvo nesse dia.'],
+  'trk.who':     ['Who did it?', 'Quem fez?'],
+  'trk.whoQ':    ['Who gave it?', 'Quem deu?'],
+  'trk.errWho':  ['Pick who it was.', 'Escolha quem foi.'],
+  'trk.already': ['{0} already tracked this customer that day ({1}). If this was another one, tap Save again.',
+                  '{0} já registrou esse cliente nesse dia ({1}). Se foi outro serviço, toque em Salvar de novo.'],
+  'trk.notCrew': ['They were not on the same truck that day. Track it once for each.', 'Eles não estavam no mesmo caminhão nesse dia. Registre um de cada vez.'],
+  'trk.lateFail':["Couldn't save it. Check your signal and tap Save again.", 'Não deu pra salvar. Veja o sinal e toque em Salvar de novo.'],
+  'trk.saving':  ['Saving…', 'Salvando…'],
+  'lt.title':    ['Untracked jobs', 'Serviços sem registro'],
+  'lt.sub':      ['On the calendar in the last {0} days, but nobody tracked it.', 'Estava na agenda nos últimos {0} dias, mas ninguém registrou.'],
+  'lt.subMine':  ['On the calendar on days you worked, but nobody tracked it.', 'Estava na agenda em dias que você trabalhou, mas ninguém registrou.'],
+  'lt.none':     ['Nothing missing. Everything on the calendar was tracked.', 'Não falta nada. Tudo da agenda foi registrado.'],
+  'lt.fail':     ["Couldn't load the list. Check your signal. You can still track one below.", 'Não deu pra carregar a lista. Veja o sinal. Dá pra registrar um aqui embaixo.'],
+  'lt.other':    ['Not on the list? Track one from any day', 'Não está na lista? Registre um de qualquer dia'],
+  'lt.day':      ['Which day was it?', 'Que dia foi?'],
+  'lt.badDay':   ['Pick a day in the last {0} days.', 'Escolha um dia dos últimos {0} dias.'],
+  'lt.job':      ['Track a job', 'Registrar serviço'],
+  'lt.quote':    ['Track a quote', 'Registrar orçamento'],
+  'lt.track':    ['Track it', 'Registrar'],
+  'lt.not':      ['Not a job?', 'Não foi serviço?'],
+  'lt.what':     ['What happened with it?', 'O que aconteceu?'],
+  'lt.notdone':  ["It wasn't done", 'Não foi feito'],
+  'lt.tracked':  ['Tracked under another name', 'Registrado com outro nome'],
+  'lt.notcust':  ['Not a customer', 'Não é cliente'],
+  'lt.said':     ['Got it. It is off the list.', 'Certo. Saiu da lista.'],
+  'lt.maybe':    ['Maybe it is this one: {0}', 'Talvez seja este: {0}'],
+  'lt.isQuote':  ['Quote visit', 'Visita de orçamento'],
+  'lt.on':       ['On the clock: {0}', 'No relógio: {0}'],
+  'lt.unsure':   ['Maybe not customers', 'Talvez não sejam clientes'],
+  'lt.saved':    ['Tracked for {0}, on {1}.', 'Registrado: {0}, em {1}.'],
+  'nm.mine':     ['My numbers', 'Meus números'],
+  'nm.all':      ['Numbers', 'Números'],
+  'nm.fail':     ["Couldn't load the numbers. Check your signal.", 'Não deu pra carregar os números. Veja o sinal.'],
+  'nm.everyone': ['Everyone', 'Todos'],
+  'nm.revL':     ['Revenue', 'Faturamento'],
+  'nm.hourL':    ['Revenue per hour', 'Faturamento por hora'],
+  'nm.jobL':     ['Revenue per job', 'Faturamento por serviço'],
+  'nm.jobsL':    ['Jobs done', 'Serviços feitos'],
+  'nm.hoursL':   ['Hours worked', 'Horas trabalhadas'],
+  'nm.when':     ['When', 'Quando'],
+  'nm.who':      ['Who', 'Quem'],
+  'nm.what':     ['Which number', 'Qual número'],
+  'nm.rest':     ['The rest of the week', 'O resto da semana'],
+  'nm.byDay':    ['{0}, day by day', '{0}, dia a dia'],
+  'nm.compare':  ['{0}, side by side', '{0}, lado a lado'],
+  'nm.weeks':    ['{0}, last 8 weeks', '{0}, últimas 8 semanas'],
+  'nm.tapWeek':  ['Tap a week for the number.', 'Toque numa semana para ver o número.'],
+  'nm.soFar':    ['{0} vs last week up to today', '{0} contra a semana passada até hoje'],
+  'nm.vsLast':   ['{0} vs last week', '{0} contra a semana passada'],
+  'nm.vsBefore': ['{0} vs the week before', '{0} contra a semana anterior'],
+  'nm.even':     ['Same as {0}', 'Igual: {0}'],
+  'nm.noPrev':   ['Nothing to compare with yet', 'Ainda sem comparação'],
+  'nm.big':      ['Biggest job', 'Maior serviço'],
+  'nm.best':     ['Best day', 'Melhor dia'],
+  'nm.quotes':   ['Quotes given', 'Orçamentos dados'],
+  'nm.won':      ['{0} of them won', '{0} fechados'],
+  'nm.reviews':  ['Reviews collected', 'Avaliações pegas'],
+  'nm.last':     ['last week {0}', 'semana passada {0}'],
+  'nm.before':   ['before {0}', 'antes {0}'],
+  'nm.tip':      ['{0}, week before {1}', '{0}, semana anterior {1}'],
+  'nm.note':     ['Counts the jobs you tracked. Office days are left out.', 'Conta os serviços que você registrou. Dias de escritório ficam de fora.'],
+  'nm.noteAll':  ['A name counts the jobs that person tracked, so a job two people tracked counts for both. Everyone counts it once. Office days and Andy are left out.',
+                  'Cada nome conta os serviços que a pessoa registrou. Um serviço de dois conta para os dois. Em Todos, conta uma vez só. Dias de escritório e o Andy ficam de fora.'],
+  'nm.chart':    ['Each day of this week and last week', 'Cada dia desta semana e da passada'],
+  'nm.chartWks': ['The last eight weeks', 'As últimas oito semanas'],
+  'qb.follow':   ['Follow up', 'Acompanhar'],
+  'qb.won':      ['Won', 'Fechados'],
+  'qb.all':      ['All', 'Todos'],
+  'qb.wonT':     ['Quotes we won', 'Orçamentos fechados'],
+  'qb.allT':     ['Every quote', 'Todos os orçamentos'],
+  'qb.sub':      ['Newest first. Tap one to see its notes.', 'Do mais novo para o mais antigo. Toque num para ver as notas.'],
+  'qb.find':     ['Find a name or town', 'Procurar nome ou cidade'],
+  'qb.none':     ['None here.', 'Nenhum aqui.'],
+  'qb.older':    ['Show older ones', 'Mostrar mais antigos'],
+  'qb.count1':   ['1 quote', '1 orçamento'],
+  'qb.countN':   ['{0} quotes', '{0} orçamentos'],
+  'qb.wonBy':    ['Won {0}, by {1}', 'Fechado {0}, por {1}'],
+  'qb.app':      ['the app', 'o app'],
+  'qb.view':     ['Open quotes from everybody. Tap one to see its notes.', 'Orçamentos em aberto de todos. Toque num para ver as notas.'],
+  'qa.ask':      ['Did we do this one?', 'Já fizemos este?'],
+  'qa.job':      ['A job was tracked {0}: {1}', 'Um serviço foi registrado {0}: {1}'],
+  'qa.booking':  ['On the calendar for {0}: {1}', 'Na agenda para {0}: {1}'],
+  'qa.yes':      ['Yes, won', 'Sim, fechado'],
+  'qa.no':       ['No', 'Não'],
+  'qa.auto':     ['Marked won by the app', 'Fechados pelo app'],
+  'qa.back':     ['Put back on the list', 'Voltar para a lista'],
+  'qa.putBack':  ['{0} is back on the list.', '{0} voltou para a lista.'],
+  'qa.check':    ['Check for ones we already did', 'Ver se já fizemos algum'],
+  'qa.checking': ['Checking the calendar and the jobs…', 'Olhando a agenda e os serviços…'],
+  'qa.found':    ['Marked won: {0}. To look at: {1}.', 'Fechados: {0}. Para você ver: {1}.'],
+  'qa.nothing':  ['Nothing new found.', 'Nada novo.'],
   'next.logYours':['{0} done · log yours', '{0} terminou · registre o seu'],
   'sched.notes': ['Notes', 'Notas'],
   'cw.sub':      ['The last two weeks. Tap a truck to see its days.', 'As últimas duas semanas. Toque num caminhão para ver os dias.'],
@@ -3111,6 +3839,9 @@ const STRINGS = {
   'sched.finish':['Track job', 'Registrar serviço'],
   'sched.quote': ['Track quote', 'Registrar orçamento'],
   'sched.tick':  ['Mark as done', 'Marcar como feito'],
+  'sched.jobS':  ['Job done', 'Serviço feito'],
+  'sched.qtS':   ['Quote given', 'Orçamento'],
+  'no.short':    ['Price rejected', 'Recusado'],
   'sched.undo':  ['Not done after all', 'Não foi feito ainda'],
   'sched.logToo':['Log job too', 'Registrar serviço também'],
   'sched.logQtToo':['Log quote too', 'Registrar orçamento também'],
@@ -3314,7 +4045,7 @@ const STRINGS = {
   'jb.double':   ['double?', 'duplicado?'],
   /* v70 */
   'admin':       ['Admin', 'Administrador'],
-  'menu.comm':   ['Calculate commission', 'Calcular comissão'],
+  'menu.comm':   ['Payroll', 'A pagar'],
   'menu.quotes': ['Quotes to follow up', 'Orçamentos para acompanhar'],
   'menu.reviews':['Reviews', 'Avaliações'],
   'wk.earlier':  ['Earlier week', 'Semana anterior'],
@@ -3396,12 +4127,41 @@ const STRINGS = {
   'ba.changed':  ['Break changed.', 'Pausa alterada.'],
   'ba.deleted':  ['Break deleted.', 'Pausa apagada.'],
   'ba.gone':     ['That break is not there any more.', 'Essa pausa não existe mais.'],
-  'cc.title':    ['Commission', 'Comissão'],
+  'cc.title':    ['Payroll', 'A pagar'],
   'cc.total':    ['to pay for this week', 'a pagar nesta semana'],
-  'cc.of':       ['{0} of {1}', '{0} de {1}'],
-  'cc.none':     ['Nobody has a commission rate set.', 'Ninguém tem uma taxa de comissão definida.'],
-  'cc.note':     ["Worked out from the jobs each person logged themselves that week. Quotes and deleted jobs don't count.",
-                  'Calculado com os serviços que cada pessoa registrou naquela semana. Orçamentos e serviços apagados não contam.'],
+  'cc.note':     ['Before taxes. Past 40 hours is paid at time and a half. Commission counts the jobs each person tracked, not quotes or deleted jobs.',
+                 'Antes dos impostos. Acima de 40 horas paga uma vez e meia. A comissão conta os serviços que cada um registrou, sem orçamentos nem apagados.'],
+  'pr.hours':    ['{0} at {1} an hour', '{0} a {1} por hora'],
+  'pr.ot':       ['{0} overtime at {1}', '{0} extra a {1}'],
+  'pr.noPay':    ['{0}, no hourly pay set', '{0}, sem valor por hora'],
+  'pr.com':      ['{0} commission on {1}: {2}', '{0} de comissão sobre {1}: {2}'],
+  'pr.set':      ['Set pay', 'Definir'],
+  'pr.rate':     ['{0} an hour', '{0} por hora'],
+  'pr.miss1':    ['1 person has hours but no hourly pay yet', '1 pessoa tem horas mas ainda sem valor por hora'],
+  'pr.missN':    ['{0} people have hours but no hourly pay yet', '{0} pessoas têm horas mas ainda sem valor por hora'],
+  'pr.others':   ['No hours that week', 'Sem horas nessa semana'],
+  'pr.on':       ['still on the clock', 'ainda no relógio'],
+  'pr.none':     ['Nobody to pay that week.', 'Ninguém a pagar nessa semana.'],
+  'ps.sub':      ['Only Henrique and Filipe can see this.', 'Só o Henrique e o Filipe veem isto.'],
+  'ps.hour':     ['Pay per hour', 'Valor por hora'],
+  'ps.comm':     ['Commission', 'Comissão'],
+  'ps.when':     ['Starts', 'Começa'],
+  'ps.s-1':      ['Last week, {0}', 'Semana passada, {0}'],
+  'ps.s0':       ['This week, {0}', 'Esta semana, {0}'],
+  'ps.s1':       ['Next week, {0}', 'Próxima semana, {0}'],
+  'ps.save':     ['Save', 'Salvar'],
+  'ps.saved':    ['Saved', 'Salvo'],
+  'ps.note':     ['Leave a box empty for none. Weeks before the start keep the old numbers.', 'Deixe vazio para nenhum. As semanas antes do início ficam como estavam.'],
+  'ps.soon':     ['Already set: {0} from {1}', 'Já definido: {0} a partir de {1}'],
+  'ps.log':      ['Changes', 'Mudanças'],
+  'ps.logC':     ['{0} commission', '{0} de comissão'],
+  'ps.logNoH':   ['No hourly pay', 'Sem valor por hora'],
+  'ps.logNoC':   ['No commission', 'Sem comissão'],
+  'ps.logBy':    ['from {0}  ·  {1}, {2}', 'a partir de {0}  ·  {1}, {2}'],
+  'ps.badHour':  ['Pay per hour goes from 0 to $200.', 'O valor por hora vai de 0 a $200.'],
+  'ps.badComm':  ['Commission goes from 0 to 50%.', 'A comissão vai de 0 a 50%.'],
+  'ps.same':     ['Nothing changed yet.', 'Nada mudou ainda.'],
+  'ps.paid':     ['That week is already marked paid. Pick a later start, or unlock the week on the Hours page first.', 'Essa semana já está marcada como paga. Escolha um início depois, ou reabra a semana na página de Horas.'],
   'rw.title':    ['Reviews', 'Avaliações'],
   'rw.sub':      ['Every finished job. Tap the star or the X to change it.',
                   'Todos os serviços concluídos. Toque na estrela ou no X para mudar.'],
@@ -3820,6 +4580,10 @@ function paintMenu(){
   $('mComm').hidden = !isOwner();
   $('mQuotes').hidden = !isOwner() && !isJobAdmin();
   $('mReviews').hidden = !isOwner() && !isJobAdmin();
+  // v95: the crew named on the sheet's list look at everybody's quotes; a person here for the day does not
+  $('mSeeQ').hidden = !seesQuotes() || isOwner() || isJobAdmin();
+  $('mNums').hidden = isTest() || isGuest() || isJobAdmin();
+  $('mLate').hidden = $('mCodes').hidden = isTest() || isGuest();
   $('mWait').hidden = !isOwner() || !waitingNow.length;
   $('mOffice').hidden = !isOwner() && !isJobAdmin();
   if (isOwner()) loadWaiting(true);
@@ -4753,7 +5517,7 @@ $('qpBack').onclick = closePhone;
    nothing here — Emily booked for ten and reached at half twelve is still the
    job you are on, because nobody has said otherwise. */
 function slotLabel(j){
-  if (j.done) return t('sched.done');
+  if (j.done) return t(j.refused ? 'no.btn' : 'sched.done');
   if (j.allDay) return t('next.label');
   if (schedule.today && j.startMs <= Date.now()) return t('next.now');
   return fmtTime(j.startMs) || j.when;
@@ -4860,14 +5624,14 @@ let finishing = 0;                     // ticks in flight
    already safe in the queue, so a tick that cannot be sent is not put back —
    un-ticked, the job would sit at the top of the board again and get logged a
    second time. It stays ticked on this phone and goes with the next sync. */
-async function markDone(j, done, logged){
+async function markDone(j, done, logged, refused){
   const was = j.done;
-  j.done = done;
+  j.done = done; j.refused = !!(done && refused);
   renderSchedule(); paintNext(); buzz(done ? 35 : 12);
   finishing++;
   try {
     const d = await ask({ action:'finish', eventId: j.id, date: j.date || schedule.date,
-                          title: j.title, truck: j.truck || st.truck || '', done: done });
+                          title: j.title, truck: j.truck || st.truck || '', done: done, rejected: !!refused });
     if (!d || !d.ok) throw new Error('refused');
     // this is now the sheet's answer, so an older held tick must not undo it later
     const day = j.date || schedule.date;
@@ -4877,7 +5641,7 @@ async function markDone(j, done, logged){
   } catch(e){
     if (logged){
       holdTick({ worker: worker, eventId: j.id, date: j.date || schedule.date,
-                 title: j.title, truck: j.truck || st.truck || '', done: done });
+                 title: j.title, truck: j.truck || st.truck || '', done: done, rejected: !!refused });
     } else {
       j.done = was;                     // it never reached the sheet
       renderSchedule(); paintNext();
@@ -4908,7 +5672,7 @@ async function sendTicks(){
     const x = mine[i];
     try {
       const d = await ask({ action:'finish', eventId: x.eventId, date: x.date,
-                            title: x.title, truck: x.truck, done: x.done });
+                            title: x.title, truck: x.truck, done: x.done, rejected: !!x.rejected });
       if (d && d.ok) sent[x.eventId + '|' + x.date] = true;
     } catch(e){ break; }                // still no signal; next time
   }
@@ -4934,7 +5698,7 @@ function currentJob(){
    today finished is still mine until I have logged it too; one the other truck
    finished, or one I finished or ticked myself, is done. */
 function crewmateDone(j){
-  return !!(j && j.done && j.doneBy && j.doneBy !== worker && !loggedHere(j) && st.status !== 'out' &&
+  return !!(j && j.done && !j.refused && j.doneBy && j.doneBy !== worker && !loggedHere(j) && st.status !== 'out' &&
             (st.mates || []).indexOf(j.doneBy) >= 0);
 }
 function doneForMe(j){ return !!j.done && !crewmateDone(j); }
@@ -4942,7 +5706,7 @@ function doneForMe(j){ return !!j.done && !crewmateDone(j); }
 function paintNext(){
   const card = $('nextJob');
   const j = currentJob();
-  if (!j || isTest()){ card.hidden = true; return; }
+  if (!j || isTest()){ card.hidden = true; fitClock(); return; }
   card.hidden = false;
   $('nextWhen').textContent = whenLabel(j);
   $('nextTitle').textContent = j.title;
@@ -4951,8 +5715,10 @@ function paintNext(){
   go.classList.toggle('off', !j.where);
   go.setAttribute('aria-disabled', j.where ? 'false' : 'true');
   $('nextCall').hidden = !j.phone;
+  fitClock();
 }
 
+/* The round came in, or it changed: the page may need to step down for the card. */
 async function loadSchedule(){
   if (isTest() || !worker || finishing) return;   // a tick is on its way; let it land
   sendTicks();
@@ -5055,7 +5821,14 @@ function renderSchedule(){
     box.appendChild(row);
     if (notes) box.appendChild(notes.panel);
 
-    if (j.done && j.doneBy && j.doneBy !== worker){
+    if (j.done && j.refused){                // v95: over, and there is nothing for a crewmate to log
+      row.classList.add('refused');
+      if (j.doneBy && j.doneBy !== worker){
+        const no = document.createElement('p');
+        no.className = 'done-by no'; no.textContent = t('no.by', j.doneBy);
+        box.appendChild(no);
+      }
+    } else if (j.done && j.doneBy && j.doneBy !== worker){
       const by = document.createElement('p');
       by.className = 'done-by'; by.textContent = t('sched.doneBy', j.doneBy);
       box.appendChild(by);
@@ -5075,29 +5848,30 @@ function renderSchedule(){
       }
     }
 
-    /* Three ways out of a job: it was done (log what it came to), it was priced
-       and not done (log the quote), or just tick it off. On every job still open
-       today, and on the next one up when today is finished. */
+    /* Three ways out of a job, on one line: it was done (log what it came to), it
+       was priced and not done (log the quote), or they said no to the price. Only
+       ticking it off is the round check on the card itself. On every job still
+       open today, and on the next one up when today is finished. */
     if (!j.done && (isToday || isCur)){
       const acts = document.createElement('div');
       acts.className = 'job-actions';
 
       const fin = document.createElement('button');
       fin.type = 'button'; fin.className = 'fin';
-      fin.textContent = t('sched.finish');
+      fin.textContent = t('sched.jobS');
       fin.onclick = function(){ completeJob(j, 'job'); };
 
       const qt = document.createElement('button');
       qt.type = 'button'; qt.className = 'qt';
-      qt.textContent = t('sched.quote');
+      qt.textContent = t('sched.qtS');
       qt.onclick = function(){ completeJob(j, 'quote'); };
 
-      const only = document.createElement('button');
-      only.type = 'button'; only.className = 'tickall';
-      only.textContent = t('sched.tick');
-      only.onclick = function(){ markDone(j, true); };
+      const no = document.createElement('button');
+      no.type = 'button'; no.className = 'reject';
+      no.textContent = t('no.short'); no.setAttribute('aria-label', t('no.btn'));
+      no.onclick = function(){ completeJob(j, 'quote', true); };
 
-      acts.appendChild(fin); acts.appendChild(qt); acts.appendChild(only);
+      acts.appendChild(fin); acts.appendChild(qt); acts.appendChild(no);
       box.appendChild(acts);
     }
   });
@@ -5123,11 +5897,11 @@ function noteLogged(j){
 /* Straight from the board into the same form the crew already knows — the
    customer's name read off the booking's title, the town from its address, and
    the job ticked off when it saves. */
-function completeJob(j, kind){
-  if (breakLong()){ closeSchedule(); openBreakCheck('ask', function(){ completeJob(j, kind); }); return; }
+function completeJob(j, kind, refused){
+  if (breakLong()){ closeSchedule(); openBreakCheck('ask', function(){ completeJob(j, kind, refused); }); return; }
   closeSchedule();
   openTrack();                      // clears any previous link
-  startTrack(kind || 'job');
+  startTrack(kind || 'job', refused);
   trkJob = j;                       // ...so this comes after it
   const town = townFromAddress(j.where);
   const who = nameFromTitle(j.title, town);
@@ -6036,16 +6810,22 @@ const TAB_SETS = {
   owner: [
     { key: 'clock', label: 'tab.clock', pages: [] },
     { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
-    { key: 'hours', label: 'tab.hours', pages: ['owner', 'payHist', 'commCalc'], seg: ['seg.hours', 'seg.pay', 'seg.comm'] },
-    { key: 'jobs',  label: 'tab.jobs',  pages: ['work', 'quotes', 'reviews'], seg: ['seg.work', 'seg.follow', 'seg.reviews'] },
+    { key: 'hours', label: 'tab.hours', pages: ['owner', 'numbers', 'commCalc', 'payHist'], seg: ['seg.hours', 'seg.nums', 'seg.comm', 'seg.pay'] },
+    { key: 'jobs',  label: 'tab.jobs',  pages: ['work', 'quotes', 'late', 'reviews'], seg: ['seg.workS', 'seg.quotes', 'seg.late', 'seg.reviews'] },
     { key: 'more',  label: 'tab.more',  pages: ['menu'] }],
   jobs: [                                 // Andy: quotes to follow up get a tab of their own
     { key: 'clock', label: 'tab.clock', pages: [] },
     { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
-    { key: 'jobs',  label: 'tab.jobs',  pages: ['work', 'reviews'], seg: ['seg.work', 'seg.reviews'] },
+    { key: 'jobs',  label: 'tab.jobs',  pages: ['work', 'late', 'reviews'], seg: ['seg.work', 'seg.late', 'seg.reviews'] },
     { key: 'quotes',label: 'tab.quotes',pages: ['quotes'] },
     { key: 'more',  label: 'tab.more',  pages: ['menu'] }],
   crew: [
+    { key: 'clock', label: 'tab.clock', pages: [] },
+    { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
+    { key: 'places',label: 'tab.places',pages: ['places'] },
+    { key: 'week',  label: 'tab.week',  pages: ['owner', 'numbers', 'myjobs'], seg: ['seg.hours', 'seg.nums', 'seg.myjobs'] },
+    { key: 'more',  label: 'tab.more',  pages: ['menu'] }],
+  guest: [                                // here for the day (v95), and the sandbox
     { key: 'clock', label: 'tab.clock', pages: [] },
     { key: 'cal',   label: 'tab.cal',   pages: ['schedule'] },
     { key: 'places',label: 'tab.places',pages: ['places'] },
@@ -6063,13 +6843,17 @@ const PAGE_OPEN = {
   payHist:  function(){ openPayments(); },
   commCalc: function(){ $('mComm').onclick(); },
   places:   function(){ openPlaces(); },
+  numbers:  function(){ openNumbers(); },
+  late:     function(){ openLate(); },
   menu:     function(){ $('who').onclick(); }
 };
 const ALL_TAB_PAGES = Object.keys(PAGE_OPEN);
 const MOVE_MS = 180;
 const tabs = { sig: '', cur: 'clock', last: {}, busy: null, leaving: [], lifted: null, timer: 0, dotAt: 0, dots: {} };
 
-function tabList(){ return isOwner() ? TAB_SETS.owner : isJobAdmin() ? TAB_SETS.jobs : TAB_SETS.crew; }
+function tabList(){
+  return isOwner() ? TAB_SETS.owner : isJobAdmin() ? TAB_SETS.jobs : isTest() || isGuest() ? TAB_SETS.guest : TAB_SETS.crew;
+}
 function tabByKey(key){ return tabList().filter(function(x){ return x.key === key; })[0] || null; }
 function tabOfPage(id){ return tabList().filter(function(x){ return x.pages.indexOf(id) >= 0; })[0] || null; }
 function tabIndex(key){ const l = tabList(); for (let i = 0; i < l.length; i++) if (l[i].key === key) return i; return 0; }
@@ -6077,7 +6861,7 @@ function rootPages(){ return [].concat.apply([], tabList().map(function(x){ retu
 function tabsLive(){ return !!(worker && unlocked && !document.body.classList.contains('locked')); }
 
 function paintTabs(){
-  const list = tabList(), sig = list.map(function(x){ return x.key; }).join() + '|' + lang;
+  const list = tabList(), sig = list.map(function(x){ return x.key + x.pages.length; }).join() + '|' + lang;
   if (sig !== tabs.sig){
     tabs.sig = sig;
     const row = $('tbRow');
@@ -6156,7 +6940,7 @@ function paintTabDots(){
       const jw = savedCopy('jobs|' + weekStartISO(new Date()));
       d.jobs = !!((isOwner() || isJobAdmin()) && jw && jw.data && jw.data.toReview > 0);
       const oq = savedCopy('openquotes'), today = ymd(Date.now());
-      const due = !!(oq && oq.data && (oq.data.quotes || []).some(function(q){ return q.next && q.next <= today; }));
+      const due = !!(oq && oq.data && (oq.data.quotes || []).some(function(q){ return (q.next && q.next <= today) || q.maybe; }));
       d.quotes = isJobAdmin() && due;
       if (isOwner() && due) d.jobs = true;
       d.more = isOwner() && typeof waitingNow !== 'undefined' && waitingNow.length > 0;
@@ -6175,8 +6959,9 @@ function placeSeg(page){
   const seg = $('tabSeg');
   const tb = page ? tabOfPage(page.id) : null;
   if (!tb || !tb.seg || !tabsLive()){ seg.hidden = true; return; }
-  if (tabs.segFor !== tb.key + '|' + lang){
-    tabs.segFor = tb.key + '|' + lang;
+  if (tabs.segFor !== tb.pages.join() + '|' + lang){
+    tabs.segFor = tb.pages.join() + '|' + lang;
+    seg.classList.toggle('four', tb.pages.length > 3);
     seg.innerHTML = '';
     seg.style.gridTemplateColumns = 'repeat(' + tb.pages.length + ',1fr)';
     tb.pages.forEach(function(id, i){
@@ -6268,7 +7053,7 @@ function finishMove(){
 
 /* More keeps everything the menu had, minus what already has a tab. */
 const MENU_PAGE = { mOwner: 'owner', mMine: 'myjobs', mWork: 'work', mQuotes: 'quotes',
-                    mReviews: 'reviews', mPay: 'payHist', mComm: 'commCalc' };
+                    mReviews: 'reviews', mPay: 'payHist', mComm: 'commCalc', mNums: 'numbers', mLate: 'late' };
 function hideTabbedInMenu(){
   const live = tabsLive(), roots = live ? rootPages() : [];
   Object.keys(MENU_PAGE).forEach(function(b){
@@ -6564,6 +7349,7 @@ const BIG_PLACES = 4;                // the list comes most used first
 let placesAsk = 0;
 async function openPlaces(){
   $('places').classList.add('open'); $('places').scrollTop = 0;
+  $('plCodes').hidden = isTest() || isGuest();
   $('plSub').textContent = t('loading');
   const mine = ++placesAsk;
   await loadWithCopy('places', { action: 'places' }, paintPlaces,
@@ -6626,7 +7412,7 @@ function renderRecent(){
 
     const k = document.createElement('div');
     k.className = 'rec-kind';
-    k.textContent = t(e.kind === 'quote' ? 'edit.quote' : e.kind === 'review' ? 'edit.review' : 'edit.job');
+    k.textContent = t(e.refused ? 'no.btn' : e.kind === 'quote' ? 'edit.quote' : e.kind === 'review' ? 'edit.review' : 'edit.job');
 
     const w = document.createElement('div'); w.className = 'rec-what';
     const nm = document.createElement('b');
@@ -6672,7 +7458,7 @@ function loadForFix(e){
   }
   closeTrack();
   openTrack();
-  startTrack(e.kind === 'quote' ? 'quote' : 'job');
+  startTrack(e.kind === 'quote' ? 'quote' : 'job', e.refused);
   $('fFirst').value = e.first || '';
   $('fLast').value  = e.last  || '';
   $('fTown').value  = e.town  || '';
@@ -6795,6 +7581,12 @@ async function sync(){
       syncing = false; paint();
       if (owner === worker) needsEnrol();
       else setTimeout(sync, 400);        // move on to the next man's punches
+      return;
+    }
+    if (d && !d.ok && d.error === 'guest over'){     // v95: gone too long ago for the server to take it
+      queue = queue.filter(function(e){ return e.worker !== owner; }); save();
+      syncing = false; paint();
+      setTimeout(sync, 400);
       return;
     }
     if (d && d.ok){
@@ -6934,17 +7726,19 @@ function askNewPin(changing){
   pips(); buildKeys();
 }
 function unlock(){
+  if (guestDone()) return;            // v95: he was here for the day, and it is over
   unlocked = true; entry = '';
   DB.set('jh.unlockedAt', Date.now());
   DB.set('jh.loggedOut', false);      // whatever made us lock, it's answered now
   document.body.classList.remove('locked'); mirrorRoot();
   $('lockScreen').classList.remove('open');
-  paint(); sync(); loadSchedule();
+  paint(); sync(); loadSchedule(); loadCommission();
   maybeAskBreak();
   sendOffice();                     // anything the office saved before the app was closed
   checkMyState();                   // anything the office did for him while it was closed
   xcWarm();
-  warmPlaces();
+  warmPlaces(); warmCodes();
+  loadMe();
 }
 async function offerBio(){
   if (!confirm(t('bio.ask', bioName()))) return;
@@ -7038,6 +7832,7 @@ function paint(){
 
   stamp();
   tick();
+  fitClock();
 }
 /* today's date and the wall clock, under the name */
 function stamp(){
@@ -7222,7 +8017,7 @@ function buildSetup(){
       }
       b.onclick = function(){
         worker = n; DB.set('jh.worker', n);
-        pickerReturn = null;
+        pickerReturn = null; joinGuest = false;
         setBack('setup', 'setupBack', t('back'), false);
         $('setup').classList.remove('open');
         /* Somebody who has used this phone before just needs his passcode.
@@ -7235,6 +8030,7 @@ function buildSetup(){
       row.appendChild(b);
     });
   });
+  guestButtons(box);                  // v95: not on the list, or here for the day
   const tester = CONFIG.TEST_USER;
   if (tester && tester.name){
     const sep = document.createElement('div');
@@ -7293,12 +8089,13 @@ async function askToJoin(){
   $('joinNumber').textContent = '— — — —';
   $('joinState').textContent = t('join.waiting');
   $('joinAgain').hidden = true;
+  $('joinCode').hidden = joinGuest;          // codes are made for people on the list
   $('join').classList.add('open');
 
   joinSecret = newSecret();
   let d = null;
   try {
-    d = await ask({ action:'join', who: worker, device: deviceName(), secret: joinSecret });
+    d = await ask({ action:'join', who: worker, device: deviceName(), secret: joinSecret, guest: joinGuest });
   } catch(e){ /* handled below */ }
 
   if (!d || !d.ok){
@@ -7321,9 +8118,11 @@ async function pollJoin(){
 
   if (d && d.ok && d.state === 'approved'){
     closeJoin();
-    acctSet({ token: d.token, role: d.role || 'crew', speech: d.speech || '' });
+    acctSet({ token: d.token, role: d.role || 'crew', speech: d.speech || '',
+              quotes: !!d.quotes, guestUntil: d.guestUntil || 0 });
     DB.set('jh.err', null);
-    askNewPin();                       // straight to picking a passcode
+    // here before on this phone: his passcode still works
+    if (joinGuest && acctGet('pin', null)) lock(); else askNewPin();   // straight to picking a passcode
     return;
   }
   if (d && d.ok && d.state === 'refused'){
@@ -7403,7 +8202,9 @@ function renderWaiting(){
     no.onclick = function(){ answerJoin(w, false); };
     acts.appendChild(yes); acts.appendChild(no);
 
-    row.appendChild(who); row.appendChild(num); row.appendChild(acts);
+    row.appendChild(who);
+    if (w.guest){ const g = document.createElement('p'); g.className = 'wait-guest'; g.textContent = t('wait.guest'); row.appendChild(g); }
+    row.appendChild(num); row.appendChild(acts);
     box.appendChild(row);
   });
 }
@@ -7638,6 +8439,7 @@ const PLATFORMS = [
 ];
 
 let trkKind = null, trkPay = null, toastTimer = null;
+let trkRefused = false;               // v95: a quote they said no to
 /* Which day the board is showing, when there is a choice. */
 let schedView = 'day';
 /* The id of the entry being corrected, if this form was opened to fix one. */
@@ -7740,20 +8542,22 @@ function openTrack(){
   saidSoFar = '';                   // a fresh form has heard nothing yet
   trkEdit = null;
   trkJob = null;                    // a plain open is not tied to any booking
-  trkMatch = null; trkAfter = null; trkWhen = null;
+  trkMatch = null; trkAfter = null; trkWhen = null; trkLate = null;
+  $('trkLateBtn').hidden = isTest() || isGuest();
   $('trkForm').hidden = true;
   $('trkPick').hidden = false;
   $('trackSheet').classList.add('open');
 }
 function closeTrack(){
-  micStop(); formGen++; trkJob = null; trkEdit = null; trkMatch = null;
+  micStop(); formGen++; trkJob = null; trkEdit = null; trkMatch = null; trkLate = null;
   $('trackSheet').classList.remove('open');
   const after = trkAfter; trkAfter = null;
   if (after) after(false);          // backed out of one from the crew check: back to the list
 }
 
-function startTrack(kind){
-  trkKind = kind;
+function trkSaveLabel(){ return t(trkKind === 'job' ? 'trk.saveJob' : trkRefused ? 'no.save' : 'trk.saveQt'); }
+function startTrack(kind, refused){
+  trkKind = kind; trkRefused = kind === 'quote' && !!refused;
   trkDraft = uid();
   /* A fresh form is a new entry. Left set from "Fix a recent one" then Back,
      this would send the next new job as a correction to the old one and write
@@ -7762,9 +8566,10 @@ function startTrack(kind){
   formGen++;
   saidSoFar = '';                   // choosing job or quote starts the listening over
   const job = kind === 'job';
-  $('trkTitle').textContent = t(job ? 'trk.job' : 'trk.quoteT');
-  $('fValueLabel').textContent = t(job ? 'f.jobTotal' : 'f.quoteTotal');
-  $('trkSave').textContent = t(job ? 'trk.saveJob' : 'trk.saveQt');
+  $('trkTitle').textContent = t(job ? 'trk.job' : trkRefused ? 'no.btn' : 'trk.quoteT');
+  $('fValueLabel').textContent = t(job ? 'f.jobTotal' : trkRefused ? 'no.price' : 'f.quoteTotal');
+  $('trkSave').textContent = trkSaveLabel();
+  $('trkSave').classList.toggle('reject', trkRefused); $('trkSave').classList.toggle('safe', !trkRefused);
   // The mic lives on the form now, so by the time it is tapped the kind is
   // already chosen — there is nothing left for it to get wrong.
   const canHear = micSupported();
@@ -7779,9 +8584,10 @@ function startTrack(kind){
   });
   buildPays();
   $('fHintAmt').hidden = true; $('fHintPay').hidden = true;
-  $('trkSub').textContent = t('trk.fill');
+  $('trkSub').textContent = t(trkRefused ? 'no.sub' : 'trk.fill');
   $('heardBox').hidden = true;
   $('trkErr').hidden = true;
+  $('trkWho').hidden = true;                 // only the office, and only for another day
   $('trkPick').hidden = true;
   $('trkForm').hidden = false;
   $('trackSheet').scrollTop = 0;
@@ -7835,8 +8641,9 @@ $('track').onclick      = function(){
 $('trkBackTop').onclick = closeTrack;   // straight out to the clock from either step
 $('trkJobBtn').onclick  = function(){ startTrack('job'); };
 $('trkQuoteBtn').onclick= function(){ startTrack('quote'); };
+$('trkNoBtn').onclick   = function(){ startTrack('quote', true); };
 $('trkBack').onclick    = function(){
-  if (trkAfter){ closeTrack(); return; }     // from the crew check there is no picker to go back to
+  if (trkAfter || trkLate){ closeTrack(); return; }     // from the crew check, or another day, there is no picker to go back to
   $('trkForm').hidden = true; $('trkPick').hidden = false;
 };
 
@@ -7859,7 +8666,7 @@ $('trkForm').onsubmit = function(e){
   if (!first) return trkFail(t('err.first'), $('fFirst'));
   if (!town)  return trkFail(t('err.town'), $('fTown'));
   if (!raw || isNaN(amount) || amount <= 0)
-    return trkFail(t(job ? 'err.jobAmt' : 'err.qtAmt'), $('fValue'));
+    return trkFail(t(job ? 'err.jobAmt' : trkRefused ? 'no.amt' : 'err.qtAmt'), $('fValue'));
   if (job && !trkPay){
     $('trkErr').textContent = t('err.pay');
     $('trkErr').hidden = false;
@@ -7872,7 +8679,15 @@ $('trkForm').onsubmit = function(e){
                 amount: Math.round(amount * 100) / 100 };
   if (job) rec.method = trkPay;
   else     rec.notes  = $('fNotes').value.trim();
+  const refused = trkRefused && !trkEdit;
+  if (refused) rec.rejected = true;
 
+  if (trkLate && !trkEdit){
+    if (ltOffice()){ saveLate(rec); return; }          // v95: for whoever did it, asked of the server now
+    rec.late = true;
+    const lb = trkLate.booking;
+    if (lb) rec.booking = { id: lb.id, date: lb.date, title: lb.title };
+  }
   if (trkEdit){ rec.id = trkEdit; rec.edit = true; }   // land on the original row
   else rec.id = trkDraft;
   /* A crewmate's job, confirmed at clock-out: it points at his entry, so the
@@ -7887,12 +8702,14 @@ $('trkForm').onsubmit = function(e){
   buzz(35);
   const booked = trkJob;            // closeTrack clears it
   const after = trkAfter; trkAfter = null;      // saved, not backed out of
+  const lated = trkLate;
   closeTrack();
-  toast(fixing ? t('edit.saved') : t(job ? 'saved.job' : 'saved.quote', first));
+  toast(fixing ? t('edit.saved') : refused ? t('no.saved', first) : lated ? t('lt.saved', first, fmtDay(dayMs(lated.date))) : t(job ? 'saved.job' : 'saved.quote', first));
+  if (lated){ if (lated.booking) lt.gone[ltKey(lated.booking)] = true; paintLate(); }
   if (booked){
     noteLogged(booked);
     // logged, so it is finished — unless a crewmate already said so
-    if (!booked.done) markDone(booked, true, true);
+    if (!booked.done || refused) markDone(booked, true, true, refused);
     else { renderSchedule(); paintNext(); }
   }
   if (after) after(true);
@@ -8183,6 +9000,8 @@ function ask(payload){
   }).then(function(r){ return r.json(); }).then(function(d){
     // the server no longer knows this phone: what it saved for him goes too
     if (d && d.error === 'unauthorized' && who) dropCopies(who);
+    // v95: he was here for the day, and the server says it is over
+    if (d && d.error === 'guest over' && who && who === worker){ acctSet({ guestUntil: 1 }); setTimeout(guestDone, 0); }
     return d;
   });
 }
@@ -8757,6 +9576,8 @@ function paintJaKind(){
 function rosterNames(){
   const out = [];
   CONFIG.WORKERS.forEach(function(g){ (typeof g === 'string' ? [g] : g.names || []).forEach(function(n){ out.push(n); }); });
+  // v95: and anybody on the sheet who is not on this list, like a person here for the day
+  (worker && acctGet('people', null) || []).forEach(function(n){ if (out.indexOf(n) === -1) out.push(n); });
   return out;
 }
 /* What the job sheet was opened from, redrawn after a change. */
@@ -8863,11 +9684,12 @@ $('jaDel').onclick = async function(){
   finally { jb.busy = false; $('jaSave').disabled = false; $('jaDel').disabled = false; }
 };
 
-/* ═══════════ commission, for the office ═══════════
-   Everybody with a rate in Code.gs (Rey 2.7%, Paulo 1.3%), for whichever week
-   is on screen: the jobs they logged themselves, what those came to, and the
-   cut. The arrows step through earlier weeks for paying a week late. */
-const cc = { week: null, busy: false };
+/* ═══════════ payroll, for the owners ═══════════
+   What everybody is owed for the week on screen: hours at their pay, overtime,
+   and commission. A tap on a name sets both. Henrique and Filipe only: the
+   server checks the name and the role, and the numbers are never kept on the
+   phone. No rate belongs in this file, not even in a comment: it is public. */
+const cc = { week: null, data: null };
 $('mComm').onclick = function(){
   $('menu').classList.remove('open');
   cc.week = weekStartISO(new Date());
@@ -8883,38 +9705,135 @@ $('ccNext').onclick = function(){
 async function loadComm(){
   const want = cc.week;
   $('ccSub').textContent = weekLabel(want) || '';
-  $('ccTotal').textContent = '—';
+  $('ccTotal').textContent = '—'; $('ccMiss').hidden = $('ccOthers').hidden = true;
   $('ccList').innerHTML = '';
   $('ccNext').disabled = want >= weekStartISO(new Date());
   let d;
   try {
-    d = await ask({ action:'commissions', weekStart: want });
+    d = await ask({ action:'payroll', weekStart: want });
     if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
   } catch(e){
     if (cc.week === want) $('ccSub').textContent = e && e.message === 'bad request' ? t('srv.old') : t('net.fail');
     return;
   }
   if (cc.week !== want) return;
-  $('ccTotal').textContent = money(d.total);
-  const box = $('ccList');
-  if (!d.people.length){
-    const p = document.createElement('p'); p.className = 'note'; p.textContent = t('cc.none');
-    box.appendChild(p); return;
-  }
-  d.people.forEach(function(x){
-    const row = document.createElement('div'); row.className = 'cc-row';
-    const who = document.createElement('div'); who.className = 'who';
-    const b = document.createElement('b'); b.textContent = x.name;
-    const sp = document.createElement('span');
-    sp.textContent = t('cc.of', fmtNum(x.rate * 100, 1) + '%', money(x.revenue)) + '  ·  ' +
-                     t(x.jobs === 1 ? 'com.jobs1' : 'com.jobsN', x.jobs);
-    who.appendChild(b); who.appendChild(sp);
-    const earn = document.createElement('div'); earn.className = 'earn';
-    earn.textContent = money(x.earned);
-    row.appendChild(who); row.appendChild(earn);
-    box.appendChild(row);
-  });
+  paintPayroll(d);
 }
+/* to the cent, always: this is what somebody is handed */
+function payMoney(v){ return '$' + fmtNum(v, 2); }
+function pctText(r){ const p = Math.round(r * 10000) / 100; return fmtNum(p, p % 1 === 0 ? 0 : p * 10 % 1 === 0 ? 1 : 2) + '%'; }
+function paintPayroll(d){
+  cc.data = d;
+  $('ccTotal').textContent = payMoney(d.total);
+  $('ccMiss').hidden = !d.noPay; $('ccMiss').textContent = t(d.noPay === 1 ? 'pr.miss1' : 'pr.missN', d.noPay);
+  const order = rosterNames(), at = function(p){ const i = order.indexOf(p.name); return i < 0 ? 99 : i; };
+  const list = d.people.slice().sort(function(a, b){ return at(a) - at(b); });
+  const busy = list.filter(function(p){ return p.hours || p.total; }), rest = list.filter(function(p){ return !p.hours && !p.total; });
+  const row = function(p, small){
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'cc-row' + (small ? ' small' : '');
+    const who = document.createElement('div'); who.className = 'who';
+    const b = document.createElement('b'); b.textContent = p.name; who.appendChild(b);
+    const say = function(text, cls){ const x = document.createElement('span'); x.textContent = text; if (cls) x.className = cls; who.appendChild(x); };
+    const earn = document.createElement('div'); earn.className = 'earn';
+    if (small) earn.textContent = [p.now.hour ? t('pr.rate', money(p.now.hour)) : '', p.now.comm ? pctText(p.now.comm) : ''].filter(Boolean).join('  ·  ') || t('pr.set');
+    else {
+      if (p.hours && p.rate){
+        say(t('pr.hours', hrsText(p.regular), money(p.rate)));
+        if (p.overtime) say(t('pr.ot', hrsText(p.overtime), money(p.overtimeRate)));
+      } else if (p.hours) say(t('pr.noPay', hrsText(p.hours)), 'miss');
+      if (p.com) say(t('pr.com', pctText(p.com.rate), money(p.com.revenue), payMoney(p.com.earned)));
+      const more = [p.start !== d.weekStart ? weekLabel(p.start, p.name, p.end) : '', p.open ? t('pr.on') : '',
+                    p.paid ? t('pay.done', fmtDay(p.paidOn)) : ''].filter(Boolean).join('  ·  ');
+      if (more) say(more);
+      if (p.total) earn.textContent = payMoney(p.total); else { earn.textContent = t('pr.set'); earn.classList.add('set'); }
+    }
+    el.appendChild(who); el.appendChild(earn);
+    el.onclick = function(){ buzz(8); openPaySet(p.name); };
+    return el;
+  };
+  const box = $('ccList'), others = $('ccOthersList'); box.innerHTML = ''; others.innerHTML = '';
+  busy.forEach(function(p){ box.appendChild(row(p)); });
+  if (!busy.length){ const none = document.createElement('p'); none.className = 'note'; none.textContent = t('pr.none'); box.appendChild(none); }
+  rest.forEach(function(p){ others.appendChild(row(p, true)); });
+  $('ccOthers').hidden = !rest.length;
+}
+
+/* One person's pay. The boxes show what counts in the week picked under Starts,
+   and only what was changed is sent, so a new hourly pay never moves his
+   commission to another week. */
+const ps = { name: '', p: null, when: 0, was: {}, soon: {}, typed: {}, busy: false };
+function payNum(v){                                 // "20,50" is how a Brazilian phone types it
+  const x = String(v).replace(/[$%\s]/g, '').replace(',', '.');
+  return !x ? null : /^\d*\.?\d*$/.test(x) && x !== '.' ? Number(x) || null : NaN;
+}
+function psWords(kind, r){
+  return kind === 'hour' ? (r ? t('pr.rate', money(r)) : t('ps.logNoH')) : (r ? t('ps.logC', pctText(r)) : t('ps.logNoC'));
+}
+function openPaySet(name){
+  const p = cc.data && cc.data.people.filter(function(x){ return x.name === name; })[0];
+  if (!p) return;
+  ps.name = name; ps.busy = false; $('psSave').disabled = false; $('psErr').hidden = true;
+  ps.p = p; ps.typed = {}; ps.soon = p.soon || {};
+  const soon = ['hour', 'comm'].filter(function(k){ return ps.soon[k]; }).map(function(k){
+    return t('ps.soon', psWords(k, ps.soon[k].r), fmtDay(dayMs(ps.soon[k].from)));
+  });
+  $('psSoon').hidden = !soon.length; $('psSoon').textContent = soon.join('  ·  ');
+  // looking at last week and he has no pay there: that is the week being set up
+  ps.when = cc.data.back === 1 && !p.rate && !p.paid ? -1 : 0;
+  $('psName').textContent = name;
+  paintPsWhen(); fillPs();
+  const box = $('psLog'); box.innerHTML = '';
+  (p.log || []).forEach(function(l){
+    const line = document.createElement('div'), x = document.createElement('span'), u = document.createElement('small');
+    x.textContent = psWords(l.kind, l.r);
+    u.textContent = t('ps.logBy', fmtDay(dayMs(l.from)), l.by, fmtDay(l.at));
+    x.appendChild(u); line.appendChild(x); box.appendChild(line);
+  });
+  $('psLogBox').hidden = !(p.log || []).length;
+  $('paySet').classList.add('open'); $('paySet').scrollTop = 0;
+}
+function fillPs(){                                    // what was typed stays when the week is changed
+  const at = function(k){ return ps.when === -1 ? ps.p.last[k] : ps.when === 1 && ps.soon[k] ? ps.soon[k].r : ps.p.now[k]; };
+  ps.was = { hour: at('hour') || null, comm: at('comm') ? Math.round(at('comm') * 10000) / 100 : null };
+  if (!ps.typed.hour) $('psHour').value = ps.was.hour == null ? '' : String(ps.was.hour);
+  if (!ps.typed.comm) $('psComm').value = ps.was.comm == null ? '' : String(ps.was.comm);
+}
+function paintPsWhen(){
+  const now = weekStartISO(new Date(), ps.name);
+  const label = function(k){ return t('ps.s' + k, fmtDay(dayMs(k ? shiftWeekISO(now, -k, ps.name) : now))); };
+  dropdown('psWhen', t('ps.when'), label(ps.when), [-1, 0, 1].map(function(k){
+    return [label(k), ps.when === k, function(){ ps.when = k; paintPsWhen(); fillPs(); }];
+  }));
+}
+$('psHour').oninput = function(){ ps.typed.hour = true; };
+$('psComm').oninput = function(){ ps.typed.comm = true; };
+function psFail(msg){ $('psErr').textContent = msg; $('psErr').hidden = false; }
+$('psBack').onclick = function(){ closeDropdown(); $('paySet').classList.remove('open'); };
+$('psSave').onclick = async function(){
+  if (ps.busy) return;
+  const hour = payNum($('psHour').value), comm = payNum($('psComm').value), who = ps.name, week = cc.week;
+  $('psErr').hidden = true;
+  if (hour !== hour || hour > 200) return psFail(t('ps.badHour'));
+  if (comm !== comm || comm > 50) return psFail(t('ps.badComm'));
+  const send = { action:'setpay', worker: who, when: ps.when, weekStart: week };
+  // typing today's number again calls off a change that was set for later
+  const put = function(k, v){ if (v !== ps.was[k] || (ps.typed[k] && ps.soon[k])) send[k] = v; };
+  put('hour', hour); put('comm', comm);
+  if (!('hour' in send) && !('comm' in send)) return psFail(t('ps.same'));
+  ps.busy = true; $('psSave').disabled = true;
+  try {
+    const d = await ask(send);
+    if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
+    buzz([30,60,30]); toast(t('ps.saved'));
+    if (ps.name === who) $('paySet').classList.remove('open');
+    if (cc.week === week) paintPayroll(d);
+    loadCommission();
+  } catch(e){
+    const m = e && e.message;
+    psFail(m === 'that week is already paid' ? t('ps.paid') : m === 'bad hour' ? t('ps.badHour') : m === 'bad comm' ? t('ps.badComm')
+      : m === 'bad request' ? t('srv.old') : t('net.fail'));
+  } finally { ps.busy = false; $('psSave').disabled = false; }
+};
 
 /* ═══════════ reviews ═══════════
    Every finished job, a month at a time, newest first: a star if a review was
@@ -9126,8 +10045,8 @@ async function sendQuotes(){
       if (refused.length) toast(refused.length === 1 ? t('oq.failed', qWords(refused[0].error))
                                                      : t('oq.failedN', qWords(refused[0].error), refused.length));
       if (Array.isArray(d.quotes)){
-        qf.data = { quotes: d.quotes, stats: d.stats || null };
-        keepCopy('openquotes', { ok: true, quotes: d.quotes, stats: d.stats || null });
+        qf.data = { quotes: d.quotes, stats: d.stats || null, auto: d.auto || [], view: false };
+        keepCopy('openquotes', Object.assign({ ok: true }, qf.data));
       }
     }
   } catch(e){ again = true; }
@@ -9146,18 +10065,19 @@ $('mQuotes').onclick = function(){
   $('menu').classList.remove('open');
   qf.data = null;
   $('quotes').classList.add('open'); $('quotes').scrollTop = 0;
-  loadQuotes();
+  setQfMode('follow');
 };
+$('mSeeQ').onclick = function(){ $('mQuotes').onclick(); };
 $('qfBack').onclick = function(){ $('quotes').classList.remove('open'); };
 async function loadQuotes(){
   $('qfSub').textContent = t('loading');
   $('qfList').innerHTML = ''; $('qfStats').hidden = true;
   const mine = ++qfAsk;
   await loadWithCopy('openquotes', { action:'openquotes' }, function(d){
-    qf.data = { quotes: d.quotes || [], stats: d.stats || null };
-    $('qfSub').textContent = t('qf.sub');
+    qf.data = { quotes: d.quotes || [], stats: d.stats || null, auto: d.auto || [], view: d.view === true };
+    $('qfSub').textContent = t(qf.data.view ? 'qb.view' : 'qf.sub');
     paintQuotes();
-  }, function(){ return mine === qfAsk && $('quotes').classList.contains('open'); },
+  }, function(){ return mine === qfAsk && qf.mode === 'follow' && $('quotes').classList.contains('open'); },
   function(e){ $('qfSub').textContent = e && e.message === 'bad request' ? t('srv.old') : t('net.fail'); });
 }
 
@@ -9184,6 +10104,7 @@ function quotesNow(){
       if (p.by !== undefined) q.fby = p.by;
       if (p.next !== undefined) q.next = p.next;
     } else if (i.action === 'qstatus') q.gone = p.status !== 'open';
+    else if (i.action === 'qnot') q.maybe = null;
   });
   return list.filter(function(q){ return !q.gone; });
 }
@@ -9198,15 +10119,20 @@ function noteLine(n){ return [n.kind && n.kind !== 'note' ? t('qt.' + n.kind) : 
 
 function paintQuotes(){
   if (qsQuote && $('qSheet').classList.contains('open')) paintQsLog();
-  if (!$('quotes').classList.contains('open') || !qf.data) return;
+  if (!$('quotes').classList.contains('open') || !qf.data || qf.mode !== 'follow') return;
   paintQuoteStats(qf.data.stats);
   const box = $('qfList'); box.innerHTML = '';
-  const list = quotesNow();
-  if (!list.length){
+  const today = ymd(new Date()), all = quotesNow(), view = qf.data.view === true;
+  const head = function(text){ const h = document.createElement('p'); h.className = 'qf-group'; h.textContent = text; box.appendChild(h); };
+  /* v95: first what the app is not sure about, then what it marked by itself */
+  const asks = view ? [] : all.filter(function(q){ return q.maybe; }), auto = view ? [] : autoWon();
+  if (asks.length){ head(t('qa.ask') + '  ·  ' + asks.length); asks.forEach(function(q){ box.appendChild(quoteCard(q, today)); }); }
+  if (auto.length){ head(t('qa.auto') + '  ·  ' + auto.length); auto.forEach(function(q){ box.appendChild(autoCard(q)); }); }
+  const list = all.filter(function(q){ return asks.indexOf(q) === -1; });
+  if (!list.length && !asks.length){
     const p = document.createElement('p'); p.className = 'note'; p.textContent = t('qf.none');
     box.appendChild(p); return;
   }
-  const today = ymd(new Date());
   const groups = { due: [], nodate: [], later: [], them: [] };
   list.forEach(function(q){ groups[quoteGroup(q, today)].push(q); });
   const byNext = function(a, b){ return a.next < b.next ? -1 : a.next > b.next ? 1 : a.whenMs - b.whenMs; };
@@ -9222,20 +10148,7 @@ function paintQuotes(){
 
 function quoteCard(q, today){
   const row = document.createElement('div'); row.className = 'q-row';
-  const top = document.createElement('div'); top.className = 'q-top';
-  const what = document.createElement('div'); what.className = 'q-what';
-  const b = document.createElement('b'); b.textContent = quoteName(q);
-  const sp = document.createElement('span');
-  sp.textContent = [fmtDay(q.whenMs), q.town, t('qf.by', q.worker)].filter(Boolean).join('  ·  ') +
-                   (q.notes ? '  ·  ' + q.notes : '');
-  const age = document.createElement('em'); age.className = 'q-age';
-  const days = Math.max(0, Math.round((dayMs(today) - dayMs(q.date)) / 864e5));
-  age.textContent = days === 0 ? t('qf.today') : t(days === 1 ? 'qf.day1' : 'qf.dayN', days);
-  what.appendChild(b); what.appendChild(sp); what.appendChild(age);
-  const amt = document.createElement('div'); amt.className = 'q-amt';
-  amt.textContent = q.amount == null ? '—' : money(q.amount);
-  top.appendChild(what); top.appendChild(amt);
-  row.appendChild(top);
+  row.appendChild(quoteTop(q, today));
 
   const tags = document.createElement('div'); tags.className = 'q-tags';
   const tag = function(cls, text){
@@ -9259,6 +10172,24 @@ function quoteCard(q, today){
     const em = document.createElement('em'); em.textContent = last.by + ', ' + fmtDayNum(last.at) + ': ';
     p.appendChild(em); p.appendChild(document.createTextNode(noteLine(last)));
     row.appendChild(p);
+  }
+
+  if (qf.data && qf.data.view){             // v95: Rey and Chase look; the office works the list
+    row.onclick = function(){ openQsView(q); };
+    return row;
+  }
+  if (q.maybe){
+    const a = document.createElement('div'); a.className = 'q-ask';
+    const ab = document.createElement('b'); ab.textContent = t('qa.ask');
+    const as = document.createElement('span'); as.textContent = quoteFound(q.maybe);
+    const two = document.createElement('div'); two.className = 'q-acts';
+    const pick = function(cls, label, fn){
+      const x = document.createElement('button'); x.type = 'button'; x.className = cls; x.textContent = label;
+      x.onclick = function(ev){ ev.stopPropagation(); buzz(12); fn(); }; two.appendChild(x);
+    };
+    pick('won', t('qa.yes'), function(){ queueQuote('qstatus', { id: q.id, status: 'won' }); toast(t('qs.saved', t('qs.won'))); });
+    pick('', t('qa.no'), function(){ queueQuote('qnot', { id: q.id, day: q.maybe.day }); });
+    a.appendChild(ab); a.appendChild(as); a.appendChild(two); row.appendChild(a);
   }
 
   const acts = document.createElement('div'); acts.className = 'q-acts three';
@@ -9314,7 +10245,8 @@ function paintQuoteStats(stats){
 /* ── one quote: what happened, a note, who calls next, when; or its answer ── */
 let qsQuote = null;
 const qsState = { kind: '', by: null, when: null, whenAuto: false, why: '' };
-function qsFind(){ return quotesNow().filter(function(q){ return q.id === qsQuote; })[0] || null; }
+let qsView = null;                          // one that is only looked at (v95)
+function qsFind(){ return qsView || quotesNow().filter(function(q){ return q.id === qsQuote; })[0] || null; }
 function qsMark(box, attr, v){
   [].forEach.call($(box).children, function(c){
     const on = v !== '' && v != null && c.getAttribute(attr) === v;
@@ -9322,6 +10254,7 @@ function qsMark(box, attr, v){
   });
 }
 function openQs(id, mode){
+  qsView = null; $('qSheet').classList.remove('view');
   qsQuote = id;
   const q = qsFind();
   if (!q){ qsQuote = null; return; }
@@ -9336,7 +10269,7 @@ function openQs(id, mode){
   $('qSheet').classList.add('open'); $('qSheet').scrollTop = 0;
   if (mode === 'lost') setTimeout(function(){ $('qsLost').scrollIntoView({ block: 'center' }); }, 60);
 }
-function closeQs(){ qsQuote = null; $('qSheet').classList.remove('open'); }
+function closeQs(){ qsQuote = null; qsView = null; $('qSheet').classList.remove('open'); }
 function paintQs(){
   const q = qsFind();
   qsMark('qsTry', 'data-k', qsState.kind);
@@ -9894,6 +10827,829 @@ document.addEventListener('touchmove', function (e) {
 }, { passive: false });
 // a stray double-tap on the clock face shouldn't select text or zoom either
 document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+
+/* ═══════════ what this person may see (v95) ═══════════
+   Read again every so often, so a change on the sheet reaches a phone that is
+   already set up: who may look at everybody's quotes, when somebody here for the
+   day is done, and for the office every name there is. */
+let meAt = 0, meWho = '';
+async function loadMe(){
+  if (isTest() || !worker || !unlocked || document.hidden) return;
+  if (meWho === worker && Date.now() - meAt < 600000) return;
+  const who = worker; meWho = who; meAt = Date.now();
+  let d = null;
+  try { d = await ask({ action: 'whoami' }); } catch(e){ /* no signal: next time */ }
+  if (!d || !d.ok){ meAt = 0; return; }
+  if (who !== worker) return;
+  acctSet({ quotes: !!d.quotes, guestUntil: d.guestUntil || 0, people: d.people || null });
+  if ($('menu').classList.contains('open')) paintMenu();
+}
+function isGuest(){ return acctGet('guestUntil', 0) > 0; }
+function seesQuotes(){ return !isTest() && !isGuest() && (isOwner() || isJobAdmin() || acctGet('quotes', false) === true); }
+
+/* ── somebody here only for the day ──
+   Not on the name list, so he types his name; an owner lets him in the way he
+   lets anybody in, and the server stops answering at 4 AM. */
+let joinGuest = false;
+function pickPerson(name, guest){
+  worker = name; DB.set('jh.worker', name);
+  pickerReturn = null; joinGuest = !!guest;
+  setBack('setup', 'setupBack', t('back'), false);
+  $('setup').classList.remove('open'); $('guest').classList.remove('open');
+  const a = acct(name);
+  if (a && a.token && a.pin) lock();
+  else if (a && a.token)     askNewPin();
+  else                       askToJoin();
+}
+function guestButtons(box){
+  const line = function(name, small, cls, tap){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pick ' + cls;
+    const s = document.createElement('span'); s.textContent = name;
+    const sm = document.createElement('small'); sm.textContent = small;
+    b.appendChild(s); b.appendChild(sm); b.onclick = tap;
+    box.appendChild(b);
+  };
+  const all = accounts(); let gone = false;
+  Object.keys(all).forEach(function(n){
+    const until = all[n].guestUntil || 0;
+    if (!until) return;
+    if (until > Date.now()) line(n, t('who.elseSub'), 'guest-pick', function(){ pickPerson(n, true); });
+    else if (!queue.some(function(e){ return e.worker === n; })){ delete all[n]; gone = true; }   // nothing of his left to send
+  });
+  if (gone) DB.set('jh.accounts', all);
+  line(t('who.else'), t('who.elseSub'), 'guest-pick', function(){
+    $('gsName').value = ''; $('gsErr').hidden = true;
+    $('guest').classList.add('open'); $('guest').scrollTop = 0;
+  });
+}
+$('gsBack').onclick = function(){ $('guest').classList.remove('open'); };
+$('gsForm').onsubmit = function(e){
+  e.preventDefault();
+  const raw = $('gsName').value.replace(/\s+/g, ' ').trim();
+  if (raw.length < 2 || !/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'’-]*$/.test(raw)){
+    $('gsErr').textContent = t('gs.bad'); $('gsErr').hidden = false; $('gsName').focus(); return;
+  }
+  const name = raw.split(' ').map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  const known = rosterNames().filter(function(n){ return n.toLowerCase() === name.toLowerCase(); })[0];
+  $('gsName').blur(); buzz(12);
+  pickPerson(known || name, !known);
+};
+/* His day is over: back to the name list, off the clock. What he tapped and has
+   not been sent yet still goes, under the key he had. */
+function guestDone(){
+  const until = worker ? acctGet('guestUntil', 0) : 0;
+  if (!until || Date.now() < until) return false;
+  const name = worker;
+  st = { status:'out', shiftStart:null, breakStart:null, breakMs:0, breaks:0 };
+  save(); dropCopies(name);
+  [].forEach.call(document.querySelectorAll('.overlay.open'), function(el){ el.classList.remove('open'); });
+  unlocked = false; worker = null; DB.set('jh.worker', null); pickerReturn = null;
+  document.body.classList.add('locked'); mirrorRoot();
+  buildSetup();
+  toast(t('gs.over', name));
+  return true;
+}
+setInterval(function(){ if (worker && unlocked && !document.hidden){ if (!guestDone()) loadMe(); } }, 60000);
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden && worker && unlocked && !guestDone()) loadMe();
+});
+
+/* ═══════════ codes (v95) ═══════════
+   Kept by the script, sent only to a phone that is signed in, and never written
+   in this page, which anybody can open. The phone keeps a copy for when there
+   is no signal, and it goes when the account does. */
+let codesAsk = 0;
+async function openCodes(){
+  $('codes').classList.add('open'); $('codes').scrollTop = 0;
+  $('cxSub').textContent = t('loading'); $('cxList').innerHTML = '';
+  const mine = ++codesAsk;
+  await loadWithCopy('codes', { action: 'codes' }, paintCodes,
+    function(){ return mine === codesAsk && $('codes').classList.contains('open'); },
+    function(){ $('cxSub').textContent = t('cx.fail'); });
+}
+function paintCodes(d){
+  const list = (d && d.codes) || [], box = $('cxList');
+  $('cxSub').textContent = t(list.length ? 'cx.sub' : 'cx.none');
+  box.innerHTML = '';
+  list.forEach(function(c){
+    const storage = c.kind === 'storage';
+    const card = document.createElement('div'); card.className = 'code-card';
+    const h = document.createElement('h3'); h.textContent = t(storage ? 'cx.storage' : 'cx.lockbox');
+    const nums = document.createElement('div'); nums.className = 'code-nums' + (c.codes.join('').length > 8 ? ' long' : '');
+    c.codes.forEach(function(x, i){
+      if (i){ const or = document.createElement('i'); or.textContent = t('cx.or'); nums.appendChild(or); }
+      const b = document.createElement('b'); b.textContent = x; nums.appendChild(b);
+    });
+    const p = document.createElement('p');
+    p.textContent = storage ? (c.unit ? t('cx.unit', c.unit) : '') : t('cx.lockNote', c.codes.join(' ' + t('cx.or') + ' '));
+    card.appendChild(h); card.appendChild(nums); if (p.textContent) card.appendChild(p);
+    box.appendChild(card);
+  });
+}
+async function warmCodes(){
+  if (isTest() || isGuest() || !worker || savedCopy('codes')) return;
+  const who = worker;
+  try { const d = await ask({ action: 'codes' }); if (d && d.ok && who === worker) keepCopy('codes', d); }
+  catch(e){ /* no signal: it loads when he opens the page */ }
+}
+$('cxBack').onclick = function(){ $('codes').classList.remove('open'); };
+$('plCodes').onclick = function(){ buzz(10); openCodes(); };
+$('mCodes').onclick = function(){ $('menu').classList.remove('open'); openCodes(); };
+
+/* ═══════════ tracked later (v95) ═══════════
+   What was on the calendar with nothing tracked for it, and a way to track one
+   on any day in the last weeks. The crew add their own through the same queue as
+   every other job, signal or not. The office picks who did it, and that one is
+   asked of the server straight away, because it may already be there. */
+const lt = { data: null, gone: {}, ask: 0, why: '' };
+let trkLate = null, ltSaving = false;
+function ltOffice(){ return isOwner() || isJobAdmin(); }
+function openLate(){
+  const today = ymd(Date.now());
+  lt.data = null; lt.why = '';
+  $('ltList').innerHTML = ''; $('ltSub').textContent = t('loading'); $('ltErr').hidden = true;
+  $('ltDate').max = today; $('ltDate').min = isoPlus(today, -45); $('ltDate').value = isoPlus(today, -1);
+  $('late').classList.add('open'); $('late').scrollTop = 0;
+  loadLate();
+}
+async function loadLate(){
+  const mine = ++lt.ask;
+  await loadWithCopy('untracked', { action: 'untracked' }, function(d, fresh){
+    if (fresh) lt.gone = {};                      // the server has it now
+    lt.data = d; paintLate();
+  }, function(){ return mine === lt.ask && $('late').classList.contains('open'); },
+  function(e){ $('ltSub').textContent = e && e.message === 'bad request' ? t('srv.old') : t('lt.fail'); });
+}
+function ltKey(b){ return b.id + '|' + b.date; }
+/* Tracked on this phone and still waiting to go: not asked for again. */
+function ltQueued(b){
+  return queue.some(function(e){ return e.worker === worker && e.booking && e.booking.id === b.id && e.booking.date === b.date; });
+}
+function paintLate(){
+  const d = lt.data, box = $('ltList');
+  if (!d || !$('late').classList.contains('open')) return;
+  box.innerHTML = '';
+  const left = function(b){ return !lt.gone[ltKey(b)] && !ltQueued(b); };
+  const list = (d.list || []).filter(left);
+  const unsure = (d.other || []).filter(function(b){ return b.why !== 'cancelled' && b.why !== 'not a customer' && left(b); });
+  $('ltSub').textContent = list.length ? (d.office ? t('lt.sub', d.days) : t('lt.subMine')) : t('lt.none');
+  let day = '';
+  list.forEach(function(b){
+    if (b.date !== day){
+      day = b.date;
+      const h = document.createElement('p'); h.className = 'qf-group'; h.textContent = fmtDayLong(dayMs(day)); box.appendChild(h);
+    }
+    box.appendChild(lateCard(b, d.office));
+  });
+  if (unsure.length){
+    const h = document.createElement('p'); h.className = 'qf-group'; h.textContent = t('lt.unsure'); box.appendChild(h);
+    unsure.forEach(function(b){ box.appendChild(lateCard(b, d.office, true)); });
+  }
+}
+function lateCard(b, office, withDay){
+  const row = document.createElement('div'); row.className = 'q-row still';
+  const top = document.createElement('div'); top.className = 'q-top';
+  const what = document.createElement('div'); what.className = 'q-what';
+  const nm = document.createElement('b'); nm.textContent = b.title;
+  const sp = document.createElement('span');
+  sp.textContent = [withDay ? fmtDay(dayMs(b.date)) : '', b.startMs ? fmtTime(b.startMs) : '', b.where].filter(Boolean).join('  ·  ');
+  what.appendChild(nm); what.appendChild(sp); top.appendChild(what); row.appendChild(top);
+  const tags = document.createElement('div'); tags.className = 'q-tags';
+  if (b.kind === 'quote'){ const x = document.createElement('span'); x.className = 'q-tag'; x.textContent = t('lt.isQuote'); tags.appendChild(x); row.appendChild(tags); }
+  if (b.notes){ const p = document.createElement('p'); p.className = 'lt-notes'; p.textContent = b.notes; row.appendChild(p); }
+  if (office){
+    const on = (b.crews || []).map(function(c){ return (c.crew || []).join(', '); }).filter(Boolean).join('  /  ');
+    if (on){ const p = document.createElement('p'); p.className = 'q-last'; p.textContent = t('lt.on', on); row.appendChild(p); }
+    const m = (b.maybe || [])[0];
+    if (m){
+      const p = document.createElement('p'); p.className = 'lt-maybe';
+      p.textContent = t('lt.maybe', [m.customer, m.town, m.amount == null ? '' : money(m.amount), m.by, fmtDay(dayMs(m.date))].filter(Boolean).join(', '));
+      row.appendChild(p);
+    }
+  }
+  const acts = document.createElement('div'); acts.className = 'q-acts';
+  const btn = function(cls, label, fn){
+    const x = document.createElement('button'); x.type = 'button'; x.className = cls; x.textContent = label; x.onclick = fn; acts.appendChild(x);
+  };
+  btn('won', t('lt.track'), function(){ buzz(12); startLate(b.kind === 'quote' ? 'quote' : 'job', b.date, b); });
+  if (office) btn('', t('lt.not'), function(){ lt.why = lt.why === ltKey(b) ? '' : ltKey(b); buzz(8); paintLate(); });
+  else acts.style.gridTemplateColumns = '1fr';
+  row.appendChild(acts);
+  if (office && lt.why === ltKey(b)){
+    const w = document.createElement('div'); w.className = 'lt-why';
+    const p = document.createElement('p'); p.textContent = t('lt.what'); w.appendChild(p);
+    const ps = document.createElement('div'); ps.className = 'pays';
+    [['price', 'lt.no'], ['notdone', 'lt.notdone'], ['tracked', 'lt.tracked'], ['notcustomer', 'lt.notcust']].forEach(function(a){
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'pay'; x.textContent = t(a[1]);
+      x.onclick = function(){ if (a[0] === 'price'){ buzz(12); startLate('quote', b.date, b, true); } else sayLate(b, a[0], ps); };
+      ps.appendChild(x);
+    });
+    w.appendChild(ps); row.appendChild(w);
+  }
+  return row;
+}
+async function sayLate(b, answer, box){
+  [].forEach.call(box.children, function(x){ x.disabled = true; });
+  buzz(12);
+  let d = null;
+  try { d = await ask({ action: 'untrackedsay', bookingId: b.id, date: b.date, customer: (b.first + ' ' + b.last).trim() || b.title, answer: answer }); }
+  catch(e){ /* said below */ }
+  if (d && d.ok){ lt.gone[ltKey(b)] = true; lt.why = ''; DB.del(savedKey(worker, 'untracked')); toast(t('lt.said')); }
+  else toast(t('net.fail'));
+  paintLate();
+}
+/* The ordinary form, on another day. */
+function startLate(kind, date, b, refused){
+  const today = ymd(Date.now()), p = date.split('-').map(Number);
+  const at = b && b.startMs ? b.startMs : date === today ? Date.now() : zoneMs(p[0], p[1], p[2], 12, 0);
+  openTrack();
+  trkLate = { date: date, ms: Math.min(at, Date.now()), booking: b || null, workers: [], another: false };
+  trkWhen = trkLate.ms;
+  startTrack(kind, refused);
+  $('trkSub').textContent = t('trk.for', fmtDayLong(dayMs(date)));
+  if (b){ $('fFirst').value = b.first || ''; $('fLast').value = b.last || ''; $('fTown').value = b.town || ''; }
+  paintTrkWho();
+}
+function paintTrkWho(){
+  const wrap = $('trkWho'), box = $('trkWhoList');
+  wrap.hidden = !trkLate || !ltOffice();
+  if (wrap.hidden) return;
+  $('trkWhoL').textContent = t(trkKind === 'job' ? 'trk.who' : 'trk.whoQ');
+  // whoever was on the clock that day comes first
+  const on = [].concat.apply([], ((trkLate.booking && trkLate.booking.crews) || []).map(function(c){ return c.crew || []; }));
+  const names = on.concat(rosterNames().filter(function(n){ return on.indexOf(n) === -1; }));
+  box.innerHTML = '';
+  names.forEach(function(n){
+    const x = document.createElement('button'); x.type = 'button';
+    const sel = trkLate.workers.indexOf(n) >= 0;
+    x.className = 'pay' + (sel ? ' on' : ''); x.setAttribute('aria-pressed', sel ? 'true' : 'false'); x.textContent = n;
+    x.onclick = function(){
+      const at = trkLate.workers.indexOf(n);
+      if (at >= 0) trkLate.workers.splice(at, 1);
+      else if (trkKind === 'job'){ if (trkLate.workers.length < 4) trkLate.workers.push(n); }
+      else trkLate.workers = [n];                  // a quote is one person's
+      trkLate.another = false; $('trkErr').hidden = true;
+      buzz(8); paintTrkWho();
+    };
+    box.appendChild(x);
+  });
+}
+async function saveLate(rec){
+  if (ltSaving) return;
+  const late = trkLate, kind = trkKind, eid = trkDraft;
+  if (!late.workers.length){ trkFail(t('trk.errWho')); $('trkWho').scrollIntoView({ block: 'center' }); return; }
+  const z = zoneParts(late.ms);
+  ltSaving = true; $('trkErr').hidden = true; $('trkSave').disabled = true; $('trkSave').textContent = t('trk.saving');
+  let d = null;
+  try {
+    d = await ask({ action: 'latetrack', eid: eid, kind: kind, date: late.date, time: z.h + ':' + String(z.mi).padStart(2, '0'),
+      first: rec.first, last: rec.last, town: rec.town, amount: rec.amount, method: rec.method || '', notes: rec.notes || '',
+      workers: late.workers, rejected: rec.rejected === true, anotherJob: late.another, bookingId: late.booking ? late.booking.id : '', title: late.booking ? late.booking.title : '' });
+  } catch(e){ /* said below; the same id goes again, so it can only land once */ }
+  ltSaving = false; $('trkSave').disabled = false; $('trkSave').textContent = trkSaveLabel();
+  if (trkLate !== late) return;                    // the form was closed meanwhile
+  if (d && d.ok){
+    if (late.booking) lt.gone[ltKey(late.booking)] = true;
+    trkDraft = null; buzz(35); closeTrack();
+    toast(rec.rejected ? t('no.saved', rec.first) : t('lt.saved', rec.first, fmtDay(dayMs(late.date))));
+    DB.del(savedKey(worker, 'untracked'));
+    paintLate();
+    if ($('late').classList.contains('open')) loadLate();
+    return;
+  }
+  const err = d && d.error;
+  if (err === 'already tracked'){
+    late.another = true;
+    trkFail(t('trk.already', d.by, d.amount == null ? '—' : money(d.amount)));
+  } else trkFail(err === 'not one crew' ? t('trk.notCrew') : err === 'bad request' ? t('srv.old') : t('trk.lateFail'));
+}
+function lateFromDate(kind){
+  const v = $('ltDate').value, today = ymd(Date.now());
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v) || v > today || v < isoPlus(today, -45)){
+    $('ltErr').textContent = t('lt.badDay', 45); $('ltErr').hidden = false; return;
+  }
+  $('ltErr').hidden = true; buzz(12); startLate(kind, v, null);
+}
+$('ltJob').onclick = function(){ lateFromDate('job'); };
+$('ltQuote').onclick = function(){ lateFromDate('quote'); };
+$('ltBack').onclick = function(){ $('late').classList.remove('open'); };
+$('mLate').onclick = function(){ $('menu').classList.remove('open'); openLate(); };
+$('trkLateBtn').onclick = function(){ buzz(10); closeTrack(); openLate(); };
+
+/* ═══════════ the numbers (v95) ═══════════
+   What each man brings in: this week against last, by the hour and by the job.
+   The owners can put everybody side by side; the crew are only ever sent their
+   own. The server does the adding up; this divides and draws. */
+const nm = { data: null, when: 'w0', sel: 0, who: '', what: 'rev', ask: 0 };
+const NM_WHAT = ['rev', 'hour', 'job', 'jobs', 'hours'];
+/* A dropdown. `items` are [label, chosen, what a tap does, a line above it]. With
+   `many` the list stays open and each line is ticked on or off. */
+function dropdown(id, name, shown, items, many){
+  const box = $(id), open = box.classList.contains('open');
+  const at = open ? [].indexOf.call(box.querySelectorAll('.dd-opt'), document.activeElement) : -1;
+  const scrolled = open ? box.querySelector('.dd-list').scrollTop : 0;
+  box.innerHTML = '<button type="button" class="dd-btn"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="dd-list" role="group"></div>';
+  const b = box.firstChild, list = box.lastChild;
+  b.firstChild.textContent = shown; b.setAttribute('aria-label', name + ': ' + shown);
+  b.setAttribute('aria-expanded', open ? 'true' : 'false'); list.setAttribute('aria-label', name); list.hidden = !open;
+  b.onclick = function(){
+    const was = box.classList.contains('open'); closeDropdown(); buzz(8);
+    if (!was){ box.classList.add('open'); list.hidden = false; b.setAttribute('aria-expanded', 'true'); }
+  };
+  items.forEach(function(it){
+    const o = document.createElement('button'); o.type = 'button'; o.className = 'dd-opt' + (it[1] ? ' on' : '') + (it[3] ? ' gap' : '');
+    o.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    o.firstChild.textContent = it[0]; o.setAttribute('aria-pressed', it[1] ? 'true' : 'false');
+    o.onclick = function(){ buzz(8); if (!many) closeDropdown(); it[2](); };
+    list.appendChild(o);
+  });
+  if (open){ list.scrollTop = scrolled; if (at >= 0 && list.children[at]) list.children[at].focus(); }
+}
+function closeDropdown(){
+  [].forEach.call(document.querySelectorAll('.dd.open'), function(box){
+    box.classList.remove('open'); box.lastChild.hidden = true; box.firstChild.setAttribute('aria-expanded', 'false');
+  });
+}
+/* a tap beside an open list only closes it, it does not press what is underneath */
+document.addEventListener('click', function(e){
+  const box = document.querySelector('.dd.open');
+  if (!box || box.contains(e.target)) return;
+  closeDropdown();
+  if (e.target.closest('.overlay') && !e.target.closest('.dd,.back')){ e.preventDefault(); e.stopPropagation(); }
+}, true);
+document.addEventListener('keydown', function(e){
+  const box = e.key === 'Escape' && document.querySelector('.dd.open');
+  if (box){ closeDropdown(); box.firstChild.focus(); }
+});
+$('mNums').onclick = function(){ $('menu').classList.remove('open'); openNumbers(); };
+$('nmBack').onclick = function(){ $('numbers').classList.remove('open'); };
+async function openNumbers(){
+  $('numbers').classList.add('open'); $('numbers').scrollTop = 0;
+  $('nmTitle').textContent = t(isOwner() ? 'nm.all' : 'nm.mine');
+  $('nmSub').textContent = t('loading'); $('nmSub').hidden = false; $('nmTop').hidden = true;
+  nm.when = 'w0'; nm.sel = 0; nm.who = ''; closeDropdown();
+  const mine = ++nm.ask;
+  await loadWithCopy('metrics', { action: 'metrics' }, function(d){
+    if (!d.people || !d.weeks) throw new Error('failed');
+    nm.data = d; $('nmTop').hidden = false; $('nmSub').hidden = true;
+    if (nmIsWeek()) nmShow(nm.when);                   // not when he went on to other dates meanwhile
+  }, function(){ return mine === nm.ask && $('numbers').classList.contains('open'); },
+  function(e){ $('nmSub').hidden = false; $('nmSub').textContent = e && e.message === 'bad request' ? t('srv.old') : t('nm.fail'); });
+}
+/* The first dropdown: a week, with everybody's numbers in it; and for the owners
+   any stretch of days, with what should have come in and how it was paid. */
+function nmIsWeek(){ return nm.when === 'w0' || nm.when === 'w1'; }
+function nmShow(k){
+  nm.when = k;
+  const week = nmIsWeek(), all = !!nm.data && nm.data.scope === 'all';
+  $('nmWeek').hidden = !week; $('rvBox').hidden = week;
+  $('nmWho').hidden = !week || !all; $('rvHow').hidden = week; $('rvDays').hidden = k !== 'pick';
+  const names = [['w0', t('wk.this')], ['w1', t('wk.last')]]
+    .concat(isOwner() ? rvQuick().map(function(q){ return [q[0], t(q[0])]; }).concat([['pick', t('rv.pick')]]) : []);
+  dropdown('nmWhen', t('nm.when'), names.filter(function(x){ return x[0] === k; })[0][1], names.map(function(x){
+    return [x[1], x[0] === k, function(){ nmShow(x[0]); }, x[0] === 'rv.month' || x[0] === 'pick'];
+  }));
+  if (week){ nm.sel = k === 'w0' ? 0 : 1; paintNumbers(); return; }
+  const q = rvQuick().filter(function(x){ return x[0] === k; })[0];
+  if (q){ rv.from = q[1]; rv.to = q[2]; }
+  openRevenue();
+}
+
+/* What should have come in between any two days, all of it or only what was paid
+   a certain way. The owners only; the server says so too. The sums come by the
+   day and the way of paying, so choosing cash or checks needs no signal. */
+const rv = { from: '', to: '', pick: [], data: null, ask: 0, show: 0, timer: 0 };
+const RV_HOW = ['cash', 'check', 'card', 'venmo', 'zelle', 'cashapp', 'none'], RV_STEP = 40;
+function rvName(k){ return k === 'none' ? t('rv.none') : payName(k); }
+function rvQuick(){
+  const today = ymd(Date.now()), y = Number(today.slice(0, 4)), m = Number(today.slice(5, 7));
+  const first = function(back){ const i = y * 12 + (m - 1) - back; return Math.floor(i / 12) + '-' + String(i % 12 + 1).padStart(2, '0') + '-01'; };
+  return [['rv.month', first(0), today], ['rv.lastM', first(1), isoPlus(first(0), -1)], ['rv.three', first(2), today], ['rv.year', y + '-01-01', today]];
+}
+function openRevenue(){
+  const today = ymd(Date.now());
+  if (!rv.from){ rv.from = today.slice(0, 8) + '01'; rv.to = today; }
+  $('rvFrom').max = $('rvTo').max = today;
+  paintRvTop(); if (!rv.data) paintHow(RV_HOW.slice(0, -1));
+  loadRevenue();
+}
+function paintRvTop(){ $('rvFrom').value = rv.from; $('rvTo').value = rv.to; }
+/* cash, checks, or any mix of them */
+function paintHow(shown){
+  const names = shown.filter(function(k){ return rv.pick.indexOf(k) >= 0; }).map(rvName);
+  dropdown('rvHow', t('rv.how'), names.length ? names.join(', ') : t('rv.all'),
+    [[t('rv.all'), !names.length, function(){ rv.pick = []; closeDropdown(); rvAgain(shown); }]].concat(shown.map(function(k, i){
+      return [rvName(k), rv.pick.indexOf(k) >= 0, function(){ rvToggle(k); rvAgain(shown); }, i === 0];
+    })), true);
+}
+function rvAgain(shown){ rv.show = RV_STEP; if (rv.data) paintRevenue(); else paintHow(shown); }
+function rvFail(msg){ $('rvErr').textContent = msg; $('rvErr').hidden = false; $('rvOut').hidden = true; }
+async function loadRevenue(){
+  const mine = ++rv.ask;
+  $('rvErr').hidden = true;
+  if (!rv.from || !rv.to) return rvFail(t('rv.bad'));
+  if (rv.from > rv.to){ const x = rv.from; rv.from = rv.to; rv.to = x; paintRvTop(); }
+  $('rvOut').classList.add('wait');
+  if (!rv.data){ $('rvOut').hidden = false; $('rvBig').textContent = '…'; $('rvBigL').textContent = t('loading'); $('rvLine').textContent = $('rvRange').textContent = '';
+    $('rvSplitCard').hidden = $('rvListT').hidden = true; $('rvList').innerHTML = ''; $('rvNote').textContent = ''; $('rvMore').hidden = true; }
+  let d = null;
+  try { d = await ask({ action: 'revenue', from: rv.from, to: rv.to }); } catch(e){ /* said below */ }
+  if (mine !== rv.ask) return;                          // another day was picked meanwhile
+  $('rvOut').classList.remove('wait');
+  if (!d || !d.ok){ rv.data = null; return rvFail(t(d && d.error === 'too long' ? 'rv.long' : d && d.error === 'bad request' ? 'srv.old' : 'nm.fail')); }
+  rv.data = d; rv.show = RV_STEP; $('rvOut').hidden = false; paintRevenue();
+}
+function rvToggle(k){
+  const at = rv.pick.indexOf(k);
+  if (at >= 0) rv.pick.splice(at, 1); else rv.pick.push(k);
+}
+function paintRevenue(){
+  const d = rv.data; if (!d) return;
+  const by = {}; RV_HOW.forEach(function(k){ by[k] = [0, 0]; });
+  Object.keys(d.days).forEach(function(day){
+    Object.keys(d.days[day]).forEach(function(k){ const x = by[k] || by.none; x[0] += d.days[day][k][0]; x[1] += d.days[day][k][1]; });
+  });
+  const shown = RV_HOW.filter(function(k){ return k !== 'none' || by.none[1]; });
+  rv.pick = rv.pick.filter(function(k){ return shown.indexOf(k) >= 0; });
+  const on = function(k){ return !rv.pick.length || rv.pick.indexOf(k) >= 0; };
+  paintHow(shown);
+
+  const sum = shown.filter(on).reduce(function(a, k){ return [a[0] + by[k][0], a[1] + by[k][1]]; }, [0, 0]);
+  const total = Math.round(sum[0] * 100) / 100, names = shown.filter(function(k){ return rv.pick.indexOf(k) >= 0; }).map(rvName);
+  $('rvBig').textContent = money(total);
+  $('rvBigL').textContent = !names.length ? t('rv.should')
+    : t('rv.shouldOf', names.length === 1 ? names[0] : t('rv.and', names.slice(0, -1).join(', '), names[names.length - 1]));
+  $('rvLine').textContent = !sum[1] ? t('rv.line0') : sum[1] === 1 ? t('rv.line1') : t('rv.line', sum[1], money(Math.round(total / sum[1])));
+  $('rvRange').textContent = fmtDay(dayMs(d.from)) + ' – ' + fmtDay(dayMs(d.to));
+
+  const box = $('rvSplit'); box.innerHTML = '';
+  const most = Math.max.apply(null, shown.map(function(k){ return by[k][0]; }).concat([1]));
+  const used = shown.filter(function(k){ return by[k][1]; }).sort(function(a, b){ return by[b][0] - by[a][0]; });
+  used.forEach(function(k){
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'nm-row' + (on(k) ? '' : ' none');
+    r.setAttribute('aria-pressed', on(k) ? 'true' : 'false');
+    r.innerHTML = '<span class="n"></span><span class="bars"><i class="' + (on(k) ? 'a' : 'b') + '"></i></span><span class="v"><small></small></span>';
+    r.querySelector('.n').textContent = rvName(k);
+    r.querySelector('i').style.width = Math.max(1, by[k][0] / most * 100) + '%';
+    const v = r.querySelector('.v'); v.insertBefore(document.createTextNode(money(Math.round(by[k][0] * 100) / 100)), v.firstChild);
+    v.querySelector('small').textContent = by[k][1] === 1 ? t('rv.jobs1') : t('rv.jobsN', by[k][1]);
+    r.onclick = function(){                         // from "everything", a tap leaves this one out
+      if (!rv.pick.length) rv.pick = used.filter(function(x){ return x !== k; }); else rvToggle(k);
+      buzz(8); rvAgain(shown);
+    };
+    box.appendChild(r);
+  });
+  $('rvSplitCard').hidden = !used.length;
+
+  const list = d.jobs.filter(function(j){ return on(j.m); }), L = $('rvList'); L.innerHTML = '';
+  $('rvListT').hidden = !list.length;
+  list.slice(0, rv.show).forEach(function(j){
+    const row = document.createElement('div'); row.className = 'jb-row rv-job';
+    const w = document.createElement('div'), b = document.createElement('b'), x = document.createElement('span'), a = document.createElement('div');
+    b.textContent = j.n || t('mj.customer');
+    x.textContent = [fmtDay(dayMs(j.d)), j.w, rvName(j.m), j.by].filter(Boolean).join('  ·  ');
+    a.className = 'amt'; a.textContent = money(j.a);
+    w.appendChild(b); w.appendChild(x); row.appendChild(w); row.appendChild(a); L.appendChild(row);
+  });
+  const left = list.length - rv.show;
+  $('rvMore').hidden = left <= 0; $('rvMore').textContent = t('rv.more', Math.min(left, 100));
+  $('rvNote').textContent = [t('rv.note'), d.count > d.jobs.length ? t('rv.capped', d.jobs.length) : '',
+    d.since && d.from < d.since ? t('rv.since', fmtDayLong(dayMs(d.since))) : ''].filter(Boolean).join(' ');
+}
+$('rvMore').onclick = function(){ rv.show += 100; buzz(8); paintRevenue(); };
+[['rvFrom', 'from'], ['rvTo', 'to']].forEach(function(x){
+  $(x[0]).onchange = function(){                    // a date typed by hand arrives in pieces
+    rv[x[1]] = this.value; clearTimeout(rv.timer);
+    rv.timer = setTimeout(function(){ paintRvTop(); loadRevenue(); }, 350);
+  };
+});
+
+function nmSum(a, upTo){ return a.reduce(function(s, v, i){ return upTo === undefined || i <= upTo ? s + v : s; }, 0); }
+/* One figure out of one week: all of it, up to a day, or a single day. null is
+   "cannot say": no hours to divide by, no jobs to average. */
+function nmVal(w, what, upTo, day){
+  if (!w) return null;
+  const f = function(a){ return day !== undefined ? a[day] : nmSum(a, upTo); };
+  const rev = f(w.rev), jobs = f(w.jobs), hours = f(w.hours);
+  if (what === 'rev') return rev;
+  if (what === 'jobs') return jobs;
+  if (what === 'hours') return hours;
+  if (what === 'hour') return hours >= 0.25 ? rev / hours : null;
+  return jobs ? rev / jobs : null;
+}
+function nmFmt(v, what){
+  if (v == null) return '—';
+  if (what === 'hours') return hrsText(v);
+  if (what === 'jobs') return String(v);
+  return money(Math.round(v));
+}
+/* "Everyone" is the company, each job once; a name is what he tracked himself. */
+function nmWeeks(){
+  const d = nm.data;
+  if (d.company && !nm.who) return d.company;
+  const p = d.people.filter(function(x){ return !nm.who || x.name === nm.who; })[0];
+  return p ? p.w : [];
+}
+function nmPeople(){
+  const order = rosterNames();
+  const at = function(n){ const i = order.indexOf(n); return i === -1 ? 99 : i; };
+  return nm.data.people.filter(function(p){
+    return p.w.some(function(w){ return nmSum(w.rev) || nmSum(w.jobs) || nmSum(w.hours); });
+  }).sort(function(a, b){ return at(a.name) - at(b.name) || (a.name < b.name ? -1 : 1); });
+}
+function paintNumbers(){
+  const d = nm.data;
+  if (!d) return;
+  const everyone = d.scope === 'all', w = nmWeeks(), cur = w[nm.sel], old = w[nm.sel + 1], what = nm.what;
+  $('nmTitle').textContent = t(everyone ? 'nm.all' : 'nm.mine');
+  $('nmNote').textContent = t(everyone ? 'nm.noteAll' : 'nm.note');
+  $('nmRange').textContent = weekLabel(d.weeks[nm.sel]);
+
+  if (everyone) dropdown('nmWho', t('nm.who'), nm.who || t('nm.everyone'), [[t('nm.everyone'), !nm.who, function(){ nm.who = ''; paintNumbers(); }]]
+    .concat(nmPeople().map(function(p, i){ return [p.name, nm.who === p.name, function(){ nm.who = p.name; paintNumbers(); }, i === 0]; })));
+  dropdown('nmWhat', t('nm.what'), t('nm.' + what + 'L'), NM_WHAT.map(function(k){ return [t('nm.' + k + 'L'), what === k, function(){ nm.what = k; paintNumbers(); }]; }));
+
+  // the headline, and how it stands against the week before
+  const v = nmVal(cur, what);
+  $('nmBig').textContent = nmFmt(v, what);
+  const adds = what === 'rev' || what === 'jobs' || what === 'hours', partly = nm.sel === 0 && adds && todayIndex() < 6;
+  const was = nmVal(old, what, partly ? todayIndex() : undefined);
+  const vs = partly ? 'nm.soFar' : nm.sel === 0 ? 'nm.vsLast' : 'nm.vsBefore';
+  const el = $('nmDiff'); el.className = 'nm-diff';
+  if (v == null || was == null || (!was && !v)) el.textContent = t('nm.noPrev');
+  else {
+    const diff = v - was, flat = Math.abs(diff) < (what === 'hours' ? 0.02 : 0.5);
+    el.textContent = t(vs, (flat ? '±' : diff > 0 ? '+' : '−') + nmFmt(Math.abs(diff), what));
+    if (!flat) el.classList.add(diff > 0 ? 'up' : 'down');
+  }
+
+  // day by day, the two weeks beside each other
+  const fmt = function(x){ return nmFmt(x, what); };
+  const dayOf = function(wk){ return [0,1,2,3,4,5,6].map(function(i){ return nmVal(wk, what, undefined, i) || 0; }); };
+  const a = dayOf(cur), b = dayOf(old || { rev: [0,0,0,0,0,0,0], jobs: [0,0,0,0,0,0,0], hours: [0,0,0,0,0,0,0] });
+  const dollars = what === 'rev' || what === 'hour' || what === 'job';
+  $('nmDayT').textContent = t('nm.byDay', t('nm.' + what + 'L'));
+  $('nmDays').innerHTML = drawChart({ days: a }, { days: b }, nm.sel === 0 ? todayIndex() : -1,
+    { fmt: what === 'hours' ? String : fmt, floor: what === 'jobs' ? 2 : what === 'hours' ? 4 : what === 'hour' ? 50 : 200, padL: dollars ? 40 : 26, aria: t('nm.chart') });
+  $('nmDaysTip').textContent = t('hrs.tapDay');
+  [].forEach.call($('nmDays').querySelectorAll('.hit'), function(h){
+    h.onclick = function(){
+      const i = Number(this.getAttribute('data-day'));
+      nmTip('nmDaysTip', dayNames()[i], t('hrs.tip', fmt(nmVal(cur, what, undefined, i)), fmt(nmVal(old, what, undefined, i))));
+      [].forEach.call($('nmDays').querySelectorAll('.hit'), function(x){ x.classList.toggle('sel', x === h); });
+    };
+  });
+  const now = t(nm.sel === 0 ? 'wk.this' : 'wk.that'), prev = t(nm.sel === 0 ? 'wk.last' : 'wk.before');
+  $('nmLegA').textContent = $('nmLegC').textContent = now;
+  $('nmLegB').textContent = $('nmLegD').textContent = prev;
+
+  // the other figures, one quiet line each
+  const box = $('nmStats'); box.innerHTML = '';
+  const line = function(label, value, under){
+    const row = document.createElement('div'), l = document.createElement('span'), b = document.createElement('b');
+    l.textContent = label; b.textContent = value;
+    if (under){ const u = document.createElement('small'); u.textContent = under; l.appendChild(u); }
+    row.appendChild(l); row.appendChild(b); box.appendChild(row);
+  };
+  const beside = nm.sel === 0 ? 'nm.last' : 'nm.before', best = cur.rev.indexOf(Math.max.apply(null, cur.rev));
+  NM_WHAT.forEach(function(k){ if (k !== what) line(t('nm.' + k + 'L'), nmFmt(nmVal(cur, k), k), t(beside, nmFmt(nmVal(old, k), k))); });
+  line(t('nm.big'), cur.big ? money(cur.big) : '—');
+  line(t('nm.best'), cur.rev[best] > 0 ? dayNames()[best] : '—', cur.rev[best] > 0 ? money(cur.rev[best]) : '');
+  line(t('nm.quotes'), String(cur.quotes), cur.quotes ? t('nm.won', cur.won) : '');
+  line(t('nm.reviews'), String(cur.reviews));
+
+  // everybody beside each other, best first
+  $('nmCmpCard').hidden = !everyone;
+  if (everyone) paintCompare(what, fmt);
+
+  // eight weeks of it, oldest on the left
+  $('nmWksT').textContent = t('nm.weeks', t('nm.' + what + 'L'));
+  const wv = w.map(function(x){ return nmVal(x, what); });
+  $('nmWks').innerHTML = drawWeeks(wv, d.weeks, nm.sel, what === 'hours' ? function(x){ return String(Math.round(x)); } : fmt, dollars ? 40 : 26);
+  $('nmWksTip').textContent = t('nm.tapWeek');
+  [].forEach.call($('nmWks').querySelectorAll('.hit'), function(h){
+    h.onclick = function(){
+      const i = Number(this.getAttribute('data-week'));
+      nmTip('nmWksTip', weekLabel(d.weeks[i]), i + 1 < wv.length ? t('nm.tip', fmt(wv[i]), fmt(wv[i + 1])) : fmt(wv[i]));
+      [].forEach.call($('nmWks').querySelectorAll('.hit'), function(x){ x.classList.toggle('sel', x === h); });
+    };
+  });
+}
+function nmTip(id, head, text){
+  const el = $(id); el.innerHTML = '';
+  const b = document.createElement('b'); b.textContent = head;
+  el.appendChild(b); el.appendChild(document.createTextNode(' — ' + text));
+}
+function paintCompare(what, fmt){
+  $('nmCmpT').textContent = t('nm.compare', t('nm.' + what + 'L'));
+  const box = $('nmCmp'); box.innerHTML = '';
+  const rows = nmPeople().map(function(p){
+    return { name: p.name, a: nmVal(p.w[nm.sel], what), b: nmVal(p.w[nm.sel + 1], what) };
+  }).filter(function(r){ return r.a || r.b; });
+  rows.sort(function(x, y){ return (y.a == null ? -1 : y.a) - (x.a == null ? -1 : x.a) || (y.b || 0) - (x.b || 0); });
+  const top = Math.max.apply(null, rows.map(function(r){ return Math.max(r.a || 0, r.b || 0); }).concat([1]));
+  rows.forEach(function(r){
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'nm-row' + (r.a ? '' : ' none');
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = r.name;
+    const bars = document.createElement('span'); bars.className = 'bars';
+    [['a', r.a], ['b', r.b]].forEach(function(x){
+      const i = document.createElement('i'); i.className = x[0];
+      i.style.width = x[1] ? Math.max(1, x[1] / top * 100) + '%' : '0'; if (!x[1]) i.style.minWidth = '0';
+      bars.appendChild(i);
+    });
+    const v = document.createElement('span'); v.className = 'v'; v.textContent = fmt(r.a);
+    const sm = document.createElement('small'); sm.textContent = fmt(r.b); v.appendChild(sm);
+    el.appendChild(n); el.appendChild(bars); el.appendChild(v);
+    el.onclick = function(){ nm.who = r.name; buzz(8); paintNumbers(); $('numbers').scrollTo({ top: 0, behavior: 'smooth' }); };
+    box.appendChild(el);
+  });
+  if (!rows.length){ const p = document.createElement('p'); p.className = 'note'; p.textContent = t('nm.noPrev'); box.appendChild(p); }
+}
+/* One bar a week. The week on screen in the "this week" colour, the rest behind it. */
+function drawWeeks(vals, starts, sel, fmt, padL){
+  const W = 320, H = 158, padR = 6, padT = 8, padB = 26, n = vals.length, plotW = W - padL - padR, plotH = H - padT - padB;
+  const top = niceTop(Math.max.apply(null, vals.map(function(v){ return v || 0; }).concat([0])), 2);
+  const y = function(v){ return padT + plotH - (v / top) * plotH; }, slot = plotW / n, bw = Math.min(20, slot - 8);
+  const s = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + t('nm.chartWks') + '">'];
+  [0, top / 2, top].forEach(function(v){
+    s.push('<line class="grid" x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) + '"/>');
+    s.push('<text class="axis" x="' + (padL - 6) + '" y="' + (y(v) + 3.5) + '" text-anchor="end">' + fmt(v) + '</text>');
+  });
+  for (let k = 0; k < n; k++){
+    const i = n - 1 - k, v = vals[i] || 0, x = padL + k * slot + (slot - bw) / 2, p = starts[i].split('-');
+    if (v > 0){
+      const yy = y(v), b = padT + plotH, r = Math.min(4, bw / 2, b - yy);
+      s.push('<path class="' + (i === sel ? 'now' : 'prev') + '" style="--d:' + Math.min(k, 6) + '" fill="var(' + (i === sel ? '--s-now' : '--s-prev') + ')" d="M' + x + ',' + b +
+        ' L' + x + ',' + (yy + r) + ' Q' + x + ',' + yy + ' ' + (x + r) + ',' + yy + ' L' + (x + bw - r) + ',' + yy +
+        ' Q' + (x + bw) + ',' + yy + ' ' + (x + bw) + ',' + (yy + r) + ' L' + (x + bw) + ',' + b + ' Z"/>');
+    }
+    s.push('<text class="dayl' + (i === sel ? ' today' : '') + '" x="' + (padL + k * slot + slot / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' +
+      (langOf() === 'pt' ? Number(p[2]) + '/' + Number(p[1]) : Number(p[1]) + '/' + Number(p[2])) + '</text>');
+    s.push('<rect class="hit" data-week="' + i + '" x="' + (padL + k * slot) + '" y="' + padT + '" width="' + slot + '" height="' + plotH + '"/>');
+  }
+  s.push('</svg>');
+  return s.join('');
+}
+
+/* ═══════════ quotes won, and all of them (v95) ═══════════
+   The follow-up list only holds what is still open. These two hold everything,
+   as far back as the sheet goes, three months at a time or by name. Read only:
+   a change is made on the follow-up list or the Jobs page. */
+const qb = { list: [], to: '', older: false, count: 0, amount: 0, q: '', ask: 0, timer: null };
+[].forEach.call($('qfMode').children, function(b){
+  b.onclick = function(){ if (qf.mode === b.getAttribute('data-m')) return; buzz(8); setQfMode(b.getAttribute('data-m')); };
+});
+function setQfMode(m){
+  qf.mode = m;
+  [].forEach.call($('qfMode').children, function(b){ b.classList.toggle('on', b.getAttribute('data-m') === m); });
+  const follow = m === 'follow';
+  $('qfTitle').textContent = t(follow ? 'qf.title' : m === 'won' ? 'qb.wonT' : 'qb.allT');
+  $('qbWrap').hidden = follow; $('qfList').hidden = !follow; $('qfStats').hidden = true;
+  $('qfCheck').hidden = !follow || !(isOwner() || isJobAdmin());
+  if (follow){ loadQuotes(); return; }
+  $('qbFind').value = ''; qb.q = '';
+  loadBook(true);
+}
+async function loadBook(fresh){
+  const mine = ++qb.ask, mode = qf.mode;
+  if (fresh){ qb.list = []; qb.to = ''; $('qbList').innerHTML = ''; $('qbSum').innerHTML = ''; }
+  $('qbOlder').hidden = true; $('qfSub').textContent = t('loading');
+  let d = null;
+  const body = { action: 'quotebook', status: mode, to: qb.to, q: qb.q }, what = 'book|' + mode;
+  const plain = fresh && !qb.q, saved = plain ? savedCopy(what) : null;
+  const show = function(x){ qb.list = fresh ? x.quotes : qb.list.concat(x.quotes);
+    if (fresh){ qb.count = 0; qb.amount = 0; }
+    qb.count += x.count; qb.amount += x.amount; qb.older = !!x.older; qb.from = x.from; paintBook(); };
+  if (saved) show(saved.data);
+  try { d = await ask(body); } catch(e){ /* said below */ }
+  if (mine !== qb.ask || !$('quotes').classList.contains('open')) return;
+  if (!d || !d.ok){
+    $('qfSub').textContent = d && d.error === 'bad request' ? t('srv.old') : saved ? t('saved.old', savedWhen(saved.at)) : t('net.fail');
+    return;
+  }
+  if (plain) keepCopy(what, d);
+  show(d);
+}
+function paintBook(){
+  $('qfSub').textContent = t('qb.sub');
+  const sum = $('qbSum'); sum.innerHTML = '';
+  if (qb.count){
+    const b = document.createElement('b'); b.textContent = money(qb.amount); sum.appendChild(b);
+    sum.appendChild(document.createTextNode(qb.count === 1 ? t('qb.count1') : t('qb.countN', qb.count)));
+  }
+  const box = $('qbList'); box.innerHTML = '';
+  if (!qb.list.length){ const p = document.createElement('p'); p.className = 'note'; p.textContent = t('qb.none'); box.appendChild(p); }
+  let month = '';
+  qb.list.forEach(function(q){
+    const m = q.date.slice(0, 7);
+    if (m !== month){
+      month = m;
+      const h = document.createElement('p'); h.className = 'qf-group';
+      h.textContent = fmtMonth(dayMs(m + '-15'));
+      box.appendChild(h);
+    }
+    const row = document.createElement('div'); row.className = 'q-row';
+    row.appendChild(quoteTop(q));
+    const tags = document.createElement('div'); tags.className = 'q-tags';
+    const x = document.createElement('span'); x.className = 'q-tag' + (q.status === 'won' ? ' won' : '');
+    x.textContent = q.status === 'won' && q.atMs ? t('qb.wonBy', fmtDay(q.atMs), q.by === 'The app' ? t('qb.app') : q.by || '—')
+      : t('qs.' + q.status) + (q.lostWhy ? '  ·  ' + t('lw.' + q.lostWhy) : '');
+    tags.appendChild(x); row.appendChild(tags);
+    row.onclick = function(){ openQsView(q); };
+    box.appendChild(row);
+  });
+  $('qbOlder').hidden = !qb.older || !!qb.q;
+}
+$('qbOlder').onclick = function(){
+  const p = qb.from.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 2, 1));
+  qb.to = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
+  buzz(8); loadBook(false);
+};
+$('qbFind').oninput = function(){
+  clearTimeout(qb.timer);
+  const v = this.value.trim();
+  qb.timer = setTimeout(function(){ if (v === qb.q || v.length === 1) return; qb.q = v; loadBook(true); }, 450);
+};
+/* A quote to look at, with everything that was said about it. */
+function openQsView(q){
+  qsView = Object.assign({ log: [], notes: '' }, q);
+  $('qsTitle').textContent = quoteName(q);
+  $('qsSub').textContent = [q.amount == null ? '' : money(q.amount), q.town, fmtDay(q.whenMs), t('qf.by', q.worker)].filter(Boolean).join('  ·  ');
+  paintQsLog();
+  $('qSheet').classList.add('view', 'open'); $('qSheet').scrollTop = 0;
+}
+/* The name, the day, who gave it, how long ago and how much. */
+function quoteTop(q, today){
+  const top = document.createElement('div'); top.className = 'q-top';
+  const what = document.createElement('div'); what.className = 'q-what';
+  const b = document.createElement('b'); b.textContent = quoteName(q);
+  const sp = document.createElement('span');
+  sp.textContent = [fmtDay(q.whenMs), q.town, t('qf.by', q.worker)].filter(Boolean).join('  ·  ') + (q.notes ? '  ·  ' + q.notes : '');
+  what.appendChild(b); what.appendChild(sp);
+  if (today){
+    const age = document.createElement('em'); age.className = 'q-age';
+    const days = Math.max(0, Math.round((dayMs(today) - dayMs(q.date)) / 864e5));
+    age.textContent = days === 0 ? t('qf.today') : t(days === 1 ? 'qf.day1' : 'qf.dayN', days);
+    what.appendChild(age);
+  }
+  const amt = document.createElement('div'); amt.className = 'q-amt'; amt.textContent = q.amount == null ? '—' : money(q.amount);
+  top.appendChild(what); top.appendChild(amt);
+  return top;
+}
+function quoteFound(x){ return t(x.kind === 'job' ? 'qa.job' : 'qa.booking', fmtDay(dayMs(x.day)), x.what); }
+/* What the app marked won by itself this week, each with a way back. */
+function autoWon(){
+  const back = {};
+  qqMine().forEach(function(i){ if (i.action === 'qstatus' && i.payload.status === 'open') back[i.payload.id] = 1; });
+  return ((qf.data && qf.data.auto) || []).filter(function(q){ return !back[q.id]; });
+}
+function autoCard(q){
+  const row = document.createElement('div'); row.className = 'q-row still';
+  const top = document.createElement('div'); top.className = 'q-top';
+  const what = document.createElement('div'); what.className = 'q-what';
+  const b = document.createElement('b'); b.textContent = quoteName(q);
+  const sp = document.createElement('span'); sp.textContent = q.what ? quoteFound(q) : q.town;
+  what.appendChild(b); what.appendChild(sp);
+  const amt = document.createElement('div'); amt.className = 'q-amt'; amt.textContent = q.amount == null ? '—' : money(q.amount);
+  top.appendChild(what); top.appendChild(amt); row.appendChild(top);
+  const acts = document.createElement('div'); acts.className = 'q-acts'; acts.style.gridTemplateColumns = '1fr';
+  const x = document.createElement('button'); x.type = 'button'; x.textContent = t('qa.back');
+  x.onclick = function(){ buzz(12); queueQuote('qstatus', { id: q.id, status: 'open' }); toast(t('qa.putBack', quoteName(q))); };
+  acts.appendChild(x); row.appendChild(acts);
+  return row;
+}
+let qfChecking = false;
+$('qfCheck').onclick = async function(){
+  if (qfChecking) return;
+  qfChecking = true; buzz(12); $('qfCheck').textContent = t('qa.checking');
+  let d = null;
+  try { d = await ask({ action: 'checkfollow' }); } catch(e){ /* said below */ }
+  qfChecking = false; $('qfCheck').textContent = t('qa.check');
+  if (!d || !d.ok){ toast(d && d.error === 'bad request' ? t('srv.old') : t('net.fail')); return; }
+  qf.data = { quotes: d.quotes || [], stats: d.stats || null, auto: d.auto || [], view: false };
+  keepCopy('openquotes', Object.assign({ ok: true }, qf.data));
+  paintQuotes();
+  toast(d.marked || d.unsure ? t('qa.found', d.marked, d.unsure) : t('qa.nothing'));
+};
+
+/* ═══════════ the clock page on one screen (v95) ═══════════
+   Counted, not guessed: whatever is on it, on whatever phone, it steps down one
+   notch at a time until the last button is above the bar. */
+let fitSig = '';
+function fitClock(){
+  if (!worker || !unlocked) return;
+  const a = $('app');
+  const sig = [window.innerWidth, window.innerHeight, lang, st.status, document.body.className, $('truckChip').hidden, $('nextJob').hidden,
+    $('commission').hidden, $('comLabel').textContent.length, $('foot').textContent.length, $('caption').textContent.length, $('review').hidden].join('|');
+  if (sig === fitSig) return;
+  fitSig = sig;
+  a.classList.remove('f1', 'f2', 'f3', 'f4');
+  for (let i = 1; i <= 4 && a.offsetHeight > window.innerHeight + 1; i++) a.classList.add('f' + i);
+}
+window.addEventListener('resize', fitClock);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitSig = ''; fitClock(); });
+new MutationObserver(fitClock).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 /* ═══════════ my jobs ═══════════ */
 /* A job counts for a man if he logged it, or if he was on that truck that day —
