@@ -27,7 +27,7 @@
 /* Which build this is. Shown faintly in the corner of the menu, so anybody can
    tell at a glance whether a phone has picked up the latest. Goes up by one
    every release, together with CACHE in sw.js. */
-const APP_VERSION = 95;
+const APP_VERSION = 96;
 
 /* ══════════════════════════════════════════════════════════════
    EDIT THIS BLOCK, THEN YOU'RE DONE.
@@ -214,6 +214,12 @@ html.light{
    bottom of the script are what actually stop it there. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
 html,body{height:100%;margin:0}
+/* Nothing drags the page itself (v96). An iPhone lets a finger pull the whole
+   page up, bar and all, and shows bare purple underneath. So the page is pinned
+   and never scrolls; what is too long scrolls inside: the body for the clock,
+   each sheet for itself. A pull that reaches the end of one stops there. */
+html{overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;overflow-x:hidden;overflow-y:auto}
 /* The canvas paints everything the layout viewport doesn't cover — a fractional
    device pixel down the edge, browser zoom, the letterbox in a preview pane.
    Fixed elements clip to the viewport and can never reach it, so the root has
@@ -280,7 +286,7 @@ body.locked .bg{background:var(--void)}
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 18px);
   max-width:520px;margin:0 auto;
 }
-.overlay{position:fixed;inset:0;z-index:20;background:var(--void);display:none;overflow-y:auto}
+.overlay{position:fixed;inset:0;z-index:20;background:var(--void);display:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .overlay.open{display:block}
 /* opened from another sheet, so it must sit above the one it came from */
 .overlay.above{z-index:21}
@@ -1511,7 +1517,7 @@ button.cc-row{width:100%;gap:14px;color:var(--ink);text-align:left}
 .tb{flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;
   padding:7px 2px 6px;background:none;border:0;border-radius:12px;color:var(--haze);
   font-family:var(--font-text);font-size:11.5px;font-weight:700;letter-spacing:.015em;line-height:1.15;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .18s var(--glide)}
+  -webkit-tap-highlight-color:transparent;transition:color .18s var(--glide)}
 .tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
   transform:translate3d(0,0,0) scale(1);transition:transform .26s var(--spring)}
@@ -1537,6 +1543,9 @@ body.tabs-on .overlay.tabroot > .back{display:none}
 body.tabs-on .overlay.tabroot > .inner{padding-top:calc(env(safe-area-inset-top) + 22px) !important;
   padding-bottom:calc(env(safe-area-inset-bottom) + 108px) !important}
 body.tabs-on #mSync{display:none}
+h2+.wk-switch,h2+.cal-views{margin-top:14px}
+.tabbar,.tabbar *{touch-action:none}                /* a swipe on the bar moves nothing */
+body.tabs-on .toast{bottom:calc(env(safe-area-inset-bottom) + 98px)}   /* above the bar, not on it */
 .tab-seg{margin:0 0 20px}
 
 /* pages changing places */
@@ -10823,8 +10832,35 @@ function paintDayList(box, list, everyone){
   document.addEventListener(evt, function (e) { e.preventDefault(); }, { passive: false });
 });
 document.addEventListener('touchmove', function (e) {
-  if (e.touches && e.touches.length > 1) e.preventDefault();
+  if ((e.touches && e.touches.length > 1) || dragsThePage(e)) { if (e.cancelable) e.preventDefault(); }
 }, { passive: false });
+
+/* ═══════════ the page stays put (v96) ═══════════
+   Older iPhones ignore the CSS that pins the page, so a drag that has nothing of
+   its own to scroll is refused here too. Asked once for each touch: is there
+   anything under the finger that scrolls? */
+let dragOn = false;
+document.addEventListener('touchstart', function (e) {
+  dragOn = true;
+  for (let el = e.target; el && el.nodeType === 1 && el !== document.documentElement; el = el.parentElement) {
+    if (el.id === 'tabbar') break;
+    if (el.type === 'range') { dragOn = false; break; }
+    const c = getComputedStyle(el);
+    if ((el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(c.overflowY)) ||
+        (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(c.overflowX))) { dragOn = false; break; }
+    if (c.position === 'fixed' && el !== document.body) break;      // a sheet: what is behind it does not count
+  }
+}, { passive: true });
+function dragsThePage() { return dragOn; }
+/* The keyboard pushes the page up to show the box being typed in, and an iPhone
+   sometimes forgets to bring it back down. */
+function pageBack() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0);
+}
+document.addEventListener('focusout', function () { setTimeout(pageBack, 60); setTimeout(pageBack, 350); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(pageBack, 60); });
 // a stray double-tap on the clock face shouldn't select text or zoom either
 document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
 
