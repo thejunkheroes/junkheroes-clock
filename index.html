@@ -27,7 +27,7 @@
 /* Which build this is. Shown faintly in the corner of the menu, so anybody can
    tell at a glance whether a phone has picked up the latest. Goes up by one
    every release, together with CACHE in sw.js. */
-const APP_VERSION = 96;
+const APP_VERSION = 97;
 
 /* ══════════════════════════════════════════════════════════════
    EDIT THIS BLOCK, THEN YOU'RE DONE.
@@ -219,7 +219,15 @@ html,body{height:100%;margin:0}
    and never scrolls; what is too long scrolls inside: the body for the clock,
    each sheet for itself. A pull that reaches the end of one stops there. */
 html{overflow:hidden;overscroll-behavior:none}
-body{position:fixed;inset:0;width:100%;overflow-x:hidden;overflow-y:auto}
+body{position:fixed;inset:0 0 calc(0px - var(--gap));height:auto;width:100%;overflow-x:hidden;overflow-y:auto}
+/* The real bottom of the screen (v97). A home-screen app on an iPhone is
+   sometimes told the screen ends about 60px before it does (an Apple bug, as
+   tall as the status bar). Everything pinned to the bottom stops there, with a
+   bar of plain purple under it. toTheBottom() measures what is missing into
+   --gap, and everything pinned reaches down by that much. 0 everywhere else. */
+:root{--gap:0px}
+.ruler{position:fixed;inset:0;z-index:-2;visibility:hidden;pointer-events:none;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 /* The canvas paints everything the layout viewport doesn't cover — a fractional
    device pixel down the edge, browser zoom, the letterbox in a preview pane.
    Fixed elements clip to the viewport and can never reach it, so the root has
@@ -234,6 +242,14 @@ html{background:var(--void)}
 html[data-state="in"]{background:var(--working)}
 html[data-state="break"]{background:var(--onbreak)}
 html.locked,html.sheet{background:var(--void)}   /* a sheet is void, so the root is too */
+/* and the same light and dots as the page above it, so nothing down there is ever a flat bar */
+html[data-state="in"]{--root-light:rgba(20,160,150,.34)}
+html[data-state="break"]{--root-light:rgba(255,170,90,.24)}
+html.locked,html.sheet{--root-light:var(--light-4)}
+html,html[data-state],html.locked,html.sheet{
+  background-image:radial-gradient(var(--dots) 1.4px,transparent 1.5px),
+    radial-gradient(80% 42% at 18% 100%,var(--root-light,var(--light-4)),transparent 74%);
+  background-size:14px 14px,100% 100%;background-position:2px 2px,0 0;background-repeat:repeat,no-repeat}
 /* ── type ──
    Both fonts live beside this file, like everything else (the page may only
    load its own files). Archivo is one variable file covering every weight.
@@ -276,7 +292,7 @@ body{
 
 /* Sits under everything and hangs past all four edges, so the visible page is
    one painted layer rather than the tiled root canvas. */
-.bg{position:fixed;inset:-12px;z-index:-1;pointer-events:none;background:var(--void)}
+.bg{position:fixed;inset:-12px -12px calc(-12px - var(--gap));z-index:-1;pointer-events:none;background:var(--void)}
 body[data-state="in"] .bg{background:var(--working)}
 body[data-state="break"] .bg{background:var(--onbreak)}
 body.locked .bg{background:var(--void)}
@@ -286,7 +302,7 @@ body.locked .bg{background:var(--void)}
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 18px);
   max-width:520px;margin:0 auto;
 }
-.overlay{position:fixed;inset:0;z-index:20;background:var(--void);display:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.overlay{position:fixed;inset:0 0 calc(0px - var(--gap));z-index:20;background:var(--void);display:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .overlay.open{display:block}
 /* opened from another sheet, so it must sit above the one it came from */
 .overlay.above{z-index:21}
@@ -525,7 +541,8 @@ body:not(.locked) .minor,body:not(.locked) .track{animation:riseIn .34s var(--ea
 #menu .inner{position:relative}
 .ver{position:absolute;top:calc(env(safe-area-inset-top) + 33px);right:var(--pad);margin:0;
   font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--haze);opacity:.45;
-  font-variant-numeric:tabular-nums;pointer-events:none;user-select:none}
+  font-variant-numeric:tabular-nums;user-select:none}
+.ver::after{content:'';position:absolute;inset:-14px}      /* room for a finger */
 
 /* ── hours: week switch, split, chart, stats ──
    Series colours are not the UI lilac. --lilac sits at L 0.77, outside the band
@@ -888,7 +905,7 @@ h2{font-size:25px;font-weight:680;letter-spacing:.005em;margin:0 0 6px}
 .err{margin:0 0 16px;color:var(--err-text);font-size:15px;font-weight:500}
 
 /* saved-confirmation, bottom of the clock screen */
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px - var(--gap));transform:translateX(-50%);
   z-index:30;max-width:min(420px,88vw);padding:14px 20px;border-radius:14px;
   background:var(--lilac);color:var(--on-lilac);font-size:15.5px;font-weight:600;text-align:center;
   box-shadow:0 12px 30px -12px var(--shadow-deep);opacity:0;pointer-events:none;
@@ -1506,7 +1523,7 @@ button.cc-row{width:100%;gap:14px;color:var(--ink);text-align:left}
 :root{ --ramp:cubic-bezier(.65,0,.2,1); --spring:cubic-bezier(.34,1.56,.64,1); --glide:cubic-bezier(.22,1,.36,1);
        --bounce:cubic-bezier(.55,0,.25,1.35); }   /* v90: the ramp, landing a touch past and settling back */
 /* v88b: a floating capsule, not a strip — rounded all round, off the edges */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:23;pointer-events:none;
+.tabbar{position:fixed;left:0;right:0;bottom:calc(0px - var(--gap));z-index:23;pointer-events:none;
   padding:0 12px calc(env(safe-area-inset-bottom) + 10px);
   transform:translate3d(0,0,0);transition:transform .24s var(--glide);will-change:transform}
 .tabbar.away{transform:translate3d(0,calc(100% + 24px),0);transition-duration:.16s;transition-timing-function:cubic-bezier(.4,0,.9,.4)}
@@ -1545,7 +1562,7 @@ body.tabs-on .overlay.tabroot > .inner{padding-top:calc(env(safe-area-inset-top)
 body.tabs-on #mSync{display:none}
 h2+.wk-switch,h2+.cal-views{margin-top:14px}
 .tabbar,.tabbar *{touch-action:none}                /* a swipe on the bar moves nothing */
-body.tabs-on .toast{bottom:calc(env(safe-area-inset-bottom) + 98px)}   /* above the bar, not on it */
+body.tabs-on .toast{bottom:calc(env(safe-area-inset-bottom) + 98px - var(--gap))}   /* above the bar, not on it */
 .tab-seg{margin:0 0 20px}
 
 /* pages changing places */
@@ -2040,6 +2057,7 @@ html:not(.light):not(.sheet) body[data-state="break"] .tb-row{--float:linear-gra
 </head>
 <body class="locked" data-state="out">
 <div class="bg" aria-hidden="true"></div>
+<div class="ruler" id="ruler" aria-hidden="true"></div>
 
 <!-- ═══ lock / passcode ═══ -->
 <div class="overlay open" id="lockScreen">
@@ -10861,6 +10879,45 @@ function pageBack() {
 }
 document.addEventListener('focusout', function () { setTimeout(pageBack, 60); setTimeout(pageBack, 350); });
 if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(pageBack, 60); });
+
+/* ═══════════ the real bottom of the screen (v97) ═══════════
+   See --gap in the styles. Only for a home-screen app on an iPhone held upright
+   that draws under the status bar: that is the only place the phone gets its own
+   height wrong. The ruler is pinned to all four edges, so its height is where
+   the phone thinks the screen ends; screen.height is where it really ends. */
+let gapNow = 0;
+function screenGap() {
+  if (!isIOS || !window.navigator.standalone) return 0;
+  const r = $('ruler').getBoundingClientRect(), c = getComputedStyle($('ruler'));
+  if (screen.height <= screen.width || Math.abs(r.width - screen.width) > 2) return 0;   // on its side
+  if (!(parseFloat(c.paddingTop) > 0)) return 0;          // starts under the status bar: nothing is missing
+  const g = Math.round(screen.height - r.height);
+  return g > 0 && g <= 120 ? g : 0;
+}
+function toTheBottom() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;      // the keyboard is up: not now
+  const root = document.documentElement, g = screenGap();
+  if (window.innerWidth > window.innerHeight) root.style.height = '';      // on its side
+  if (g === gapNow) return;
+  gapNow = g;
+  root.style.setProperty('--gap', g + 'px');
+  // once it has been wrong, the page itself stays the height of the screen: taking
+  // that back would only bring the bar back
+  if (g) root.style.height = screen.height + 'px';
+  fitClock();
+}
+if (window.ResizeObserver) new ResizeObserver(toTheBottom).observe($('ruler'));
+['resize', 'pageshow', 'orientationchange'].forEach(function (n) { window.addEventListener(n, toTheBottom); });
+document.addEventListener('visibilitychange', toTheBottom);
+document.addEventListener('touchend', function () { setTimeout(toTheBottom, 60); }, { passive: true });
+document.addEventListener('focusout', function () { setTimeout(toTheBottom, 400); });
+// tap the version number: the sizes this phone reports, for when something looks off
+$('appVer').onclick = function () {
+  const r = $('ruler').getBoundingClientRect(), c = getComputedStyle($('ruler'));
+  toast('v' + APP_VERSION + ' · ' + screen.width + 'x' + screen.height + ' · ' + Math.round(r.height) + ' · ' + window.innerHeight + ' · ' +
+    parseFloat(c.paddingTop) + '/' + parseFloat(c.paddingBottom) + ' · ' + gapNow + (window.navigator.standalone ? '' : ' · web'));
+};
 // a stray double-tap on the clock face shouldn't select text or zoom either
 document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
 
@@ -11676,12 +11733,13 @@ let fitSig = '';
 function fitClock(){
   if (!worker || !unlocked) return;
   const a = $('app');
-  const sig = [window.innerWidth, window.innerHeight, lang, st.status, document.body.className, $('truckChip').hidden, $('nextJob').hidden,
+  const tall = document.body.clientHeight || window.innerHeight;      // the page itself, top to real bottom: innerHeight can be wrong
+  const sig = [window.innerWidth, tall, lang, st.status, document.body.className, $('truckChip').hidden, $('nextJob').hidden,
     $('commission').hidden, $('comLabel').textContent.length, $('foot').textContent.length, $('caption').textContent.length, $('review').hidden].join('|');
   if (sig === fitSig) return;
   fitSig = sig;
   a.classList.remove('f1', 'f2', 'f3', 'f4');
-  for (let i = 1; i <= 4 && a.offsetHeight > window.innerHeight + 1; i++) a.classList.add('f' + i);
+  for (let i = 1; i <= 4 && a.offsetHeight > tall + 1; i++) a.classList.add('f' + i);
 }
 window.addEventListener('resize', fitClock);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitSig = ''; fitClock(); });

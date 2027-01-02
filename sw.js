@@ -1,10 +1,10 @@
 /* Bump CACHE whenever you edit index.html. Keep the number the same as
    APP_VERSION in index.html — that is the one shown in the corner of the menu.
    Phones take it on their next open, or when the app next comes back on screen. */
-const CACHE = 'jh-clock-v96';
+const CACHE = 'jh-clock-v97';
 const FILES = [
   './', './index.html', './manifest.json',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo.png',
+  './icon-192.png', './icon-512.png', './icon-mask-512.png', './apple-touch-icon.png', './logo.png',
   './archivo-var.woff2', './junkheroes-bold.woff2', './junkheroes-medium.woff2', './barlow-cond-700.woff2'
 ];
 // How long to wait for GitHub before opening the saved copy instead
